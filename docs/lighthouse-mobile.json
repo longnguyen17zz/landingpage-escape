@@ -1,0 +1,18 @@
+{
+  "lighthouseVersion": "13.4.1",
+  "scores": {
+    "performance": 1,
+    "accessibility": 1,
+    "seo": 0.54
+  },
+  "metrics": {
+    "largest-contentful-paint": 1355.1064,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0
+  },
+  "failures": [
+    "is-crawlable",
+    "robots-txt",
+    "bf-cache"
+  ]
+}
