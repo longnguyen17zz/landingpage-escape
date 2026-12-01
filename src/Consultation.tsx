@@ -3,7 +3,15 @@ import { difficulties, isLeadEnabled, isLeadMock, privacyUrl, readLead, roles, s
 
 type Feedback = { kind: 'pending' | 'success' | 'error'; message: string }
 
-export default function Consultation({ source }: { source: string }) {
+export default function Consultation({ source, skillPreset }: { source: string; skillPreset?: { skill: string } }) {
+  const form = useRef<HTMLFormElement>(null)
+  useEffect(() => {
+    if (!skillPreset) return
+    const choices = form.current?.querySelectorAll<HTMLInputElement>('input[name="difficulties"]')
+    const match = choices && Array.from(choices).find(choice => choice.value === skillPreset.skill)
+    if (match) match.checked = true
+  }, [skillPreset])
+
   const [ready, setReady] = useState(false)
   useEffect(() => setReady(true), [])
   const enabled = ready && isLeadEnabled
@@ -53,7 +61,7 @@ export default function Consultation({ source }: { source: string }) {
   }
 
   return (
-    <section id="consultation" className="consultation" aria-labelledby="consultation-title">
+    <section id="consultation" className="consultation" tabIndex={-1} aria-labelledby="consultation-title">
       <div className="consultation-copy">
         <p>Bắt đầu hành trình ESCAPE</p>
         <h2 id="consultation-title">Nhận tư vấn phương pháp phù hợp</h2>
@@ -63,7 +71,7 @@ export default function Consultation({ source }: { source: string }) {
           <li>Tìm hiểu cách luyện phù hợp với nhu cầu của bạn</li>
         </ul>
       </div>
-      <form className="consultation-form" onSubmit={handleSubmit} aria-busy={pending} aria-describedby={enabled ? undefined : 'consultation-availability'} noValidate>
+      <form ref={form} className="consultation-form" onSubmit={handleSubmit} aria-busy={pending} aria-describedby={enabled ? undefined : 'consultation-availability'} noValidate>
         <h3>Đăng ký tư vấn</h3>
         {!enabled && <p id="consultation-availability" className="consultation-status">Biểu mẫu đăng ký tư vấn hiện chưa mở.</p>}
         {isLeadMock && <p className="consultation-status">Chế độ kiểm thử. Vui lòng nhập dữ liệu mẫu.</p>}

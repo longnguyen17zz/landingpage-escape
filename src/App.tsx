@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { methods } from './methods'
 import Demo from './Demo'
+import EscapeDiscovery from './EscapeDiscovery'
 import Consultation from './Consultation'
 import StudentStories from './StudentStories'
 import { privacyUrl } from './lead'
@@ -54,10 +55,8 @@ function Hero() {
       <div className="hero-copy">
         <div className="eyebrow"><span /> PPS VIETNAM · PHƯƠNG PHÁP HỌC TIẾNG ANH</div>
         <h1 aria-label="ESCAPE — Deep Processing Method"><span className="hero-word">ESCAPE</span><span className="hero-subtitle">Deep Processing Method</span></h1>
-        <p className="hero-lead">Hệ thống phương pháp học tiếng Anh được nghiên cứu dành riêng cho người Việt.</p>
-        <p className="hero-slogan">- Học nhiều không đồng nghĩa với sử dụng được nhiều.</p>
-        <p className="hero-slogan">- Thử thay đổi cách học trước khi tăng số giờ học.</p>
-
+        <p className="hero-lead">Học nhiều rồi, sao đến lúc viết vẫn mắc ở chỗ cũ?</p>
+        <p className="hero-slogan">Có người bí vì chưa chọn được cấu trúc. Có người biết từ nhưng khó ghép câu. ESCAPE giúp bạn thử cách luyện đúng chỗ mình đang vướng.</p>
       </div>
       <HeroPortrait />
     </div>
@@ -68,7 +67,7 @@ function Hero() {
         <li><span aria-hidden="true">✓</span>Luyện tập có hệ thống</li>
         <li><span aria-hidden="true">✦</span>Bứt phá 4 kỹ năng</li>
       </ul>
-      <div className="actions"><a className="button hero-cta" href="#consultation">Đăng ký tư vấn</a></div>
+      <div className="actions"><a className="button hero-cta" href="#escape-discovery">Thử cách ESCAPE xử lý</a></div>
     </div>
   </section>
 }
@@ -78,10 +77,7 @@ function WhyEscape() {
     <div className="overview-copy">
       <div className="eyebrow"><span /> TRIẾT LÝ PHƯƠNG PHÁP</div>
       <h2><em>ESCAPE</em> là gì?</h2>
-      <p className="intro">Xuất phát từ việc người Việt học tiếng Anh khó → vì mang phản xạ của hệ tiếng Việt vào một hệ vận hành ngược lại.</p>
-      <p className="intro"> Thầy Phúc người với 16+ năm giảng dạy Tiếng Anh đã đúc kết được kinh nghiệm này và cho ra đời bộ quy tắc tiền đề ESCAPE.</p>
-      <p className="intro">Vậy bạn có tò mò ESCAPE là gì? Cùng tìm hiểu nhé!</p>
-
+      <p className="intro">Cùng cảm thấy bí khi viết, nhưng mỗi người có thể vướng ở một khâu khác nhau. ESCAPE là bộ sáu nguyên tắc giúp bạn nhận ra khâu đó và chọn cách luyện phù hợp, từ hiểu cấu trúc đến nghe lấy ý chính và phát triển ý.</p>
     </div>
     <div className="philosophy">
       <h3 className="brush-label">Triết lý</h3>
@@ -200,6 +196,19 @@ function readSource() {
 
 export default function App() {
   const [source, setSource] = useState('')
+  const [skillPreset, setSkillPreset] = useState<{ skill: string }>()
+
+  function consultFromDiscovery(event: MouseEvent<HTMLAnchorElement>, method: string, skill: string) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    const url = new URL(location.href)
+    url.searchParams.set('source', method)
+    url.hash = 'consultation'
+    history.pushState(null, '', url)
+    setSource(method)
+    setSkillPreset({ skill })
+    document.getElementById('consultation')?.focus()
+  }
   useEffect(() => {
     const sync = () => setSource(readSource())
     sync()
@@ -207,10 +216,10 @@ export default function App() {
     return () => window.removeEventListener('popstate', sync)
   }, [])
   return <><a href="#main" className="skip">Đến nội dung chính</a><Header /><main id="main">
-    <Hero /><WhyEscape /><StudentStories />
+    <Hero /><EscapeDiscovery onConsult={consultFromDiscovery} /><WhyEscape /><StudentStories />
     <div className="wrap learning-layout"><EscapeRail /><div className="method-list">
       {methods.map(method => <MethodSection key={method.id} method={method} onConsult={setSource} />)}
     </div></div>
-    <Teachers /><FAQ /><Consultation source={source} />
+    <Teachers /><FAQ /><Consultation source={source} skillPreset={skillPreset} />
   </main><footer className="footer"><div className="wrap"><a href="#hero" className="brand"><span className="brand-mark" aria-hidden="true">P</span>PPS Vietnam</a><span>ESCAPE — Deep Processing Method</span>{privacyUrl && <a href={privacyUrl}>Chính sách bảo mật</a>}</div></footer></>
 }

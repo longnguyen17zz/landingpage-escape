@@ -796,3 +796,77 @@ html{scroll-behavior:auto}
 @media (prefers-reduced-motion: reduce) {
   .student-overview-repeat { display: none; }
 }
+
+.escape-discovery {
+  padding-block: clamp(30px, 5vw, 64px);
+  text-align: center;
+  max-width: 920px;
+}
+.escape-discovery h2 {
+  font-family: var(--display-font);
+  font-weight: 400;
+  font-size: clamp(1.65rem, 4vw, 3.2rem);
+  text-wrap: balance;
+}
+.discovery-options, .discovery-followup {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.discovery-options button {
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 1px solid #cad8e9;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.discovery-options button:hover { border-color: #a77918; }
+.discovery-options button[aria-pressed="true"] { background: #ffe68d; border-color: #ad7e19; }
+.discovery-stage {
+  margin-top: 13px;
+  padding: clamp(15px, 3vw, 26px);
+  background: linear-gradient(130deg, #eaf5ff, #fff8e0);
+  border-radius: 22px;
+}
+.discovery-sentence { font-weight: 800; font-size: clamp(1rem, 2.3vw, 1.45rem); margin-bottom: 0; }
+.discovery-reveal { margin-top: 14px; }
+.discovery-cues {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+  padding: 0;
+  margin: 0 0 10px;
+}
+.discovery-cues li {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  border-radius: 999px;
+  padding: 4px 11px;
+  background: #fff;
+  font-weight: 700;
+  font-size: .86rem;
+  animation: discovery-in .28s ease-out both;
+}
+.discovery-cues li:nth-child(2) { animation-delay: .06s; }
+.discovery-cues li:nth-child(3) { animation-delay: .12s; }
+.discovery-phrases { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; animation: discovery-in .32s .1s ease-out both; }
+.discovery-phrases p { margin: 0; padding: 8px 12px; border-radius: 10px; background: #fffefa; font-size: .94rem; }
+.discovery-insight { margin: 12px 0 0; color: var(--muted); font-size: .9rem; animation: discovery-in .35s .13s ease-out both; }
+.discovery-insight strong { color: var(--ink); }
+.discovery-followup { align-items: center; gap: 4px 16px; margin-top: 13px; }
+.discovery-followup > a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 720; text-underline-offset: 4px; }
+@keyframes discovery-in {
+  from { clip-path: inset(0 0 100%); opacity: .4; transform: translateY(5px); }
+  to { clip-path: inset(0); opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .discovery-cues li, .discovery-phrases, .discovery-insight { animation: none; }
+}
