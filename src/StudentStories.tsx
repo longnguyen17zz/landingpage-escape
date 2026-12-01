@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 interface StudentStory {
   name: string
@@ -12,28 +12,31 @@ interface StudentStory {
   score?: string
   initialBand?: string
   photo?: string
-  illustration?: string
   videoUrl?: string
 }
 
 const stories: StudentStory[] = [
   {
-    name: 'Học viên PPS',
+    name: "Nguyễn Trọng Quý",
     focus: 'Bí ý khi viết',
     pain: 'Nhìn biểu đồ mà chưa biết viết gì trước?',
-    illustration: '📝',
-    journey: 'Bạn từng mất nhiều thời gian tìm hướng diễn giải biểu đồ Writing và chưa biết nên chọn ý nào. Khi tìm hiểu ESCAPE, bạn bắt đầu thay đổi cách tiếp cận bài viết.',
-    studyNote: 'Bạn đã dành hơn 20 giờ trau dồi cùng chuyên gia. Bạn kết hợp các buổi học với việc ôn luyện ở nhà theo ESCAPE.',
+    journey: "Quý đã từng là 1 người mất nhiều thời gian để tìm hướng đi cho việc diễn giải biểu đồ writing, nhìn mà không biết viết yếu tố nào để đạt điểm cao. Quý đã tìm đến ESCAPE và thật bất ngờ, Quý nhận thấy tư duy học của mình trước giờ là sai!.",
+    studyNote: "Bạn đã dành hơn 20 giờ trau dồi cùng chuyên gia. Kết hợp khi ôn luyện ở nhà theo ESCAPE và thành tích tăng đáng kinh ngạc với 8.0 IELTS.",
     reflection: 'Bây giờ khi nhìn một biểu đồ, bạn đã nắm được yếu tố đắt giá của bài và cách triển khai chuẩn IELTS.',
+    school: "Trường THCS Nguyễn Du",
+    score: "8.0",
+    photo: "/student-stories/testimonial-1.webp",
   },
   {
-    name: 'Học viên PPS',
+    name: "Nguyễn Anh Nhật Minh",
     focus: 'Sợ mắc lỗi',
     pain: 'Sợ sai đến mức ngại thử?',
-    illustration: '💬',
-    journey: 'Là 1 học viên khá rụt rè và sợ sai khi gọi đến tên, qua những lần được góp ý nhẹ nhàng và đưa thêm cách học ESCAPE, bạn đã bớt lo lắng hơn khi bị mắc lỗi và tiếp thu phát triển bản thân rất nhanh.',
-    studyNote: 'Trong các buổi học, lời góp ý từ thầy cô trở thành điều cụ thể để ôn lại. Khi tự học ở nhà, bạn có thể xem lại một lỗi đã được sửa rồi thử nói lại câu đó cùng ESCAPE.',
-    reflection: 'Hiện tại bạn tự tin hơn và gỡ bỏ đi được nỗi sợ tiềm thức.',
+    journey: "Là 1 học viên khá rụt rè và sợ sai khi gọi đến tên, qua những lần được góp ý nhẹ nhàng và đưa thêm cách học ESCAPE Minh đã bớt lo lắng hơn khi bị mắc lỗi và tiếp thu phát triển bản thân rất nhanh.",
+    studyNote: "Trong các buổi học, lời góp ý từ thầy cô trở thành điều cụ thể để ôn lại. Khi tự học ở nhà, bạn có thể xem lại một lỗi đã được sửa rồi thử nói lại câu đó cùng ESCAPE.",
+    reflection: "Hiện tại Minh tự tin hơn rất nhiều và gỡ bỏ đi được nỗi sợ tiềm thức.",
+    school: "Trường THCS Nguyễn Du",
+    score: "7.5",
+    photo: "/student-stories/testimonial-2.webp",
   },
   {
     name: 'Đỗ Minh Quân',
@@ -75,26 +78,8 @@ const stories: StudentStory[] = [
 
 export default function StudentStories() {
   const [selected, setSelected] = useState(0)
-  const [missingLocalPhotos, setMissingLocalPhotos] = useState<number[]>([])
-  const [localProfiles, setLocalProfiles] = useState<Pick<StudentStory, 'name' | 'school' | 'score' | 'initialBand' | 'journey' | 'studyNote' | 'reflection'>[]>([])
-  useEffect(() => {
-    if (!import.meta.env.DEV) return
-    const controller = new AbortController()
-    fetch('/local-student-preview/profiles.json', { signal: controller.signal })
-      .then(response => response.ok ? response.json() : [])
-      .then(setLocalProfiles)
-      .catch(() => {})
-    return () => controller.abort()
-  }, [])
-
   const story = stories[selected]
-  const localProfile = localProfiles[selected]
-  const localPhoto = import.meta.env.DEV && localProfile && !missingLocalPhotos.includes(selected)
-    ? '/local-student-preview/testimonial-' + (selected + 1) + '.webp'
-    : undefined
-  const photo = story.photo ?? localPhoto
-  const score = localProfile?.score ?? story.score
-  const initialBand = localProfile?.initialBand ?? story.initialBand
+  const { score, initialBand, photo } = story
 
   return (
     <section id="stories" className="wrap section-pad student-stories" aria-labelledby="student-stories-title">
@@ -120,13 +105,10 @@ export default function StudentStories() {
         <article className="student-story" key={story.focus}>
           <div className="student-story-aside">
             <div className="student-story-profile">
-              {photo
-                ? <img src={photo} alt="" width={78} height={78} loading="lazy"
-                  onError={localPhoto ? () => setMissingLocalPhotos(previous => [...previous, selected]) : undefined} />
-                : <span className="student-story-illustration" aria-hidden="true">{story.illustration}</span>}
+              {photo && <img src={photo} alt="" width={78} height={78} loading="lazy" />}
               <div>
-                <h3>{localProfile?.name ?? story.name}</h3>
-                {(localProfile?.school ?? story.school) && <p>{localProfile?.school ?? story.school}</p>}
+                <h3>{story.name}</h3>
+                {story.school && <p>{story.school}</p>}
               </div>
             </div>
             <dl className="student-progress" tabIndex={0} aria-label="Thời lượng và kết quả học tập">
@@ -137,9 +119,9 @@ export default function StudentStories() {
           </div>
           <div className="student-story-copy">
             <h3 className="student-story-pain">{story.pain}</h3>
-            <p>{localProfile?.journey ?? story.journey}</p>
-            <p className="student-study-note">{localProfile?.studyNote ?? story.studyNote}</p>
-            {story.quote ? <blockquote>{localProfile?.reflection ?? story.reflection}</blockquote> : <p className="student-reflection">{localProfile?.reflection ?? story.reflection}</p>}
+            <p>{story.journey}</p>
+            <p className="student-study-note">{story.studyNote}</p>
+            {story.quote ? <blockquote>{story.reflection}</blockquote> : <p className="student-reflection">{story.reflection}</p>}
             {story.videoUrl && <a className="button secondary" href={story.videoUrl}>Xem video chia sẻ</a>}
           </div>
         </article>
