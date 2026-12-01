@@ -8,7 +8,13 @@ try {
   const path = new URL('index.html', output)
   const html = await readFile(path, 'utf8')
   const configured = loadEnv('production', process.cwd(), 'VITE_').VITE_SITE_ORIGIN?.trim()
-  let page = html.replace('<!--app-html-->', () => render())
+  const manifest = JSON.parse(await readFile(new URL('.vite/manifest.json', output), 'utf8'))
+  const markup = render().replace(/\b(src|href)="\/((?:src\/)[^"]+)"/g, (_, attribute, source) => {
+    const asset = manifest[source]
+    if (!asset) throw new Error(`Missing production asset for ${source}`)
+    return `${attribute}="/${asset.file}"`
+  })
+  let page = html.replace('<!--app-html-->', () => markup)
   if (configured) {
     const url = new URL(configured)
     if (url.protocol !== 'https:' || ![url.origin, url.origin + '/'].includes(configured)) {

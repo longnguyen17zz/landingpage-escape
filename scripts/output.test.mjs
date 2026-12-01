@@ -16,3 +16,13 @@ test('publication does not fabricate evidence or missing experience links', () =
   assert.doesNotMatch(html, /id="stories"|trainghiem\.ppsvietnam\.edu\.vn/)
   if (!process.env.VITE_LEAD_ENDPOINT) assert.match(html, /Biểu mẫu đăng ký tư vấn hiện chưa mở/)
 })
+
+test('prerendered portraits reference published WebP files', async () => {
+  const images = [...html.matchAll(/(?:src|href)="([^"]+\.webp)"/g)].map((match) => match[1])
+  assert.equal(images.length, 9)
+  for (const image of images) {
+    assert.match(image, /^\/assets\//)
+    const bytes = await readFile(new URL('../dist' + image, import.meta.url))
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
+  }
+})
