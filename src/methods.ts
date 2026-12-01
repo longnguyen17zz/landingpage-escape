@@ -16,14 +16,14 @@ export interface Method {
 export const methods: Method[] = [
   {
     id: 'essence', letter: 'E', name: 'Essence', subtitle: 'Ngữ pháp hiểu bản chất',
-    intro: 'Essence mở đầu lộ trình ESCAPE bằng một câu hỏi: cấu trúc này giúp mình diễn đạt ý gì trong tình huống cụ thể?',
+    intro: 'Bước 1 trong lộ trình ESCAPE (Essence): Trước khi ghép câu hay luyện phản xạ nói, bạn cần thoát khỏi thói quen học thuộc công thức máy móc để hiểu đúng bản chất đằng sau mỗi cấu trúc. Cùng xem khắc phục nhé!',
     pain: [
-      'Nhớ công thức và dấu hiệu nhận biết, nhưng khi nói vẫn lúng túng chọn thì.',
-      'Chia đúng động từ khi làm bài, nhưng khó giải thích vì sao cấu trúc đó hợp với tình huống.',
-      'Dễ ghép câu theo trật tự tiếng Việt, khiến câu tiếng Anh thiếu tự nhiên hoặc lệch ý.',
+      'Nhớ công thức nhưng vẫn lúng túng khi chọn thì.',
+      'Chia đúng động từ nhưng chưa hiểu vì sao.',
+      'Viết và nói dễ thiếu tự nhiên.',
     ],
-    cause: 'Khi học công thức tách khỏi ngữ cảnh, bạn ít có cơ hội hiểu cấu trúc đang diễn đạt ý gì.',
-    solution: 'Xác định chức năng và sắc thái nghĩa của từng cấu trúc. Đặt hai cách nói cạnh nhau trong một tình huống cụ thể, rồi chọn câu truyền đúng ý bạn muốn nói.',
+    cause: 'Học công thức tách khỏi ngữ cảnh.',
+    solution: 'Đặt hai cách nói vào cùng một tình huống để thấy nghĩa thay đổi ra sao.',
     practice: [
       { label: 'Quan sát ngữ cảnh', detail: 'Đọc tình huống và xác định điều người nói muốn diễn đạt.' },
       { label: 'So sánh cấu trúc', detail: 'Đặt hai câu dễ nhầm cạnh nhau để xem ý nghĩa thay đổi ở đâu.' },

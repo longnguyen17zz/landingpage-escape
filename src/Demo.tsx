@@ -1,17 +1,15 @@
 import { useState, type ReactNode } from "react"
 import "./demo.css"
 
-function Frame({ children, reset, resetAtEnd = false }: {
-  children: ReactNode
-  reset: () => void
-  resetAtEnd?: boolean
-}) {
-  const resetButton = <button type="button" className="escape-demo-reset" onClick={reset}>Đặt lại</button>
+function Frame({ children, reset }: { children: ReactNode; reset?: () => void }) {
   return (
     <div className="escape-demo">
-      {!resetAtEnd && <div className="escape-demo-top">{resetButton}</div>}
+      {reset && (
+        <div className="escape-demo-top">
+          <button type="button" className="escape-demo-reset" onClick={reset}>Đặt lại</button>
+        </div>
+      )}
       {children}
-      {resetAtEnd && <div className="escape-demo-bottom">{resetButton}</div>}
     </div>
   )
 }
@@ -39,7 +37,7 @@ function Essence() {
   const [tense, setTense] = useState<(typeof tenseOptions)[number]>(tenseOptions[0])
   const continuing = tense === tenseOptions[1]
   return (
-    <Frame reset={() => setTense(tenseOptions[0])} resetAtEnd>
+    <Frame>
       <div className="essence-comparison" role="group" aria-label="Chọn câu theo thời gian">
         {tenseOptions.map((option, index) => (
           <button key={option} type="button" aria-pressed={option === tense} onClick={() => setTense(option)}>

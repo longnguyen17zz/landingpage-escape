@@ -670,9 +670,9 @@ html{scroll-behavior:auto}
 .student-pain-list li::marker { color: #a97717; }
 
 .method-essence .method-heading { margin-bottom: 12px; }
-.method-essence .method-intro { margin-bottom: 17px; }
+/* .method-essence .method-intro { margin-bottom: 17px; } */
 .method-essence .method-summary {
-  grid-template-columns: minmax(100px, .64fr) minmax(0, 1.8fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(100px, 1.3fr) minmax(0, 1.8fr) minmax(0, 1.3fr);
   align-items: start;
   gap: clamp(12px, 2vw, 25px);
   margin-bottom: 12px;
@@ -683,11 +683,6 @@ html{scroll-behavior:auto}
 }
 .method-essence .method-portrait img { max-width: 180px; }
 .method-essence .method-example { margin-top: 13px; }
-.method-essence .escape-demo-bottom {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 8px;
-}
 .method-essence .method-visual::before { background: radial-gradient(ellipse, #dcecff, transparent 72%); }
 .method-essence .method-pain { padding: 3px 0; background: radial-gradient(ellipse, #fff3f399, transparent 75%); }
 .method-essence .solution {
@@ -768,9 +763,9 @@ html{scroll-behavior:auto}
 
 .method-pain-list { margin: 0 0 .7em; padding-inline-start: 1.35em; color: var(--muted); }
 .method-pain-list li + li { margin-top: 3px; }
-.method-pain-list li::marker { color: #9b6712; }
+.method-pain-list li::marker { content: "–  "; color: #9b6712; }
 
-.method-intro { max-width: 68ch; color: var(--muted); margin-bottom: 20px; }
+.method-intro {color: var(--muted); margin-bottom: 20px; }
 .practice-detail { display: block; color: var(--muted); }
 .method-actions { display: flex; flex: none; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .method-next { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; text-underline-offset: 4px; }

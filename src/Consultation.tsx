@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { difficulties, isLeadEnabled, isLeadMock, privacyUrl, readLead, roles, submitLead, validateLead, type Lead } from './lead'
 
 type Feedback = { kind: 'pending' | 'success' | 'error'; message: string }
