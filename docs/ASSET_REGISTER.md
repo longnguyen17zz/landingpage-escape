@@ -29,3 +29,5 @@ Tạo bằng ImageGen tích hợp từ ảnh tham chiếu thầy Phúc áo sơ m
 | expand | Chợt nảy ra ý tưởng, cầm bút và sổ, nhìn chếch lên. |
 
 Lưu tại src/assets/methods. Trên trang, mỗi ảnh được ghi là minh họa AI.
+
+Ảnh hero đôi mới nằm tại src/assets/teacher-duo-hero.webp. Prompt ImageGen dùng hai chân dung làm tham chiếu danh tính, thầy Phúc bên trái và thầy Riley bên phải, khung ngang eo, vest navy và sơ mi trắng, ánh sáng studio dịu, nền alpha trong suốt. Ảnh hiển thị với nhãn minh họa AI.

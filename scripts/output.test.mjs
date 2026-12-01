@@ -1,4 +1,4 @@
-﻿import { test } from 'node:test'
+import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
@@ -13,13 +13,15 @@ test('the production HTML includes all seven methods in order without JavaScript
 })
 
 test('publication does not fabricate evidence or missing experience links', () => {
-  assert.doesNotMatch(html, /id="stories"|trainghiem\.ppsvietnam\.edu\.vn/)
+  assert.match(html, /id="why-escape"[\s\S]*id="stories"[\s\S]*id="essence"/)
+  assert.doesNotMatch(html, /Nguyễn Trọng Quý|Nguyễn Anh Nhật Minh|testimonial-[12]\.webp|trainghiem\.ppsvietnam\.edu\.vn/)
   if (!process.env.VITE_LEAD_ENDPOINT) assert.match(html, /Biểu mẫu đăng ký tư vấn hiện chưa mở/)
 })
 
 test('prerendered portraits reference published WebP files', async () => {
-  const images = [...html.matchAll(/(?:src|href)="([^"]+\.webp)"/g)].map((match) => match[1])
-  assert.equal(images.length, 9)
+  const images = [...new Set([...html.matchAll(/(?:src|href)="([^"]+\.webp)"/g)].map((match) => match[1]))]
+  assert.equal(images.length, 8)
+  assert.ok(images.some((image) => image.startsWith('/assets/teacher-duo-hero-')))
   for (const image of images) {
     assert.match(image, /^\/assets\//)
     const bytes = await readFile(new URL('../dist' + image, import.meta.url))

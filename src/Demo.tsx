@@ -1,18 +1,17 @@
-﻿import { useState, type ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import "./demo.css"
 
-function Frame({ children, reset, provisional = false }: {
+function Frame({ children, reset, resetAtEnd = false }: {
   children: ReactNode
   reset: () => void
-  provisional?: boolean
+  resetAtEnd?: boolean
 }) {
+  const resetButton = <button type="button" className="escape-demo-reset" onClick={reset}>Đặt lại</button>
   return (
     <div className="escape-demo">
-      <div className="escape-demo-top">
-        <span>{provisional ? "Minh họa đề xuất" : "Minh họa tương tác"}</span>
-        <button type="button" className="escape-demo-reset" onClick={reset}>Đặt lại</button>
-      </div>
+      {!resetAtEnd && <div className="escape-demo-top">{resetButton}</div>}
       {children}
+      {resetAtEnd && <div className="escape-demo-bottom">{resetButton}</div>}
     </div>
   )
 }
@@ -40,14 +39,22 @@ function Essence() {
   const [tense, setTense] = useState<(typeof tenseOptions)[number]>(tenseOptions[0])
   const continuing = tense === tenseOptions[1]
   return (
-    <Frame reset={() => setTense(tenseOptions[0])} provisional>
-      <Choices options={tenseOptions} selected={tense} choose={setTense} label="Chọn câu theo thời gian" />
+    <Frame reset={() => setTense(tenseOptions[0])} resetAtEnd>
+      <div className="essence-comparison" role="group" aria-label="Chọn câu theo thời gian">
+        {tenseOptions.map((option, index) => (
+          <button key={option} type="button" aria-pressed={option === tense} onClick={() => setTense(option)}>
+            <span className="essence-comparison-label">{index === 0 ? 'Giai đoạn đã qua' : 'Kéo dài đến hiện tại'}</span>
+            <span lang="en">{option}</span>
+          </button>
+        ))}
+        <span className="essence-comparison-arrow" aria-hidden="true">→</span>
+      </div>
       <div aria-hidden="true" className="escape-demo-timeline">
         <div className="escape-demo-duration" data-continuing={continuing} />
       </div>
       <div className="escape-demo-timeline-labels" aria-hidden="true"><span>Quá khứ</span><span>Hiện tại</span></div>
       <p className="escape-demo-result" aria-live="polite">
-        {continuing ? "Trong ngữ cảnh này, người nói đã sống ở đây 5 năm và hiện vẫn sống ở đây." : "Khoảng thời gian 5 năm đã kết thúc trước hiện tại."}
+        {continuing ? "Khoảng thời gian 5 năm bắt đầu trong quá khứ và kéo dài đến hiện tại. Trong ngữ cảnh này, người nói vẫn sống ở đây." : "Khoảng thời gian 5 năm đã kết thúc trong quá khứ. Trong ngữ cảnh này, người nói hiện không còn sống ở đây."}
       </p>
     </Frame>
   )
@@ -169,7 +176,7 @@ function Expand() {
   const [vertical, setVertical] = useState(false)
   const [horizontal, setHorizontal] = useState(false)
   return (
-    <Frame reset={() => { setVertical(false); setHorizontal(false) }} provisional>
+    <Frame reset={() => { setVertical(false); setHorizontal(false) }}>
       <div className="escape-demo-tree">
         <strong lang="en">Holiday</strong>
         {vertical && (

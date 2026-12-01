@@ -19,3 +19,5 @@ Các quyết định kỹ thuật nằm trong DECISION_LOG. Tài liệu nguồn 
 01/12/2026 — Đã dùng ImageGen để tạo 7 chân dung minh họa dựa trên ảnh thầy Phúc. Ảnh WebP trong suốt được tải lười trong từng khối và có nhãn minh họa AI. Build, TypeScript và hai ca test đầu ra qua. Chrome ở 390 và 1440 px tải đủ 7 ảnh, không tràn ngang và demo Articulate vẫn hoạt động. Bộ ảnh xem tại screenshots/method-portraits.jpg.
 
 01/12/2026 — Hero đổi sang hai vòng chữ lồng nhau dựng bằng SVG, dùng hai chân dung WebP rời khớp ảnh tham chiếu. Chrome qua kiểm tra tại 390/768/1440/1920 px. Build và hai test đầu ra qua.
+
+01/12/2026 — Thêm khối 5 chia sẻ học viên ngay dưới tổng quan ESCAPE. Dữ liệu lấy từ FEEDBACK_HOC_VIEN.md do PO cung cấp. Hai chia sẻ của học viên THCS được diễn giải và ẩn danh trong khi chờ quyền công bố. Nguồn chưa có thông tin cách học viên tìm đến PPS, lộ trình riêng theo ESCAPE hoặc link video. Kiểm tra 5 lựa chọn bằng bàn phím, tải ảnh và chống tràn ngang ở 390/1440 px. Build và test đều qua.

@@ -1,14 +1,15 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { methods } from './methods'
 import Demo from './Demo'
 import Consultation from './Consultation'
+import StudentStories from './StudentStories'
 import { privacyUrl } from './lead'
 import HeroPortrait from './HeroPortrait'
 import './styles.css'
 
 const navigation = [
   ['why-escape', 'ESCAPE là gì?'], ['principles', '6 nguyên tắc'],
-  ['stories', 'Kết quả'], ['teachers', 'Hai thầy'], ['faq', 'FAQ'],
+  ['stories', 'Chia sẻ học viên'], ['teachers', 'Hai thầy'], ['faq', 'FAQ'],
 ]
 
 const principles = [
@@ -30,18 +31,15 @@ const questions = [
   ['Ai nghiên cứu phương pháp ESCAPE?', 'Thầy Nguyễn Hữu Phúc nghiên cứu, xây dựng và giảng dạy ESCAPE. Thầy Riley tham gia giảng dạy.'],
 ]
 
-const preview = import.meta.env.DEV
-const navLinks = preview ? navigation : navigation.filter(([id]) => id !== 'stories')
-
 function Header() {
   return <header className="header">
     <div className="wrap header-inner">
       <a href="#hero" className="brand"><span className="brand-mark" aria-hidden="true">P</span>PPS Vietnam</a>
-      <nav className="desktop-nav" aria-label="Điều hướng chính">{navLinks.map(([id, title]) => <a key={id} href={'#' + id}>{title}</a>)}</nav>
+      <nav className="desktop-nav" aria-label="Điều hướng chính">{navigation.map(([id, title]) => <a key={id} href={'#' + id}>{title}</a>)}</nav>
       <a className="button header-cta" href="#consultation">Đăng ký tư vấn</a>
       <details className="mobile-nav">
         <summary>Menu</summary>
-        <nav aria-label="Điều hướng di động">{navLinks.map(([id, title]) =>
+        <nav aria-label="Điều hướng di động">{navigation.map(([id, title]) =>
           <a key={id} href={'#' + id} onClick={event => event.currentTarget.closest('details')?.removeAttribute('open')}>{title}</a>)}
           <a href="#consultation" onClick={event => event.currentTarget.closest('details')?.removeAttribute('open')}>Đăng ký tư vấn</a>
         </nav>
@@ -57,7 +55,9 @@ function Hero() {
         <div className="eyebrow"><span /> PPS VIETNAM · PHƯƠNG PHÁP HỌC TIẾNG ANH</div>
         <h1 aria-label="ESCAPE — Deep Processing Method"><span className="hero-word">ESCAPE</span><span className="hero-subtitle">Deep Processing Method</span></h1>
         <p className="hero-lead">Hệ thống phương pháp học tiếng Anh được nghiên cứu dành riêng cho người Việt.</p>
-        <p className="hero-slogan">Thay đổi cách học. Khai mở năng lực ngôn ngữ.</p>
+        <p className="hero-slogan">- Học nhiều không đồng nghĩa với sử dụng được nhiều.</p>
+        <p className="hero-slogan">- Thử thay đổi cách học trước khi tăng số giờ học.</p>
+
       </div>
       <HeroPortrait />
     </div>
@@ -66,9 +66,9 @@ function Hero() {
         <li><span aria-hidden="true">◎</span>Hiểu sâu bản chất</li>
         <li><span aria-hidden="true">⊕</span>Kết nối kiến thức</li>
         <li><span aria-hidden="true">✓</span>Luyện tập có hệ thống</li>
-        <li><span aria-hidden="true">✦</span>Vận dụng nghe, nói, đọc, viết</li>
+        <li><span aria-hidden="true">✦</span>Bứt phá 4 kỹ năng</li>
       </ul>
-      <div className="actions"><a className="button" href="#why-escape">Khám phá ESCAPE</a><a className="button secondary" href="#essence-example">Trải nghiệm phương pháp</a></div>
+      <div className="actions"><a className="button hero-cta" href="#consultation">Đăng ký tư vấn</a></div>
     </div>
   </section>
 }
@@ -78,7 +78,10 @@ function WhyEscape() {
     <div className="overview-copy">
       <div className="eyebrow"><span /> TRIẾT LÝ PHƯƠNG PHÁP</div>
       <h2><em>ESCAPE</em> là gì?</h2>
-      <p className="intro">Phản xạ tiếng Việt có thể gây khó khăn khi xử lý tiếng Anh. Mỗi nguyên tắc ESCAPE hướng đến rèn một phản xạ cụ thể để bạn hiểu, kết nối và vận dụng tiếng Anh trong ngữ cảnh.</p>
+      <p className="intro">Xuất phát từ việc người Việt học tiếng Anh khó → vì mang phản xạ của hệ tiếng Việt vào một hệ vận hành ngược lại.</p>
+      <p className="intro"> Thầy Phúc người với 16+ năm giảng dạy Tiếng Anh đã đúc kết được kinh nghiệm này và cho ra đời bộ quy tắc tiền đề ESCAPE.</p>
+      <p className="intro">Vậy bạn có tò mò ESCAPE là gì? Cùng tìm hiểu nhé!</p>
+
     </div>
     <div className="philosophy">
       <h3 className="brush-label">Triết lý</h3>
@@ -87,10 +90,10 @@ function WhyEscape() {
     <div className="overview-principles" id="principles">
       <h3 className="brush-label"><span>6</span> nguyên tắc thành phần</h3>
       <div className="principle-grid" aria-label="Sáu nguyên tắc">
-        {principles.map(([letter, name, subtitle, id]) => <a className="principle" href={'#' + id} key={id}><span>{letter}</span><strong>{name}</strong><small>{subtitle}</small></a>)}
+        {principles.map(([letter, name, subtitle, id]) => <a className="principle" href={'#' + id} key={id}><span>{letter}</span><strong style={{fontSize: "1.3rem"}}>{name}</strong><small>{subtitle}</small></a>)}
       </div>
     </div>
-    <details className="overview-example"><summary>Ví dụ về phản xạ khi học tiếng Anh</summary><p>Tôi muốn gặp bố tôi. Dịch từng từ rồi xử lý ngữ pháp có thể làm gián đoạn phản xạ. Hãy luyện kết nối ý nghĩa với cấu trúc. <strong lang="en">I want to see my father.</strong></p></details>
+    <details className="overview-example"><summary>Ví dụ về phản xạ của người Việt khi học tiếng Anh</summary><p>Tôi muốn gặp bố tôi. Dịch từng từ rồi xử lý ngữ pháp có thể làm gián đoạn phản xạ. Hãy luyện kết nối ý nghĩa với cấu trúc. <strong lang="en">I want to see my father.</strong></p></details>
   </section>
 }
 
@@ -114,22 +117,27 @@ const methodPortraits = import.meta.glob<string>('./assets/methods/*.webp', {
 
 function MethodSection({ method, onConsult }: { method: typeof methods[number], onConsult: (source: string) => void }) {
   const portrait = methodPortraits['./assets/methods/' + method.id + '.webp']
+  const isEssence = method.id === 'essence'
   return <section className={'method method-' + method.id} id={method.id} data-method={method.id}>
     <div className="method-heading">
       <span className="method-letter" aria-hidden="true">{method.letter}</span>
       <div><h2>{method.name}</h2><p>{method.subtitle}</p></div>
     </div>
+    {method.intro && <p className="method-intro">{method.intro}</p>}
     <div className="method-summary">
       {portrait
         ? <figure className="method-visual method-portrait">
           <img src={portrait} width={600} height={600} loading="lazy" decoding="async" alt="" />
           <span className="portrait-symbol" aria-hidden="true">{methodVisuals[method.id]}</span>
-          <figcaption>Ảnh minh họa AI</figcaption>
+          {/* <figcaption>Ảnh minh họa AI</figcaption> */}
         </figure>
         : <div className="method-visual" aria-hidden="true"><span>{methodVisuals[method.id]}</span></div>}
       <div className="method-pain">
-        <h3>Nỗi đau thường gặp</h3><p>{method.pain}</p>
-        <h3>Nguyên nhân</h3><p>{method.cause}</p>
+        <h3>Nỗi đau thường gặp</h3>
+        {Array.isArray(method.pain)
+          ? <ul className="method-pain-list">{method.pain.map(pain => <li key={pain}>{pain}</li>)}</ul>
+          : <p>{method.pain}</p>}
+        {isEssence && <><h3>Nguyên nhân</h3><p>{method.cause}</p></>}
       </div>
       <div className="solution"><h3>Giải pháp {method.name}</h3><p>{method.solution}</p></div>
     </div>
@@ -139,13 +147,19 @@ function MethodSection({ method, onConsult }: { method: typeof methods[number], 
     </div>
     <div className="method-practice">
       <h3 className="brush-label">Quy trình luyện tập</h3>
-      <ol className="practice">{method.practice.map(step => <li key={step}>{step}</li>)}</ol>
+      <ol className="practice">
+        {method.practice.map(step => typeof step === 'string'
+          ? <li key={step}>{step}</li>
+          : <li key={step.label}><div><strong>{step.label}</strong><span className="practice-detail">{step.detail}</span></div></li>)}
+      </ol>
     </div>
     <div className="method-value">
       <div><h3>Giá trị khi luyện tập</h3><p>{method.value}</p>
         {method.note && <p className="method-note">{method.note}</p>}
         {method.id === 'connect-vocabulary' && <p className="method-note">Trải nghiệm trực tuyến hiện chưa mở trên trang này.</p>}
       </div>
+      <div className="method-actions">
+        {isEssence && <a className="method-next" href="#system">Tiếp theo · S — System</a>}
         <a className="button secondary" href={'?source=' + method.id + '#consultation'} onClick={event => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
           event.preventDefault()
@@ -155,15 +169,9 @@ function MethodSection({ method, onConsult }: { method: typeof methods[number], 
           history.pushState(null, '', url)
           onConsult(method.id)
           document.getElementById('consultation')?.scrollIntoView()
-        }}>Tư vấn về {method.subtitle.toLocaleLowerCase('vi')}</a>
+        }}>{isEssence ? 'Đăng ký tư vấn lộ trình ESCAPE' : 'Tư vấn về ' + method.subtitle.toLocaleLowerCase('vi')}</a>
+      </div>
     </div>
-  </section>
-}
-
-function Stories() {
-  return <section id="stories" className="section-pad wrap stories">
-    <div className="eyebrow"><span /> KẾT QUẢ HỌC VIÊN</div><h2>Đừng chỉ nghe chúng tôi nói.<br /><em>Hãy kiểm chứng.</em></h2>
-    <div className="translation"><strong>Bản xem trước</strong><p>Phần câu chuyện học viên sẽ hiển thị khi minh chứng và quyền công bố được xác nhận.</p></div>
   </section>
 }
 
@@ -199,10 +207,10 @@ export default function App() {
     return () => window.removeEventListener('popstate', sync)
   }, [])
   return <><a href="#main" className="skip">Đến nội dung chính</a><Header /><main id="main">
-    <Hero /><WhyEscape />
+    <Hero /><WhyEscape /><StudentStories />
     <div className="wrap learning-layout"><EscapeRail /><div className="method-list">
       {methods.map(method => <MethodSection key={method.id} method={method} onConsult={setSource} />)}
     </div></div>
-    {preview && <Stories />}<Teachers /><FAQ /><Consultation source={source} />
+    <Teachers /><FAQ /><Consultation source={source} />
   </main><footer className="footer"><div className="wrap"><a href="#hero" className="brand"><span className="brand-mark" aria-hidden="true">P</span>PPS Vietnam</a><span>ESCAPE — Deep Processing Method</span>{privacyUrl && <a href={privacyUrl}>Chính sách bảo mật</a>}</div></footer></>
 }

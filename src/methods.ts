@@ -3,10 +3,11 @@ export interface Method {
   letter: string;
   name: string;
   subtitle: string;
-  pain: string;
+  pain: string | string[];
   cause: string;
   solution: string;
-  practice: string[];
+  practice: (string | { label: string; detail: string })[];
+  intro?: string;
   example: string;
   value: string;
   note?: string;
@@ -15,12 +16,22 @@ export interface Method {
 export const methods: Method[] = [
   {
     id: 'essence', letter: 'E', name: 'Essence', subtitle: 'Ngữ pháp hiểu bản chất',
-    pain: 'Thuộc công thức nhưng khó chọn cấu trúc phù hợp khi viết. Bài Writing thường chỉ dùng các cấu trúc đơn giản.',
-    cause: 'Ghi nhớ hình thức mà chưa gắn cấu trúc với ý nghĩa và ngữ cảnh.',
-    solution: 'Hiểu chức năng và ý nghĩa của cấu trúc, đối chiếu các tình huống rồi vận dụng.',
-    practice: ['Quan sát ngữ cảnh', 'So sánh cấu trúc', 'Giải thích lựa chọn', 'Viết lại'],
-    example: 'I lived here for five years nói về một giai đoạn đã qua. Trong ngữ cảnh minh họa, I have lived here for five years nói về một giai đoạn kéo dài đến hiện tại.',
-    value: 'Chọn cấu trúc có chủ đích.',
+    intro: 'Essence mở đầu lộ trình ESCAPE bằng một câu hỏi: cấu trúc này giúp mình diễn đạt ý gì trong tình huống cụ thể?',
+    pain: [
+      'Nhớ công thức và dấu hiệu nhận biết, nhưng khi nói vẫn lúng túng chọn thì.',
+      'Chia đúng động từ khi làm bài, nhưng khó giải thích vì sao cấu trúc đó hợp với tình huống.',
+      'Dễ ghép câu theo trật tự tiếng Việt, khiến câu tiếng Anh thiếu tự nhiên hoặc lệch ý.',
+    ],
+    cause: 'Khi học công thức tách khỏi ngữ cảnh, bạn ít có cơ hội hiểu cấu trúc đang diễn đạt ý gì.',
+    solution: 'Xác định chức năng và sắc thái nghĩa của từng cấu trúc. Đặt hai cách nói cạnh nhau trong một tình huống cụ thể, rồi chọn câu truyền đúng ý bạn muốn nói.',
+    practice: [
+      { label: 'Quan sát ngữ cảnh', detail: 'Đọc tình huống và xác định điều người nói muốn diễn đạt.' },
+      { label: 'So sánh cấu trúc', detail: 'Đặt hai câu dễ nhầm cạnh nhau để xem ý nghĩa thay đổi ở đâu.' },
+      { label: 'Giải thích lựa chọn', detail: 'Tự nói rõ vì sao bạn chọn câu này trong tình huống đó.' },
+      { label: 'Viết lại và vận dụng', detail: 'Dùng cấu trúc vừa học để đặt một câu về chính bạn.' },
+    ],
+    example: 'Cùng nói về việc sống ở một nơi trong 5 năm, hai câu khác nhau ở đâu? Chọn từng câu để xem khoảng thời gian thay đổi trên dòng thời gian.',
+    value: 'Chọn được cấu trúc phù hợp với điều bạn muốn nói hoặc viết, rồi giải thích được vì sao mình chọn nó.',
     note: 'Quy trình và ví dụ minh họa đề xuất, chờ thầy duyệt.',
   },
   {
