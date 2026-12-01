@@ -780,3 +780,24 @@ html{scroll-behavior:auto}
 @media (max-width: 760px) {
   .method-actions { justify-content: flex-start; }
 }
+
+.student-journey { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.student-overview-viewport {
+  width: 94%;
+  margin-inline: auto;
+  max-height: clamp(320px, 52vh, 490px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d8b75e transparent;
+}
+.student-overview-list { list-style: none; padding: 0 5px; margin: 0; }
+.student-overview-list > li { padding-bottom: 14px; }
+.student-overview .student-story { animation: none; }
+@media (max-width: 760px) {
+  .student-journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .student-overview-viewport { max-height: min(580px, 70vh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .student-overview-repeat { display: none; }
+}

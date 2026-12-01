@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 interface StudentStory {
   name: string
@@ -76,10 +76,94 @@ const stories: StudentStory[] = [
   },
 ]
 
-export default function StudentStories() {
-  const [selected, setSelected] = useState(0)
-  const story = stories[selected]
+function StudentCard({ story }: { story: StudentStory }) {
   const { score, initialBand, photo } = story
+  return (
+    <article className="student-story">
+      <div className="student-story-aside">
+        <div className="student-story-profile">
+          {photo && <img src={photo} alt="" width={78} height={78} loading="lazy" />}
+          <div>
+            <h3>{story.name}</h3>
+            {story.school && <p>{story.school}</p>}
+          </div>
+        </div>
+        <dl className="student-progress" tabIndex={0} aria-label="Thời lượng và kết quả học tập">
+          <div><dt>Thời lượng học</dt><dd>20–40 giờ</dd></div>
+          <div><dt>{initialBand ? 'Band đầu vào' : 'Khoảng band đầu vào'}</dt><dd>IELTS {initialBand ?? '4.0–5.0'}</dd></div>
+          {score && <div><dt>Kết quả hiện tại</dt><dd>IELTS {score}</dd></div>}
+        </dl>
+      </div>
+      <div className="student-story-copy">
+        <h3 className="student-story-pain">{story.pain}</h3>
+        <p>{story.journey}</p>
+        <p className="student-study-note">{story.studyNote}</p>
+        {story.quote ? <blockquote>{story.reflection}</blockquote> : <p className="student-reflection">{story.reflection}</p>}
+        {story.videoUrl && <a className="button secondary" href={story.videoUrl}>Xem video chia sẻ</a>}
+      </div>
+    </article>
+  )
+}
+
+function StudentOverview() {
+  const viewport = useRef<HTMLDivElement>(null)
+  const firstPass = useRef<HTMLOListElement>(null)
+  const manualScrollUntil = useRef(0)
+
+  useEffect(() => {
+    const region = viewport.current
+    const list = firstPass.current
+    if (!region || !list) return
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    let lastTime = 0
+    let position = region.scrollTop
+
+    function move(now: number) {
+      if (!region || !list) return
+      if (lastTime && now >= manualScrollUntil.current && !region.matches(':hover, :focus-within')) {
+        position = (position + Math.min(now - lastTime, 50) * .027) % list.offsetHeight
+        region.scrollTop = position
+      } else {
+        position = region.scrollTop
+      }
+      lastTime = now
+      frame = requestAnimationFrame(move)
+    }
+
+    function sync() {
+      cancelAnimationFrame(frame)
+      lastTime = 0
+      if (!motion.matches) frame = requestAnimationFrame(move)
+    }
+
+    motion.addEventListener('change', sync)
+    sync()
+    return () => {
+      cancelAnimationFrame(frame)
+      motion.removeEventListener('change', sync)
+    }
+  }, [])
+
+  const holdScroll = () => { manualScrollUntil.current = performance.now() + 3500 }
+
+  return (
+    <div className="student-overview">
+      <div className="student-overview-viewport" ref={viewport} role="region" aria-label="Năm câu chuyện học viên"
+        tabIndex={0} onWheel={holdScroll} onTouchStart={holdScroll} onTouchMove={holdScroll}>
+        <ol className="student-overview-list" ref={firstPass}>
+          {stories.map(story => <li key={story.focus}><StudentCard story={story} /></li>)}
+        </ol>
+        <ol className="student-overview-list student-overview-repeat" aria-hidden="true" inert>
+          {stories.map(story => <li key={story.focus}><StudentCard story={story} /></li>)}
+        </ol>
+      </div>
+    </div>
+  )
+}
+
+export default function StudentStories() {
+  const [selected, setSelected] = useState<number | 'overview'>('overview')
 
   return (
     <section id="stories" className="wrap section-pad student-stories" aria-labelledby="student-stories-title">
@@ -90,10 +174,11 @@ export default function StudentStories() {
           <li>Hiểu bài nhưng ngại lên tiếng vì sợ nói sai.</li>
           <li>Luyện đều mà điểm IELTS vẫn chững lại.</li>
         </ul>
-        <p>Chọn điều bạn đang vướng để xem học viên PPS đã thay đổi cách học ra sao.</p>
+        <p>Cùng xem sơ qua xem bạn có gặp vướng mắc như những học viên đã từng tới PPS và cách họ thay đổi cách học nhé.</p>
       </header>
 
       <ol className="student-journey" aria-label="Chọn câu chuyện học viên">
+        <li><button type="button" aria-pressed={selected === 'overview'} aria-controls="student-story-panel" onClick={() => setSelected('overview')}>Tổng quan</button></li>
         {stories.map(({ focus }, index) => (
           <li key={focus}>
             <button type="button" aria-pressed={selected === index} aria-controls="student-story-panel" onClick={() => setSelected(index)}>{focus}</button>
@@ -101,30 +186,10 @@ export default function StudentStories() {
         ))}
       </ol>
 
-      <div id="student-story-panel" aria-live="polite">
-        <article className="student-story" key={story.focus}>
-          <div className="student-story-aside">
-            <div className="student-story-profile">
-              {photo && <img src={photo} alt="" width={78} height={78} loading="lazy" />}
-              <div>
-                <h3>{story.name}</h3>
-                {story.school && <p>{story.school}</p>}
-              </div>
-            </div>
-            <dl className="student-progress" tabIndex={0} aria-label="Thời lượng và kết quả học tập">
-              <div><dt>Thời lượng học</dt><dd>20–40 giờ</dd></div>
-              <div><dt>{initialBand ? 'Band đầu vào' : 'Khoảng band đầu vào'}</dt><dd>IELTS {initialBand ?? '4.0–5.0'}</dd></div>
-              {score && <div><dt>Kết quả hiện tại</dt><dd>IELTS {score}</dd></div>}
-            </dl>
-          </div>
-          <div className="student-story-copy">
-            <h3 className="student-story-pain">{story.pain}</h3>
-            <p>{story.journey}</p>
-            <p className="student-study-note">{story.studyNote}</p>
-            {story.quote ? <blockquote>{story.reflection}</blockquote> : <p className="student-reflection">{story.reflection}</p>}
-            {story.videoUrl && <a className="button secondary" href={story.videoUrl}>Xem video chia sẻ</a>}
-          </div>
-        </article>
+      <div id="student-story-panel" aria-live={selected === 'overview' ? 'off' : 'polite'}>
+        {selected === 'overview'
+          ? <StudentOverview />
+          : <StudentCard key={stories[selected].focus} story={stories[selected]} />}
       </div>
     </section>
   )
