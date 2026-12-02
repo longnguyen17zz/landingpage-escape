@@ -1,15 +1,16 @@
 const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
 const sourceKeys = new Set(['hero', 'essence', 'system', 'connect-vocabulary', 'connect-listening', 'articulate', 'push', 'expand', 'consultation'])
 
-export const roles = ['Học sinh', 'Phụ huynh', 'Sinh viên', 'Người đi làm', 'Khác']
-export const difficulties = ['Nghe', 'Nói', 'Đọc', 'Viết', 'Từ vựng', 'Ngữ pháp']
+export const levels = ['Mất gốc hoặc mới bắt đầu', 'Khoảng 3.0 đến 4.0', 'Khoảng 4.5 đến 5.5', 'Khoảng 6.0 trở lên', 'Chưa biết, cần kiểm tra']
+export const goals = ['5.5', '6.0', '6.5', '7.0', '7.5 trở lên', 'Chưa rõ, cần tư vấn']
+export const calltimes = ['Nhắn Zalo trước, chưa cần gọi', 'Sáng (8h–12h)', 'Chiều (13h–17h)', 'Tối (18h–21h)']
 
 export interface Lead {
   name: string
   phone: string
-  role: string
-  difficulties: string[]
+  level: string
   goal: string
+  calltime: string
   consent: boolean
   source: string
   utm: Record<string, string>
@@ -32,9 +33,9 @@ export function readLead(data: FormData, source: string): Lead {
   return {
     name: String(data.get('name') ?? '').trim(),
     phone: String(data.get('phone') ?? '').replace(/[\s.()-]/g, ''),
-    role: String(data.get('role') ?? ''),
-    difficulties: data.getAll('difficulties').map(String),
+    level: String(data.get('level') ?? ''),
     goal: String(data.get('goal') ?? '').trim(),
+    calltime: String(data.get('calltime') ?? ''),
     consent: data.has('consent'),
     source: sourceKeys.has(source) ? source : 'consultation',
     utm,
@@ -45,9 +46,9 @@ export function readLead(data: FormData, source: string): Lead {
 export function validateLead(lead: Lead): { field: string; message: string } | undefined {
   if (lead.name.length < 2 || lead.name.length > 80) return { field: 'name', message: 'Nhập họ và tên từ 2 đến 80 ký tự.' }
   if (!/^(?:0|\+84)\d{9}$/.test(lead.phone)) return { field: 'phone', message: 'Nhập số điện thoại Việt Nam gồm 10 chữ số hoặc dùng mã +84.' }
-  if (!roles.includes(lead.role)) return { field: 'role', message: 'Chọn đối tượng đăng ký.' }
-  if (!lead.difficulties.length || lead.difficulties.some((value) => !difficulties.includes(value))) return { field: 'difficulties', message: 'Chọn ít nhất một khó khăn bạn muốn trao đổi.' }
-  if (lead.goal.length > 240) return { field: 'goal', message: 'Giới hạn mục tiêu trong 240 ký tự.' }
+  if (lead.level && !levels.includes(lead.level)) return { field: 'level', message: 'Chọn một trình độ trong danh sách.' }
+  if (lead.goal && !goals.includes(lead.goal)) return { field: 'goal', message: 'Chọn một mục tiêu trong danh sách.' }
+  if (lead.calltime && !calltimes.includes(lead.calltime)) return { field: 'calltime', message: 'Chọn một giờ liên hệ trong danh sách.' }
   if (!lead.consent) return { field: 'consent', message: 'Xác nhận đồng ý trước khi gửi đăng ký.' }
 }
 

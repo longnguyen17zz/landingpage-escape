@@ -33,6 +33,31 @@ function Choices<T extends string>({ options, selected, choose, label }: {
 
 const tenseOptions = ["I lived here for five years", "I have lived here for five years"] as const
 
+function EssenceSentence() {
+  const [joined, setJoined] = useState(false)
+  return (
+    <Frame>
+      <div aria-live="polite">
+        {!joined && <p>Một số người sẽ chỉ máy móc như sau:</p>}
+        <p className="chapter-sentence chapter-essence-example" key={String(joined)} lang="en">
+          {joined ? <>Hoi An, <mark>which is a beautiful town</mark>, attracts many tourists every year.</> : <>Hoi An is a beautiful town.<br />Many tourists visit it every year.</>}
+        </p>
+        <div className="chapter-essence-meaning">
+          <p><strong>Nghĩa</strong> {joined ? 'Hội An, một thị trấn xinh đẹp, thu hút nhiều du khách mỗi năm.' : 'Hội An là một thị trấn xinh đẹp. Nhiều du khách đến đó mỗi năm.'}</p>
+          {joined && <p><strong>Vì sao?</strong> Mệnh đề <em lang="en">which is a beautiful town</em> bổ sung thông tin về Hội An. Ý chính vẫn là Hội An thu hút nhiều du khách mỗi năm.</p>}
+        </div>
+      </div>
+       <button className="chapter-essence-toggle" type="button" aria-pressed={joined} onClick={() => setJoined(!joined)}>
+        {joined ? 'Xem lại hai câu gốc' : 'Bấm xem Essence giúp bạn!'}
+      </button>
+      <p className="chapter-experience-link">
+        Bài thử này vận dụng mệnh đề quan hệ, một trong <strong>8 yếu tố ngữ pháp</strong> của PPS.
+        {' '}<a href="https://trainghiem.ppsvietnam.edu.vn/">Trải nghiệm phương pháp</a>
+      </p>
+    </Frame>
+  )
+}
+
 function Essence() {
   const [tense, setTense] = useState<(typeof tenseOptions)[number]>(tenseOptions[0])
   const continuing = tense === tenseOptions[1]
@@ -64,10 +89,46 @@ const stressContext = {
   LOVE: { jane: "You just like me.", emphasis: "Jack nhấn rằng mình yêu Jane." },
   YOU: { jane: "You love everyone.", emphasis: "Jack nhấn rằng Jane là người mình yêu." },
 }
+const stressFeedback = {
+  I: 'Nhấn I, bạn sẽ nghe ra điều Jack muốn làm rõ: chính anh ấy yêu Jane.',
+  LOVE: 'Nhấn love, Jack làm rõ cảm xúc của mình: anh ấy yêu Jane, hơn cả thích.',
+  YOU: 'Nhấn you, Jack làm rõ người anh ấy yêu: đó là Jane.',
+}
 
-function System() {
+function System({ compact = false }: { compact?: boolean }) {
   const [stress, setStress] = useState<(typeof stressOptions)[number]>("I")
   const [consonants, setConsonants] = useState(false)
+  const [mode, setMode] = useState<'stress' | 'sounds'>('stress')
+  if (compact) return (
+    <Frame>
+      <div className="chapter-system">
+        <div className="escape-demo-choices" role="group" aria-label="Bài luyện System">
+          <button type="button" aria-pressed={mode === 'stress'} onClick={() => setMode('stress')}>Trọng âm câu</button>
+          <button type="button" aria-pressed={mode === 'sounds'} onClick={() => setMode('sounds')}>Phụ âm</button>
+        </div>
+        {mode === 'stress' ? <>
+          <p className="chapter-system-prompt">Cùng một câu <q lang="en">I love you</q> từ Jack nói với Jane. Nếu nghe kĩ từng từ, bạn sẽ hiểu khác đi thế nào?</p>
+          <div className="chapter-stress-words" role="group" aria-label="Chọn từ được nhấn">
+            {stressOptions.map((word, index) => (
+              <button type="button" key={word} lang="en" aria-pressed={stress === word} onClick={() => setStress(word)}>
+                <span className="chapter-stress-wave" aria-hidden="true">
+                  {[7, 15, 24, 17, 9].map((height, bar) => <i key={bar} style={{ height }} />)}
+                </span>
+                {index === 0 ? 'I' : word.toLowerCase()}
+              </button>
+            ))}
+          </div>
+          <p className="chapter-system-feedback" aria-live="polite"><span key={stress}>{stressFeedback[stress]}</span></p>
+          <small>→ Khi nghe IELTS, để ý từ nổi bật để bắt ý chính.</small>
+        </> : <>
+          <p className="chapter-system-prompt">Tách phụ âm để dễ nhận ra từ khi nghe.</p>
+          <p className="chapter-sentence" aria-live="polite"><span lang="en">street</span> {consonants ? <mark>s · t · r · t</mark> : '/striːt/'}</p>
+          <button type="button" aria-pressed={consonants} onClick={() => setConsonants(!consonants)}>{consonants ? 'Xem phiên âm đầy đủ' : 'Hiện chuỗi phụ âm'}</button>
+          <small>Phát âm đầy đủ của từ là /striːt/.</small>
+        </>}
+      </div>
+    </Frame>
+  )
   return (
     <Frame reset={() => { setStress("I"); setConsonants(false) }}>
       <h3>Trọng âm trong câu</h3>
@@ -92,18 +153,29 @@ const vocabulary = ["car", "cat", "headphones", "drunk", "banana"]
 function ConnectVocabulary() {
   const [connected, setConnected] = useState(false)
   return (
-    <Frame reset={() => setConnected(false)}>
+    <Frame>
       <div className="escape-demo-chain" lang="en" data-connected={connected}>
         {vocabulary.map(word => <span key={word}>{word}</span>)}
       </div>
-      <button type="button" aria-pressed={connected} onClick={() => setConnected(true)}>Kết nối 5 từ</button>
+      <button type="button" aria-pressed={connected} onClick={() => setConnected(!connected)}>{connected ? 'Xem lại 5 từ' : 'Nối thành một cảnh'}</button>
       <div className="escape-demo-result" aria-live="polite">
         {connected && <>
-          <span className="escape-demo-vignette" aria-hidden="true">🎧 🐱 🚗 💥 🍌</span>
-          <p lang="en">The <mark>drunk</mark> <mark>cat</mark> wearing <mark>headphones</mark> was driving a <mark>car</mark> and crashed into a <mark>banana</mark> tree.</p>
-          <p>Con mèo say rượu đeo tai nghe đang lái ô tô và đâm vào cây chuối.</p>
+          <svg className="chapter-story-sketch" viewBox="0 0 216 45" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+            <path d="M10 24v-6a15 15 0 0 1 30 0v6M13 23h2v10h-3a4 4 0 0 1-4-4v-2a4 4 0 0 1 5-4Zm24 0h-2v10h3a4 4 0 0 0 4-4v-2a4 4 0 0 0-5-4Z" />
+            <path d="m17 20 2-6 5 4h3l5-4 1 6v7a8 8 0 0 1-16 0Zm5 5h.1m5.9 0h.1m-4 4 1 1 1-1" />
+            <path d="M49 25h21m65 0h23" strokeDasharray="2 5" opacity=".55" />
+            <path d="M78 29v-6l6-2 5-9h19l8 9 8 2v7h-5m-27 0h17m-26 0h-5m8-9h27m-14-9v9" />
+            <circle cx="88" cy="30" r="4" /><circle cx="114" cy="30" r="4" />
+            <path d="M182 36c4-7 5-14 4-22m0 2c-2-8-11-10-18-5 7 0 12 2 18 5Zm0 0c3-7 12-10 20-5-8 0-14 3-20 5Zm0 0c-7 0-13 6-13 12 4-5 8-8 13-12Zm0 0c8 1 13 6 14 12-5-5-9-8-14-12Zm-9 20h13" />
+          </svg>
+          <p className="chapter-response" lang="en">The <mark>drunk</mark> <mark>cat</mark> wearing <mark>headphones</mark> was driving a <mark>car</mark> and crashed into a <mark>banana</mark> tree.</p>
+          <p>Con mèo say rượu đeo tai nghe, lái ô tô rồi đâm vào cây chuối.</p>
         </>}
       </div>
+      <p className="chapter-experience-link">
+        Bài thử này dùng <strong>Phương pháp Từ kết nối</strong> để ghi nhớ từ qua một câu chuyện.
+        {' '}<a href="https://trainghiem.ppsvietnam.edu.vn/">Trải nghiệm phương pháp</a>
+      </p>
     </Frame>
   )
 }
@@ -111,101 +183,138 @@ function ConnectVocabulary() {
 function ConnectListening() {
   const [prediction, setPrediction] = useState(false)
   return (
-    <Frame reset={() => setPrediction(false)}>
-      <p>Đọc chủ đề Albert Einstein. Hãy nghĩ đến quốc tịch, năm sinh, công trình và giải Nobel trước khi dự đoán cụm từ phù hợp.</p>
+    <Frame>
+      <p>Chủ đề là tiểu sử Albert Einstein. Bạn đoán đoạn này sẽ nói về điều gì?</p>
       <div aria-live="polite">
         <p lang="en">Albert Einstein {prediction ? <mark>is famous around</mark> : "___ ___ ___"} the world.</p>
         <p lang="en">He is famous {prediction ? <mark>for</mark> : "___"} his work ...</p>
-        {prediction && <p className="escape-demo-result">Cụm từ dự đoán có thể giúp bạn nắm ý chính. Hãy kiểm tra dự đoán khi nghe một bài thật.</p>}
+        {prediction && <p className="escape-demo-result chapter-response">Bạn có thể đoán đoạn này nói về công trình khiến Einstein nổi tiếng. Khi nghe thật, kiểm tra xem dự đoán có khớp không.</p>}
       </div>
-      <button type="button" aria-pressed={prediction} onClick={() => setPrediction(value => !value)}>Hiện cụm từ dự đoán</button>
+      <button type="button" aria-pressed={prediction} onClick={() => setPrediction(value => !value)}>{prediction ? 'Thử đoán lại' : 'Xem một cách dự đoán'}</button>
     </Frame>
   )
 }
 
 function Articulate() {
-  const [listeners, setListeners] = useState(0)
+  const [showExample, setShowExample] = useState(false)
   return (
-    <Frame reset={() => setListeners(0)}>
+    <Frame>
       <div className="escape-demo-story">
-        <p lang="en">Passive → Active</p>
+        <span className="escape-demo-umbrella" aria-hidden="true">☂</span>
         <h3 lang="en">umbrella</h3>
-        <p lang="en">Something you hold over your head to keep yourself dry when it rains.</p>
+        <p>Bạn sẽ mô tả vật này thế nào nếu quên từ <em lang="en">umbrella</em>?</p>
+        <div aria-live="polite">{showExample && <p className="chapter-response" lang="en">Something you hold over your head to keep yourself dry when it rains.</p>}</div>
       </div>
-      <p>Thẻ truyện minh họa. Tập giải thích bằng tiếng Anh và lặp lại với 4–5 người nghe.</p>
-      <div className="escape-demo-signatures" aria-live="polite">
-        <span className="escape-demo-sr">{listeners}/5 lượt xác nhận minh họa</span>
-        {Array.from({ length: 5 }, (_, index) => <span key={index} aria-hidden="true" data-signed={index < listeners}>{index < listeners ? "✓" : index + 1}</span>)}
-      </div>
-      <button type="button" aria-disabled={listeners === 5} onClick={() => setListeners(value => Math.min(value + 1, 5))}>Thêm lượt xác nhận minh họa</button>
+      <button type="button" aria-pressed={showExample} onClick={() => setShowExample(!showExample)}>{showExample ? 'Ẩn câu mẫu' : 'Xem một cách nói'}</button>
     </Frame>
   )
 }
+
+const pushScores = [40, 55, 60, 60, 70]
+const pushTarget = 70
 
 function Push() {
   const [attempt, setAttempt] = useState(1)
   const [support, setSupport] = useState(false)
   const passed = attempt === 5
-  const canRequestSupport = attempt === 4
-  const tryAgain = () => {
-    if (!passed && (!canRequestSupport || support)) setAttempt(attempt + 1)
+  const needsHint = attempt === 4 && !support
+  const score = pushScores[attempt - 1]
+  const step = attempt + Number(support)
+  const totalSteps = 6
+  const instruction = passed
+    ? `Bạn đã đạt mục tiêu ${pushTarget}%. Có thể chuyển sang bài tiếp theo.`
+    : needsHint
+      ? 'Sau 4 lượt vẫn vướng cùng một đoạn. Đây là lúc xin gợi ý đúng chỗ.'
+      : support
+        ? 'Gợi ý mẫu: nghe lại đoạn từ 1:25 và tập trung vào câu bạn chưa bắt được.'
+        : `Còn ${pushTarget - score} điểm phần trăm nữa để đạt mục tiêu. Nghe lại đoạn chưa rõ rồi thử trả lời lần nữa.`
+
+  function advance() {
+    if (passed) {
+      setAttempt(1)
+      setSupport(false)
+    } else if (needsHint) {
+      setSupport(true)
+    } else {
+      setAttempt(attempt + 1)
+    }
   }
   return (
-    <Frame reset={() => { setAttempt(1); setSupport(false) }}>
-      <p>Dữ liệu mô phỏng. Mức đạt cá nhân trong ví dụ là 50%.</p>
+    <Frame>
+      <p><strong>Mô phỏng một bài luyện nghe</strong></p>
       <div aria-live="polite">
-        <p><strong>Lần {attempt} · {passed ? "55%" : "40%"}</strong></p>
-        <progress value={passed ? 55 : 40} max={100} aria-label="Tỷ lệ câu đúng mô phỏng" />
-        <p>{passed ? "Đạt mức yêu cầu, dừng luyện bài này." : "Chưa đạt mức yêu cầu."}</p>
+        <p>Lượt {attempt} · Đúng <strong>{score}%</strong> · Mục tiêu <strong>{pushTarget}%</strong></p>
+        <progress value={score} max={100} aria-label={`Tỷ lệ câu đúng mô phỏng, mục tiêu ${pushTarget}%`} />
+        <p className="chapter-response" key={instruction}>{instruction}</p>
+        <div className="push-demo-progress">
+          <div className="push-demo-dots" aria-hidden="true">
+            {Array.from({ length: totalSteps }, (_, index) => <span key={index} data-step={
+              index + 1 === step ? 'current' : index + 1 < step ? 'complete' : 'upcoming'
+            } />)}
+          </div>
+          <small>Bước {step}/{totalSteps} · {passed ? 'Hoàn tất' : `Còn ${totalSteps - step} lần bấm`}</small>
+        </div>
       </div>
-      <div className="escape-demo-choices">
-        <button type="button" aria-disabled={passed || (canRequestSupport && !support)} onClick={tryAgain}>Làm lại</button>
-        <button type="button" aria-disabled={!canRequestSupport} aria-pressed={support} onClick={() => { if (canRequestSupport) setSupport(true) }}>Xin hỗ trợ</button>
-      </div>
-      <div aria-live="polite">
-        {canRequestSupport && !support && <p>Bạn đã thử 4 lần. Hãy xin hỗ trợ tại vị trí gặp khó khăn.</p>}
-        {support && <p>Vị trí cần hỗ trợ trong đoạn nghe minh họa là phút 1:25.</p>}
-      </div>
+      <button type="button" onClick={advance}>{passed ? 'Xem lại từ đầu' : needsHint ? 'Xem gợi ý' : support ? 'Thử lại sau gợi ý' : 'Giả lập lượt nghe tiếp'}</button>
     </Frame>
   )
 }
+
+const holidayBranches = [
+  { question: 'Đi đâu?', answer: 'Ha Long Bay', followup: 'Cảnh ở đó thế nào?' },
+  { question: 'Đi với ai?', answer: 'my family', followup: 'Bạn cảm thấy ra sao khi đi cùng họ?' },
+  { question: 'Đi khi nào?', answer: 'last summer', followup: 'Vì sao bạn có thời gian đi?' },
+]
 
 function Expand() {
-  const [vertical, setVertical] = useState(false)
-  const [horizontal, setHorizontal] = useState(false)
-  return (
-    <Frame reset={() => { setVertical(false); setHorizontal(false) }}>
-      <div className="escape-demo-tree">
-        <strong lang="en">Holiday</strong>
-        {vertical && (
-          <ul className="escape-demo-branches" aria-label="Các câu hỏi cùng lớp">
-            <li lang="en">Where?</li><li lang="en">When?</li><li lang="en">Who with?</li>
-          </ul>
-        )}
-        {horizontal && (
-          <div className="escape-demo-subtree">
-            <strong lang="en">Place · Ha Long Bay</strong>
-            <ul className="escape-demo-branches" aria-label="Các câu hỏi lớp tiếp theo">
-              <li lang="en">What was the scenery like?</li><li lang="en">How did I feel there?</li>
-            </ul>
-          </div>
-        )}
-      </div>
-      <div className="escape-demo-choices">
-        <button type="button" aria-pressed={vertical} onClick={() => setVertical(true)}>Hướng dọc · Hỏi cùng lớp</button>
-        <button type="button" aria-disabled={!vertical} aria-pressed={horizontal} onClick={() => { if (vertical) setHorizontal(true) }}>Hướng ngang · Chọn Place và mở lớp mới</button>
-      </div>
-      <div aria-live="polite">
-        {horizontal ? <p className="escape-demo-result" lang="en">I went to Ha Long Bay with my family last summer. The scenery was beautiful, and I felt relaxed.</p> : vertical && <p>Ba câu hỏi xoay quanh Holiday. Chọn Place để mở lớp ý tiếp theo.</p>}
-      </div>
-    </Frame>
-  )
+  const [open, setOpen] = useState<number[]>([])
+  const [details, setDetails] = useState<number[]>([])
+  const toggle = (index: number) => {
+    setOpen(current => current.includes(index) ? current.filter(item => item !== index) : [...current, index])
+    setDetails(current => current.filter(item => item !== index))
+  }
+
+  return <Frame>
+    <p className="expand-map-prompt">Mở từng nhánh để biến một câu ngắn thành một đoạn kể.</p>
+    <div className="expand-map">
+      <strong className="expand-map-root">Kỳ nghỉ</strong>
+      <ul className="expand-map-branches">
+        {holidayBranches.map(({ question, answer, followup }, index) => {
+          const visible = open.includes(index)
+          const expanded = details.includes(index)
+          return <li key={question}>
+            <button type="button" className="expand-map-node" aria-expanded={visible} aria-controls={'expand-branch-' + index} onClick={() => toggle(index)}>
+              <span>{question} {visible && <small lang="en">{answer}</small>}</span><span aria-hidden="true">{visible ? '−' : '+'}</span>
+            </button>
+            <div id={'expand-branch-' + index} className="expand-map-child" hidden={!visible}>
+              <button type="button" aria-pressed={expanded} onClick={() => setDetails(current => expanded ? current.filter(item => item !== index) : [...current, index])}>
+                {followup}
+              </button>
+            </div>
+          </li>
+        })}
+      </ul>
+    </div>
+    <div className="expand-map-result" aria-live="polite">
+      <p><strong>Đề bài</strong> <span lang="en">Describe a memorable holiday you went on.</span></p>
+      <strong>{open.length ? 'Đoạn kể sau khi phát triển ý' : 'Ý ban đầu'}</strong>
+      <p lang="en">
+        {open.includes(2) && <><mark>Last summer</mark>{details.includes(2) && <>, <mark>when I was on a break from school</mark></>}, </>}
+        I went {open.includes(0) ? <>to <mark>Ha Long Bay</mark></> : 'on holiday'}
+        {open.includes(1) && <> with <mark>my family</mark></>}.
+        {details.includes(0) && <> When I arrived, <mark>the view of the limestone islands was what struck me first</mark>.</>}
+        {details.includes(1) && (details.includes(0)
+          ? <> <mark>Taking in that view with my family</mark> helped me unwind.</>
+          : <> What I enjoyed most about the trip was <mark>spending time with my family</mark>, which helped me unwind.</>)}
+      </p>
+    </div>
+  </Frame>
 }
 
-export default function Demo({ id }: { id: string }) {
+export default function Demo({ id, compact = false }: { id: string; compact?: boolean }) {
   switch (id) {
-    case "essence": return <Essence />
-    case "system": return <System />
+    case "essence": return compact ? <EssenceSentence /> : <Essence />
+    case "system": return <System compact={compact} />
     case "connect-vocabulary": return <ConnectVocabulary />
     case "connect-listening": return <ConnectListening />
     case "articulate": return <Articulate />

@@ -51,7 +51,7 @@ export const methods: Method[] = [
     practice: ['Chia từ theo chủ đề.', 'Tra nghĩa, IPA và luyện phụ âm.', 'Viết hội thoại với ít nhất 5 từ mới trong mỗi câu.', 'Đánh dấu các từ mới.', 'Nghe ôn 1–3 phút mỗi ngày trong 15 ngày đầu và giảm nhìn nghĩa.', 'Nhớ lại khi đã cất vở, đọc to từ mới theo mạch.'],
     example: 'The drunk cat wearing headphones was driving a car and crashed into a banana tree. Con mèo say rượu đeo tai nghe đang lái ô tô và đâm vào cây chuối.',
     value: 'Gợi nhớ theo mạch và giảm lệ thuộc vào dịch từng từ.',
-    note: 'Nhịp luyện theo tài liệu của thầy là 50 từ mới mỗi ngày song song ôn từ cũ, tối đa 10 câu cho 50 từ và thường là 6–8 câu. File nghe tổng hợp khoảng 30 phút mỗi trình độ. Nguồn từ theo Cambridge A1 trở lên, khoảng 3.000 từ thông dụng. Đây là nhịp luyện tham khảo, không phải cam kết kết quả.',
+    note: 'Nhịp luyện theo tài liệu của thầy là 50 từ mới mỗi ngày song song ôn từ cũ, tối đa 10 câu cho 50 từ và thường là 6–8 câu.',
   },
   {
     id: 'connect-listening', letter: 'C', name: 'Connect', subtitle: 'Nghe kết nối',
@@ -77,7 +77,7 @@ export const methods: Method[] = [
     cause: 'Thiếu mức đạt cá nhân và hỗ trợ đúng lúc.',
     solution: 'Giáo viên giao mức đạt riêng. Học viên làm lại đến khi đạt mức đó.',
     practice: ['Nhận mức đạt cá nhân rồi nộp bài. Phản hồi chỉ gồm phần trăm hoặc số câu đúng.', 'Làm lại. Sau 3–4 lần chưa đạt, xin hỗ trợ ở đúng mốc phút và giây hoặc đoạn đọc.', 'Dừng khi đạt. Giáo viên duyệt mức bài sau, tăng nếu đạt ngay hoặc giữ nếu cần nhiều lượt mới đạt.'],
-    example: 'Mô phỏng mức đạt 50%. Bốn lần đầu đạt 40%, nhận hỗ trợ tại 1:25, lần thứ năm đạt 55% và kết thúc.',
+    example: 'Mô phỏng mục tiêu 70%. Bốn lượt đầu lần lượt đạt 40%, 55%, 60% và 60%. Sau gợi ý tại 1:25, lượt thứ năm đạt 70%.',
     value: 'Luyện kỹ với thử thách phù hợp và theo dõi tiến bộ.',
   },
   {

@@ -1,6 +1,5 @@
 ﻿import { useEffect, useRef } from 'react'
-import phuc from './assets/teacher-phuc.webp'
-import riley from './assets/teacher-riley.webp'
+import teachers from './assets/teacher-duo-hero.webp'
 
 const radians = Math.PI / 180
 const turn = Math.PI * 2
@@ -230,10 +229,7 @@ export default function HeroPortrait() {
   return (
     <figure className="hero-portrait" ref={portrait}>
       <OrbitLayer layer="back" />
-      <div className="campaign-portraits">
-        <img src={riley} alt="Thầy Riley" width={1200} height={1200} />
-        <img src={phuc} alt="Thầy Nguyễn Hữu Phúc" width={1200} height={1200} fetchPriority="high" />
-      </div>
+      <img src={teachers} alt="Thầy Phúc và thầy Riley trong áo vest xanh navy" width={1250} height={927} fetchPriority="high" />
       <OrbitLayer layer="front" />
       <figcaption className="hero-portrait-labels">
         <span>Thầy Phúc</span>

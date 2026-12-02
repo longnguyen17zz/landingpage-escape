@@ -1,0 +1,49 @@
+.student-results {
+  --result-gutter: max(18px, calc((100vw - 1280px) / 2));
+  padding-block: clamp(34px, 5vw, 64px);
+  background: #fcf7ef;
+}
+.student-results-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 19px; }
+.student-results-heading h2 { margin: 0; font: 400 clamp(1.9rem, 4.6vw, 3.3rem)/1.2 var(--display-font); }
+.student-results-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82vw, 350px);
+  gap: clamp(12px, 1.6vw, 20px);
+  margin: 0;
+  padding: 0 var(--result-gutter);
+  overflow-x: auto;
+  list-style: none;
+  scroll-padding-inline: var(--result-gutter);
+  scrollbar-width: none;
+}
+.student-results-rail::-webkit-scrollbar { display: none; }
+.student-results-rail:focus-visible { outline-offset: -3px; }
+.student-results-rail li { min-width: 0; scroll-snap-align: start; }
+.student-result {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  height: 100%;
+  margin: 0;
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: 14px;
+  background: #edf2f8;
+  color: #10264b;
+}
+.student-result[data-featured="true"] { background: #101829; color: #fff; }
+.student-result-score { margin: 0; font-family: var(--display-font); }
+.student-result-score strong { font-size: clamp(2.6rem, 5vw, 3.5rem); color: #c62c1a; line-height: 1; }
+.student-result[data-featured="true"] .student-result-score { color: #ffdf51; }
+.student-result[data-featured="true"] .student-result-score strong { color: inherit; }
+.student-result blockquote, .student-result blockquote p { margin: 0; }
+.student-result blockquote p::before { content: open-quote; }
+.student-result blockquote p::after { content: close-quote; }
+.student-result figcaption { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 5px; }
+.student-result figcaption img { flex: none; border-radius: 50%; object-fit: cover; }
+.student-result figcaption span { display: block; font-size: .875rem; opacity: .9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .student-results-rail { scroll-snap-type: x mandatory; }
+  .student-result-repeat { display: none; }
+}

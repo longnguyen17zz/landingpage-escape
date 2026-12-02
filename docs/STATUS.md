@@ -28,6 +28,21 @@ Các quyết định kỹ thuật nằm trong DECISION_LOG. Tài liệu nguồn 
 
 - Nhánh `feat/escape-marketing-redesign-v2` kế thừa việc bỏ khối câu hỏi thử nghiệm và khôi phục CTA tư vấn.
 - Phase 0–2 đã hoàn thành audit source và đối chiếu `UI_REFERENCE.png`. Xem [Marketing Audit](../MARKETING_AUDIT.md), [UX Redesign V2](../UX_REDESIGN_V2.md) và [Design System V2](../DESIGN_SYSTEM_V2.md).
-- Phase 3 dùng hai ảnh chân dung riêng, một vòng chữ chuyển động và một quỹ đạo ánh sáng. Hero có CTA tư vấn, CTA trải nghiệm và điều hướng sáu nguyên tắc. Sáu khó khăn dẫn tới từng ví dụ hiện có.
+- Phase 3 dùng lại ảnh hai thầy mặc vest và nhãn tên phía trên theo phản hồi Product Owner, cùng vòng chữ chuyển động và quỹ đạo ánh sáng. Hero có CTA tư vấn, CTA trải nghiệm và điều hướng sáu nguyên tắc. Sáu khó khăn dẫn tới từng ví dụ hiện có.
 - Build và bốn bài test đầu ra đạt. Chrome qua kiểm tra ở 320, 390, 768 và 1440 px về tràn ngang, đích liên kết, điều hướng bàn phím, tải chân dung và giảm chuyển động. Đã kiểm tra vòng chữ chạy ở chế độ chuyển động mặc định. [Ảnh duyệt](screenshots/redesign-v2/).
 - Chờ Product Owner duyệt Hero và Pain Points trước Phase 4. Bản duyệt chạy local. Kiểm tra Vercel, M1 và M2 từ môi trường hiện tại chưa nhận phản hồi. Còn chờ xác nhận Essence → M2, thông tin kinh nghiệm giảng dạy, API lead và URL chính sách bảo mật, hệ thống tracking và bằng chứng điểm số để hoàn thiện các phase sau.
+
+### Interactive Chapter Slider
+
+- Đã bổ sung sáu chương theo thứ tự ESCAPE ngay sau phần triết lý, với hai nhánh của Connect và liên kết tới nội dung chuyên sâu, ví dụ tương ứng.
+- Motion chuyển cảnh theo hướng trong 500 ms, có chỉ báo dùng chung, đổi màu nền và vẽ nét SVG. Tính năng chuyển động tải trong chunk riêng. Mỗi lần chỉ gắn trải nghiệm của chương hiện tại và chương đang thoát. Sáu minh họa chỉ dùng trạng thái React, CSS và SVG nhẹ.
+- Điều khiển trực tiếp, nút chương trước/tiếp, phím mũi tên/Home/End, vuốt ngang và hỗ trợ giảm chuyển động. Waveform và kết quả Push là minh họa.
+- Preview local tại `/#escape-chapters`. Đã kiểm thử các chương và hai nhánh Connect trên Chromium ở 320, 390, 768 và 1440 px, gồm vuốt trên viewport 390 px, focus bàn phím và điều hướng CTA.
+- Theo duyệt của Product Owner, đưa nội dung chuyên sâu vào từng chương. Bên trái là chân dung, nỗi đau, nguyên nhân và giải pháp. Bên phải dùng demo đầy đủ tại chỗ. Quy trình và giá trị nằm trong mục mở rộng. Các liên kết cũ mở đúng chương hoặc đúng ví dụ, kể cả nhánh Nghe kết nối. Đã kiểm tra lại bốn kích thước, điều hướng và nguồn CTA; build và 4 bài test đạt.
+- Sau khi xem bản thử, Product Owner chọn lại slider gọn, thêm ảnh minh họa riêng cho từng slide và đưa nội dung chuyên sâu xuống dưới. Hai nhánh Connect đổi ảnh và đích liên kết theo lựa chọn. Kiểm tra ảnh, điều hướng và chiều rộng tại 320, 390, 768 và 1440 px đều đạt. Build và 4 bài test đạt.
+- Theo phản hồi mới, dùng “Thử sáu nguyên tắc ESCAPE” thay cho dãy khối riêng. Giữ demo tương tác và quy trình trong từng chương. Các đường dẫn cũ theo phương pháp và ví dụ mở đúng chương trong slider.
+
+### Bản cập nhật main
+
+- Product Owner yêu cầu commit và cập nhật `main` với bản hiện tại. Bản này gồm slider ESCAPE, carousel kết quả, khối Hai thầy và form tư vấn theo bố cục mới.
+- Build và 4 bài kiểm thử đạt. Form đã qua lượt thử với API mô phỏng. Gửi đăng ký thật cần cấu hình endpoint và URL chính sách bảo mật theo [hướng dẫn tích hợp](INTEGRATION.md).
