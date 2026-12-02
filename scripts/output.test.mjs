@@ -23,8 +23,10 @@ test('publication includes the approved first student profile and retains the fo
 
 test('prerendered portraits reference published WebP files', async () => {
   const images = [...new Set([...html.matchAll(/(?:src|href)="([^"]+\.webp)"/g)].map((match) => match[1]).filter((url) => !url.startsWith('/student-stories/')))]
-  assert.equal(images.length, 8)
-  assert.ok(images.some((image) => image.startsWith('/assets/teacher-duo-hero-')))
+  assert.equal(images.length, 9)
+  for (const teacher of ['phuc', 'riley']) {
+    assert.ok(images.some((image) => image.startsWith('/assets/teacher-' + teacher + '-')))
+  }
   for (const image of images) {
     assert.match(image, /^\/assets\//)
     const bytes = await readFile(new URL('../dist' + image, import.meta.url))

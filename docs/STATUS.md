@@ -23,3 +23,11 @@ Các quyết định kỹ thuật nằm trong DECISION_LOG. Tài liệu nguồn 
 01/12/2026 — Thêm khối 5 chia sẻ học viên ngay dưới tổng quan ESCAPE. Dữ liệu lấy từ FEEDBACK_HOC_VIEN.md do PO cung cấp. Hai chia sẻ của học viên THCS được diễn giải và ẩn danh trong khi chờ quyền công bố. Nguồn chưa có thông tin cách học viên tìm đến PPS, lộ trình riêng theo ESCAPE hoặc link video. Kiểm tra 5 lựa chọn bằng bàn phím, tải ảnh và chống tràn ngang ở 390/1440 px. Build và test đều qua.
 
 Đã nhận xác nhận công khai hai hồ sơ học viên THCS từ Product Owner. Hai hồ sơ và ảnh đã được chuyển vào dữ liệu công khai trên trang. Thư mục xem thử local vẫn được bỏ qua trong Git.
+
+## 02/12/2026 — Marketing & UI/UX Redesign V2
+
+- Nhánh `feat/escape-marketing-redesign-v2` kế thừa việc bỏ khối câu hỏi thử nghiệm và khôi phục CTA tư vấn.
+- Phase 0–2 đã hoàn thành audit source và đối chiếu `UI_REFERENCE.png`. Xem [Marketing Audit](../MARKETING_AUDIT.md), [UX Redesign V2](../UX_REDESIGN_V2.md) và [Design System V2](../DESIGN_SYSTEM_V2.md).
+- Phase 3 dùng hai ảnh chân dung riêng, một vòng chữ chuyển động và một quỹ đạo ánh sáng. Hero có CTA tư vấn, CTA trải nghiệm và điều hướng sáu nguyên tắc. Sáu khó khăn dẫn tới từng ví dụ hiện có.
+- Build và bốn bài test đầu ra đạt. Chrome qua kiểm tra ở 320, 390, 768 và 1440 px về tràn ngang, đích liên kết, điều hướng bàn phím, tải chân dung và giảm chuyển động. Đã kiểm tra vòng chữ chạy ở chế độ chuyển động mặc định. [Ảnh duyệt](screenshots/redesign-v2/).
+- Chờ Product Owner duyệt Hero và Pain Points trước Phase 4. Bản duyệt chạy local. Kiểm tra Vercel, M1 và M2 từ môi trường hiện tại chưa nhận phản hồi. Còn chờ xác nhận Essence → M2, thông tin kinh nghiệm giảng dạy, API lead và URL chính sách bảo mật, hệ thống tracking và bằng chứng điểm số để hoàn thiện các phase sau.

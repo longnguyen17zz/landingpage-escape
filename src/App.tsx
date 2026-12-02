@@ -1,12 +1,13 @@
-import { useEffect, useState, type MouseEvent } from 'react'
+import { useEffect, useState } from 'react'
 import { methods } from './methods'
 import Demo from './Demo'
-import EscapeDiscovery from './EscapeDiscovery'
 import Consultation from './Consultation'
 import StudentStories from './StudentStories'
 import { privacyUrl } from './lead'
 import HeroPortrait from './HeroPortrait'
+import painPortrait from './assets/methods/essence.webp'
 import './styles.css'
+import './campaign.css'
 
 const navigation = [
   ['why-escape', 'ESCAPE là gì?'], ['principles', '6 nguyên tắc'],
@@ -50,24 +51,48 @@ function Header() {
 }
 
 function Hero() {
-  return <section className="hero" id="hero">
+  return <section className="hero campaign-hero" id="hero">
     <div className="wrap hero-grid">
       <div className="hero-copy">
-        <div className="eyebrow"><span /> PPS VIETNAM · PHƯƠNG PHÁP HỌC TIẾNG ANH</div>
         <h1 aria-label="ESCAPE — Deep Processing Method"><span className="hero-word">ESCAPE</span><span className="hero-subtitle">Deep Processing Method</span></h1>
-        <p className="hero-lead">Học nhiều rồi, sao đến lúc viết vẫn mắc ở chỗ cũ?</p>
-        <p className="hero-slogan">Có người bí vì chưa chọn được cấu trúc. Có người biết từ nhưng khó ghép câu. ESCAPE giúp bạn thử cách luyện đúng chỗ mình đang vướng.</p>
+        <p className="campaign-hook">Học mãi, vì sao đến lúc dùng <mark>vẫn bí?</mark></p>
+        <p className="campaign-pitch">Sáu nguyên tắc dành cho người Việt giúp bạn hiểu cấu trúc, kết nối kiến thức và luyện đúng chỗ mình đang vướng.</p>
+        <div className="campaign-actions">
+          <a className="button campaign-primary" href="#consultation">Đăng ký tư vấn</a>
+          <a className="campaign-trial" href="#pain-points">Thử một bài minh họa</a>
+        </div>
       </div>
       <HeroPortrait />
     </div>
-    <div className="wrap hero-bottom">
-      <ul className="hero-values">
-        <li><span aria-hidden="true">◎</span>Hiểu sâu bản chất</li>
-        <li><span aria-hidden="true">⊕</span>Kết nối kiến thức</li>
-        <li><span aria-hidden="true">✓</span>Luyện tập có hệ thống</li>
-        <li><span aria-hidden="true">✦</span>Bứt phá 4 kỹ năng</li>
+    <nav className="wrap campaign-index" aria-label="Sáu nguyên tắc ESCAPE">
+      {principles.map(([letter, name, , id]) => <a key={id} href={'#' + id}><span aria-hidden="true">{letter}</span>{name}</a>)}
+    </nav>
+  </section>
+}
+
+const painPoints = [
+  ['Học từ mãi không nhớ', 'Connect', 'connect-vocabulary'],
+  ['Nghe được vài từ nhưng không hiểu cả câu', 'System', 'system'],
+  ['Thuộc ngữ pháp nhưng đến lúc viết lại bí', 'Essence', 'essence'],
+  ['Biết từ nhưng ngại mở lời', 'Articulate', 'articulate'],
+  ['Nói hoặc viết được một câu rồi hết ý', 'Expand', 'expand'],
+  ['Luyện nhiều nhưng vẫn chững lại', 'Push', 'push'],
+]
+
+function PainPoints() {
+  return <section id="pain-points" className="campaign-pain section-pad" aria-labelledby="pain-title">
+    <div className="wrap campaign-pain-grid">
+      <div className="campaign-pain-intro">
+        <span className="campaign-question" aria-hidden="true">?</span>
+        <h2 id="pain-title">Bạn thường <em>mắc ở đâu?</em></h2>
+        <p>Chọn điều bạn gặp nhiều nhất để thử cách luyện tương ứng.</p>
+        <img className="campaign-pain-portrait" src={painPortrait} alt="" loading="lazy" />
+      </div>
+      <ul className="campaign-pain-list">
+        {painPoints.map(([label, method, id]) =>
+          <li key={id}><a href={'#' + id + '-example'}><strong>{label}</strong><span>{method}</span></a></li>
+        )}
       </ul>
-      <div className="actions"><a className="button hero-cta" href="#escape-discovery">Thử cách ESCAPE xử lý</a></div>
     </div>
   </section>
 }
@@ -196,19 +221,6 @@ function readSource() {
 
 export default function App() {
   const [source, setSource] = useState('')
-  const [skillPreset, setSkillPreset] = useState<{ skill: string }>()
-
-  function consultFromDiscovery(event: MouseEvent<HTMLAnchorElement>, method: string, skill: string) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
-    const url = new URL(location.href)
-    url.searchParams.set('source', method)
-    url.hash = 'consultation'
-    history.pushState(null, '', url)
-    setSource(method)
-    setSkillPreset({ skill })
-    document.getElementById('consultation')?.focus()
-  }
   useEffect(() => {
     const sync = () => setSource(readSource())
     sync()
@@ -216,10 +228,10 @@ export default function App() {
     return () => window.removeEventListener('popstate', sync)
   }, [])
   return <><a href="#main" className="skip">Đến nội dung chính</a><Header /><main id="main">
-    <Hero /><EscapeDiscovery onConsult={consultFromDiscovery} /><WhyEscape /><StudentStories />
+    <Hero /><PainPoints /><WhyEscape /><StudentStories />
     <div className="wrap learning-layout"><EscapeRail /><div className="method-list">
       {methods.map(method => <MethodSection key={method.id} method={method} onConsult={setSource} />)}
     </div></div>
-    <Teachers /><FAQ /><Consultation source={source} skillPreset={skillPreset} />
+    <Teachers /><FAQ /><Consultation source={source} />
   </main><footer className="footer"><div className="wrap"><a href="#hero" className="brand"><span className="brand-mark" aria-hidden="true">P</span>PPS Vietnam</a><span>ESCAPE — Deep Processing Method</span>{privacyUrl && <a href={privacyUrl}>Chính sách bảo mật</a>}</div></footer></>
 }
