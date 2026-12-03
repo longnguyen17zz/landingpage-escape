@@ -33,7 +33,7 @@ export default function Teachers() {
     <div className="wrap teacher-overview-inner">
       <h2 id="teacher-overview-title">Gặp gỡ 2 thầy – 2 chặng đường đồng hành &amp; bứt phá</h2>
       <div className="teacher-profiles">
-        {profiles.map(profile => <article key={profile.id} className={'teacher-profile teacher-profile-' + profile.id}>
+        {profiles.map(profile => <article key={profile.id} id={'teacher-profile-' + profile.id} className={'teacher-profile teacher-profile-' + profile.id}>
           <div className="teacher-profile-visual">
             <div className="teacher-profile-word" aria-hidden="true"><small>THẦY</small><span>{profile.display}</span></div>
             <img src={profile.portrait} alt={profile.name} loading="lazy" decoding="async" />

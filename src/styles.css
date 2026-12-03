@@ -780,6 +780,11 @@ html{scroll-behavior:auto}
 }
 
 .student-journey { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.student-journey-with-feature { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1050px) {
+  .student-journey-with-feature { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.student-stories-mobile-intro { display: none; }
 .student-overview-viewport {
   width: 94%;
   margin-inline: auto;
@@ -793,7 +798,23 @@ html{scroll-behavior:auto}
 .student-overview-list > li { padding-bottom: 14px; }
 .student-overview .student-story { animation: none; }
 @media (max-width: 760px) {
-  .student-journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .student-stories-heading :is(.student-pain-list, .student-stories-intro) { display: none; }
+  .student-stories-heading .student-stories-mobile-intro {
+    display: block;
+    margin: 10px 0 0;
+    font-size: .95rem;
+    text-align: center;
+  }
+  .student-journey {
+    display: flex;
+    overflow-x: auto;
+    margin: 14px 0 8px;
+    padding: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: #d8b75e transparent;
+  }
+  .student-journey li { flex: none; }
+  .student-journey button { white-space: nowrap; }
   .student-overview-viewport { max-height: min(580px, 70vh); }
 }
 @media (prefers-reduced-motion: reduce) {

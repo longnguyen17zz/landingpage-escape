@@ -8,22 +8,22 @@ import Teachers from './Teachers'
 import EscapeChapterSlider from './EscapeChapterSlider'
 import { privacyUrl } from './lead'
 import HeroPortrait from './HeroPortrait'
-import painPortrait from './assets/methods/essence.webp'
+import CreatorStory from './CreatorStory'
 import './styles.css'
 import './campaign.css'
 
 const navigation = [
-  ['why-escape', 'ESCAPE là gì?'], ['principles', '6 nguyên tắc'],
+  ['escape-chapters', '6 nguyên tắc'],
   ['stories', 'Chia sẻ học viên'], ['teachers', 'Hai thầy'], ['faq', 'FAQ'],
 ]
 
 const principles = [
-  ['E', 'Essence', 'Hiểu bản chất', 'essence'],
-  ['S', 'System', 'Nghe hệ ngôn ngữ', 'system'],
-  ['C', 'Connect', 'Kết nối ngôn ngữ', 'connect-vocabulary'],
-  ['A', 'Articulate', 'Nói giải thích', 'articulate'],
-  ['P', 'Push', 'Nghe ép, đọc ép', 'push'],
-  ['E', 'Expand', 'Phát triển ý', 'expand'],
+  ['E', 'Essence', 'Hiểu bản chất', 'essence', 'Mục tiêu 20 giờ để làm chủ hệ thống ngữ pháp'],
+  ['S', 'System', 'Nghe hệ ngôn ngữ', 'system', 'Thử 1 phút để phá bẫy học theo cách cũ'],
+  ['C', 'Connect', 'Kết nối ngôn ngữ', 'connect-vocabulary', 'Luyện ghi nhớ 50 từ mới mỗi ngày một cách khoa học'],
+  ['A', 'Articulate', 'Nói giải thích', 'articulate', 'Đặc trị “bệnh” nói ngắt ngứ, thiếu trôi chảy'],
+  ['P', 'Push', 'Nghe ép, đọc ép', 'push', 'Mục tiêu luyện Nghe/Đọc: tăng 1 band trong 1 tuần'],
+  ['E', 'Expand', 'Phát triển ý', 'expand', 'Đặc trị “bệnh” bí ý khi nói'],
 ]
 
 const questions = [
@@ -57,67 +57,32 @@ function Hero() {
   return <section className="hero campaign-hero" id="hero">
     <div className="wrap hero-grid">
       <div className="hero-copy">
-        <h1 aria-label="ESCAPE — Deep Processing Method"><span className="hero-word">ESCAPE</span><span className="hero-subtitle">Deep Processing Method</span></h1>
-        <p className="campaign-hook">Luyện IELTS đều mà <mark>vẫn chững lại?</mark></p>
-        <p className="campaign-pitch">Điều níu chân bạn ở lại đây chính là câu trả lời.</p>
-        <div className="campaign-actions">
-          <a className="button campaign-primary" href="#consultation">Đăng ký tư vấn</a>
-          <a className="campaign-trial" href="#pain-points">Chọn chỗ bạn đang vướng</a>
-        </div>
+        <h1 aria-label="ESCAPE — Deep Processing Method"><span className="hero-brand-lockup"><span className="hero-word">ESCAPE</span>
+          <span className="hero-neuron-network" aria-hidden="true">
+            <svg viewBox="0 0 400 174" preserveAspectRatio="none" focusable="false">
+              <path d="M67 24 Q67 53 134 58 L157 70 M200 24 V68 M333 24 Q333 53 266 58 L243 70 M153 105 L134 115 Q67 119 67 150 M200 105 V150 M247 105 L266 115 Q333 119 333 150" />
+              <circle cx="134" cy="58" r="3" /><circle cx="266" cy="58" r="3" />
+              <circle cx="134" cy="115" r="3" /><circle cx="266" cy="115" r="3" />
+            </svg>
+            <span className="hero-neuron-labels">{['20 giờ làm chủ ngữ pháp', '1 phút xóa gốc học cũ', 'thuộc 50 từ 1 ngày', 'Đặc trị bệnh nói ngắt ngứ', 'Tăng band trong 1 vận dụng', 'Đặc trị bệnh bí ý'].map(label => <span key={label}>{label}</span>)}</span>
+          </span>
+        </span><span className="hero-subtitle">Deep Processing Method</span></h1>
+        <p className="campaign-hook">Phương thuốc đặc trị những <mark> căn bệnh </mark>IELTS</p>
+        <p className="campaign-pitch">Đừng để bệnh IELTS làm cản đường bạn.</p>
       </div>
       <HeroPortrait />
     </div>
     <nav className="wrap campaign-index" aria-label="Sáu nguyên tắc ESCAPE">
-      {principles.map(([letter, name, , id]) => <a key={id} href={'#' + id}><span aria-hidden="true">{letter}</span>{name}</a>)}
+      {principles.map(([letter, name, , id, detail]) => <a key={id} href={'#' + id}>
+        <strong><span aria-hidden="true">{letter}</span>{name}</strong>
+        <small>{detail.split(/(20 giờ|1 phút|50 từ|bệnh|1 band)/gi).map((part, index) =>
+          index % 2 ? <mark key={index}>{part}</mark> : part
+        )}</small>
+      </a>)}
     </nav>
-  </section>
-}
-
-const painPoints = [
-  ['Học từ mãi không nhớ', 'Connect', 'connect-vocabulary'],
-  ['Nghe được vài từ nhưng vẫn mất ý chính', 'Thử Listening', 'system', '#try-system'],
-  ['Thuộc ngữ pháp nhưng đến lúc viết lại bí', 'Essence', 'essence'],
-  ['Biết từ nhưng ngại mở lời', 'Articulate', 'articulate'],
-  ['Nói hoặc viết được một câu rồi hết ý', 'Expand', 'expand'],
-  ['Luyện nhiều nhưng vẫn chững lại', 'Push', 'push'],
-]
-
-function PainPoints() {
-  return <section id="pain-points" className="campaign-pain section-pad" aria-labelledby="pain-title">
-    <div className="wrap campaign-pain-grid">
-      <div className="campaign-pain-intro">
-        {/* <span className="campaign-question" aria-hidden="true">?</span> */}
-        <h2 id="pain-title">Bạn thường <em>mắc ở đâu?</em></h2>
-        <p>Lần gần nhất luyện IELTS, bạn mắc ở đâu? Chọn một tình huống giống bạn nhất.</p>
-        <img className="campaign-pain-portrait" src={painPortrait} alt="" loading="lazy" />
-      </div>
-      <ul className="campaign-pain-list">
-        {painPoints.map(([label, method, id, target]) =>
-          <li key={id}><a href={target ?? ('#' + id + '-example')}><strong>{label}</strong><span>{method}</span></a></li>
-        )}
-      </ul>
+    <div className="wrap campaign-actions">
+      <a className="button campaign-primary" href="#consultation">Đăng ký tư vấn</a>
     </div>
-  </section>
-}
-
-function WhyEscape() {
-  return <section className="why wrap section-pad" id="why-escape">
-    <div className="overview-copy">
-      <div className="eyebrow"><span /> TRIẾT LÝ PHƯƠNG PHÁP</div>
-      <h2><em>ESCAPE</em> là gì?</h2>
-      <p className="intro">ESCAPE là bộ sáu nguyên tắc dùng cho người Việt giúp bạn nhận ra điểm yếu của mình đang ở đâu và chọn cách luyện phù hợp, từ hiểu cấu trúc đến nghe lấy ý chính và phát triển ý.</p>
-    </div>
-    <div className="philosophy">
-      <h3 className="brush-label">Triết lý</h3>
-      <p>Học sâu – Kết nối<br />Vận dụng – Bứt phá</p>
-    </div>
-    <div className="overview-principles" id="principles">
-      <h3 className="brush-label"><span>6</span> nguyên tắc thành phần</h3>
-      <div className="principle-grid" aria-label="Sáu nguyên tắc">
-        {principles.map(([letter, name, subtitle, id]) => <a className="principle" href={'#' + id} key={id}><span>{letter}</span><strong style={{fontSize: "1.3rem"}}>{name}</strong><small>{subtitle}</small></a>)}
-      </div>
-    </div>
-    <details className="overview-example"><summary>Ví dụ về phản xạ của người Việt khi học tiếng Anh</summary><p>Tôi muốn gặp bố tôi. Dịch từng từ rồi xử lý ngữ pháp có thể làm gián đoạn phản xạ. Hãy luyện kết nối ý nghĩa với cấu trúc. <strong lang="en">I want to see my father.</strong></p></details>
   </section>
 }
 
@@ -152,7 +117,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', sync)
   }, [])
   return <><a href="#main" className="skip">Đến nội dung chính</a><Header /><main id="main">
-    <Hero /><PainPoints /><WhyEscape /><StudentStories /><EscapeChapterSlider onConsult={consultForMethod} /><StudentResults />
+    <Hero /><CreatorStory /><StudentStories /><EscapeChapterSlider onConsult={consultForMethod} /><StudentResults />
     <Teachers /><FAQ /><Consultation source={source} />
   </main><footer className="footer"><div className="wrap"><a href="#hero" className="brand"><span className="brand-mark" aria-hidden="true">P</span>PPS Vietnam</a><span>ESCAPE — Deep Processing Method</span>{privacyUrl && <a href={privacyUrl}>Chính sách bảo mật</a>}</div></footer></>
 }

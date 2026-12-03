@@ -39,11 +39,13 @@ function EssenceSentence() {
     <Frame>
       <div aria-live="polite">
         {!joined && <p>Một số người sẽ chỉ máy móc như sau:</p>}
+        {joined && <p>Bạn thấy câu sau thế nào? Còn đơn giản và công thức hóa không?</p>}
         <p className="chapter-sentence chapter-essence-example" key={String(joined)} lang="en">
           {joined ? <>Hoi An, <mark>which is a beautiful town</mark>, attracts many tourists every year.</> : <>Hoi An is a beautiful town.<br />Many tourists visit it every year.</>}
         </p>
         <div className="chapter-essence-meaning">
           <p><strong>Nghĩa</strong> {joined ? 'Hội An, một thị trấn xinh đẹp, thu hút nhiều du khách mỗi năm.' : 'Hội An là một thị trấn xinh đẹp. Nhiều du khách đến đó mỗi năm.'}</p>
+          {/* {!joined && <p>Câu từ khá cứng nhắc và công thức hóa không uyển chuyển trong cách dùng</p>} */}
           {joined && <p><strong>Vì sao?</strong> Mệnh đề <em lang="en">which is a beautiful town</em> bổ sung thông tin về Hội An. Ý chính vẫn là Hội An thu hút nhiều du khách mỗi năm.</p>}
         </div>
       </div>

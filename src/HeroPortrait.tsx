@@ -1,5 +1,5 @@
-﻿import { useEffect, useRef } from 'react'
-import teachers from './assets/teacher-duo-hero.webp'
+﻿import { useEffect, useId, useRef } from 'react'
+import phuc from './assets/teacher-phuc-navy-cutout.png'
 
 const radians = Math.PI / 180
 const turn = Math.PI * 2
@@ -130,22 +130,23 @@ const orbitGlyphs = orbits.map(orbit => orbit.words.flatMap(({ word, angle }) =>
 ))
 
 function OrbitLayer({ layer }: { layer: Layer }) {
+  const id = useId()
   return (
     <svg className={'hero-gyroscope hero-gyroscope-' + layer} aria-hidden="true" viewBox="0 0 640 475" focusable="false">
       {layer === 'front' && (
         <defs>
-          <linearGradient id="gyro-front-fade" gradientUnits="userSpaceOnUse" x1="-26" x2="666">
+          <linearGradient id={id + '-fade'} gradientUnits="userSpaceOnUse" x1="-26" x2="666">
             <stop stopColor="black" /><stop offset=".14" stopColor="white" />
             <stop offset=".86" stopColor="white" /><stop offset="1" stopColor="black" />
           </linearGradient>
-          <mask id="gyro-front-join" maskUnits="userSpaceOnUse" x="-55" y="0" width="750" height="475">
-            <rect x="-55" width="750" height="475" fill="url(#gyro-front-fade)" />
+          <mask id={id + '-join'} maskUnits="userSpaceOnUse" x="-55" y="0" width="750" height="475">
+            <rect x="-55" width="750" height="475" fill={'url(#' + id + '-fade)'} />
           </mask>
         </defs>
       )}
       {orbits.map((orbit, index) => (
         <g key={index} className="gyro-orbit">
-          <g mask={layer === 'front' ? 'url(#gyro-front-join)' : undefined}>
+          <g mask={layer === 'front' ? 'url(#' + id + '-join)' : undefined}>
             <path className="gyro-track-edge" d={tracks[index][layer]} />
             <path className="gyro-track" d={tracks[index][layer]} />
           </g>
@@ -165,13 +166,14 @@ function OrbitLayer({ layer }: { layer: Layer }) {
   )
 }
 
-export default function HeroPortrait() {
+export default function HeroPortrait({ mobile = false }: { mobile?: boolean }) {
   const portrait = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const container = portrait.current
     if (!container) return
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const phone = window.matchMedia('(max-width: 600px)')
     const layers = ['front', 'back'] as const
     const nodes = layers.map(layer => Array.from(container.querySelectorAll<SVGTextElement>('.hero-gyroscope-' + layer + ' [data-orbit-word]')))
     const phases = orbits.map(orbit => orbit.start)
@@ -209,7 +211,7 @@ export default function HeroPortrait() {
     function syncMotion() {
       cancelAnimationFrame(frame)
       lastTime = undefined
-      if (!motion.matches) frame = requestAnimationFrame(draw)
+      if (!motion.matches && phone.matches === mobile) frame = requestAnimationFrame(draw)
     }
 
     const enter = (event: PointerEvent) => { if (event.pointerType === 'mouse') hovered = true }
@@ -217,23 +219,24 @@ export default function HeroPortrait() {
     container.addEventListener('pointerenter', enter)
     container.addEventListener('pointerleave', leave)
     motion.addEventListener('change', syncMotion)
+    phone.addEventListener('change', syncMotion)
     syncMotion()
     return () => {
       cancelAnimationFrame(frame)
       container.removeEventListener('pointerenter', enter)
       container.removeEventListener('pointerleave', leave)
       motion.removeEventListener('change', syncMotion)
+      phone.removeEventListener('change', syncMotion)
     }
-  }, [])
+  }, [mobile])
 
   return (
-    <figure className="hero-portrait" ref={portrait}>
+    <figure className={'hero-portrait hero-portrait-solo ' + (mobile ? 'hero-portrait-mobile' : 'hero-portrait-desktop')} ref={portrait}>
       <OrbitLayer layer="back" />
-      <img src={teachers} alt="Thầy Phúc và thầy Riley trong áo vest xanh navy" width={1250} height={927} fetchPriority="high" />
+      <img src={phuc} alt="Thầy Phúc trong áo vest xanh navy" width={1087} height={1447} fetchPriority="high" />
       <OrbitLayer layer="front" />
       <figcaption className="hero-portrait-labels">
         <span>Thầy Phúc</span>
-        <span>Thầy Riley</span>
       </figcaption>
     </figure>
   )

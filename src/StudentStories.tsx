@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import QuyStory, { type StudentJourney } from './QuyStory'
 
 interface StudentStory {
   name: string
@@ -76,6 +77,62 @@ const stories: StudentStory[] = [
   },
 ]
 
+const journeys: Record<string, Pick<StudentJourney, 'title' | 'steps' | 'method'>> = {
+  'Sợ mắc lỗi': {
+    title: 'Từ sợ mắc lỗi đến IELTS 7.5',
+    steps: [
+      'Nhật Minh từng ngại lên tiếng, nhất là khi được gọi trả lời.',
+      'Thầy cô góp ý từng lỗi để Minh biết mình cần sửa gì và có thể thử nói lại.',
+      'Minh đạt IELTS 7.5 và tự tin hơn khi thử nói dù có thể mắc lỗi.',
+      'Thử System để nghe ra từ được nhấn và hiểu người nói muốn làm rõ điều gì.',
+    ],
+    method: { href: '#system', name: 'System' },
+  },
+  'Dễ nản khi luyện': {
+    title: 'Từ áp lực tự luyện đến IELTS 7.5',
+    steps: [
+      'Tự luyện mà chưa rõ mình sai ở đâu khiến Minh Quân dễ nản.',
+      'Qua các buổi sửa bài, Quân biết chia phần còn vướng thành bài ngắn để luyện lại.',
+      'Quân đạt IELTS 7.5 và có thêm động lực để giữ nhịp ôn tập.',
+      'Thử Connect để nối những từ rời rạc thành một câu chuyện dễ nhớ.',
+    ],
+    method: { href: '#connect-vocabulary', name: 'Connect' },
+  },
+  'Hổng nền tảng': {
+    title: 'Từ vướng ngữ pháp đến IELTS 7.0',
+    steps: [
+      'Ngọc Anh nhớ quy tắc nhưng vẫn khó dùng chúng khi giao tiếp.',
+      'Ngọc Anh tập đặt cấu trúc vừa học vào câu về những việc mình làm hằng ngày.',
+      'Ngọc Anh đạt IELTS 7.0 và tự tin hơn khi dùng tiếng Anh.',
+      'Thử Articulate để mô tả một đồ vật bằng từ quen thuộc khi quên tên tiếng Anh của nó.',
+    ],
+    method: { href: '#articulate', name: 'Articulate' },
+  },
+  'Ngại giao tiếp': {
+    title: 'Từ ngại giao tiếp đến IELTS 7.5',
+    steps: [
+      'Quốc Nhật Minh có vốn từ và ngữ pháp nhưng ít cơ hội dùng vào Speaking.',
+      'Khi học ở PPS, Minh tìm cách đưa từ và cấu trúc đã học vào câu nói thực tế.',
+      'Minh đạt IELTS 7.5 và tự tin hơn khi giao tiếp hằng ngày.',
+      'Thử Push với bài nghe có mục tiêu, rồi xem khi nào nên luyện lại hoặc xin gợi ý.',
+    ],
+    method: { href: '#push', name: 'Push' },
+  },
+}
+
+const expandJourney: StudentJourney = {
+  name: 'Học viên ẩn danh',
+  school: 'Tình huống minh họa',
+  title: 'Nói được một câu rồi hết ý?',
+  steps: [
+    'Mở đầu được một câu về kỳ nghỉ, rồi khựng vì chưa biết kể gì tiếp.',
+    'Với Expand, thử hỏi thêm về nơi đã đi, người đi cùng và điều đáng nhớ.',
+    'Nối các chi tiết theo trình tự để phát triển câu mở đầu thành một đoạn kể.',
+    'Mở sơ đồ Expand và thử phát triển câu chuyện bằng các nhánh gợi ý.',
+  ],
+  method: { href: '#expand', name: 'Expand' },
+}
+
 function StudentCard({ story }: { story: StudentStory }) {
   const { score, initialBand, photo } = story
   return (
@@ -105,65 +162,21 @@ function StudentCard({ story }: { story: StudentStory }) {
   )
 }
 
-function StudentOverview() {
-  const viewport = useRef<HTMLDivElement>(null)
-  const firstPass = useRef<HTMLOListElement>(null)
-  const manualScrollUntil = useRef(0)
-
-  useEffect(() => {
-    const region = viewport.current
-    const list = firstPass.current
-    if (!region || !list) return
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let frame = 0
-    let lastTime = 0
-    let position = region.scrollTop
-
-    function move(now: number) {
-      if (!region || !list) return
-      if (lastTime && now >= manualScrollUntil.current && !region.matches(':hover, :focus-within')) {
-        position = (position + Math.min(now - lastTime, 50) * .027) % list.offsetHeight
-        region.scrollTop = position
-      } else {
-        position = region.scrollTop
-      }
-      lastTime = now
-      frame = requestAnimationFrame(move)
-    }
-
-    function sync() {
-      cancelAnimationFrame(frame)
-      lastTime = 0
-      if (!motion.matches) frame = requestAnimationFrame(move)
-    }
-
-    motion.addEventListener('change', sync)
-    sync()
-    return () => {
-      cancelAnimationFrame(frame)
-      motion.removeEventListener('change', sync)
-    }
-  }, [])
-
-  const holdScroll = () => { manualScrollUntil.current = performance.now() + 3500 }
-
-  return (
-    <div className="student-overview">
-      <div className="student-overview-viewport" ref={viewport} role="region" aria-label="Năm câu chuyện học viên"
-        tabIndex={0} onWheel={holdScroll} onTouchStart={holdScroll} onTouchMove={holdScroll}>
-        <ol className="student-overview-list" ref={firstPass}>
-          {stories.map(story => <li key={story.focus}><StudentCard story={story} /></li>)}
-        </ol>
-        <ol className="student-overview-list student-overview-repeat" aria-hidden="true" inert>
-          {stories.map(story => <li key={story.focus}><StudentCard story={story} /></li>)}
-        </ol>
-      </div>
-    </div>
-  )
-}
-
 export default function StudentStories() {
-  const [selected, setSelected] = useState<number | 'overview'>('overview')
+  const [selected, setSelected] = useState<number | 'quy' | 'expand'>('quy')
+
+  function nextStory() {
+    setSelected(current => {
+      if (current === 'expand') return 'quy'
+      if (current === 'quy') return 1
+      return current + 1 < stories.length ? current + 1 : 'expand'
+    })
+    requestAnimationFrame(() => {
+      const active = document.querySelector<HTMLButtonElement>('#stories .student-journey button[aria-pressed="true"]')
+      active?.focus({ preventScroll: true })
+      active?.scrollIntoView({ block: 'center', inline: 'nearest' })
+    })
+  }
 
   return (
     <section id="stories" className="wrap section-pad student-stories" aria-labelledby="student-stories-title">
@@ -174,22 +187,26 @@ export default function StudentStories() {
           <li>Hiểu bài nhưng ngại lên tiếng vì sợ nói sai.</li>
           <li>Luyện đều mà điểm IELTS vẫn chững lại.</li>
         </ul>
-        <p>Cùng xem sơ qua xem bạn có gặp vướng mắc như những học viên đã từng tới PPS và cách họ thay đổi cách học nhé.</p>
+        <p className="student-stories-intro">Cùng xem sơ qua xem bạn có gặp vướng mắc như những học viên đã từng tới PPS và cách họ thay đổi cách học nhé.</p>
+        <p className="student-stories-mobile-intro">Cùng xem những câu chuyện của những học viên xuất sắc khi áp dụng ESCAPE nhé.</p>
       </header>
 
-      <ol className="student-journey" aria-label="Chọn câu chuyện học viên">
-        <li><button type="button" aria-pressed={selected === 'overview'} aria-controls="student-story-panel" onClick={() => setSelected('overview')}>Tổng quan</button></li>
-        {stories.map(({ focus }, index) => (
+      <ol className="student-journey student-journey-with-feature" aria-label="Chọn câu chuyện học viên">
+        <li><button type="button" aria-pressed={selected === 'quy'} aria-controls="student-story-panel" onClick={() => setSelected('quy')}>Chuyện của Quý</button></li>
+        {stories.slice(1).map(({ focus, name }, index) => (
           <li key={focus}>
-            <button type="button" aria-pressed={selected === index} aria-controls="student-story-panel" onClick={() => setSelected(index)}>{focus}</button>
+            <button type="button" aria-pressed={selected === index + 1} aria-controls="student-story-panel" onClick={() => setSelected(index + 1)}>Chuyện của {name.slice(name.indexOf(' ') + 1)}</button>
           </li>
         ))}
+        <li><button type="button" aria-pressed={selected === 'expand'} aria-controls="student-story-panel" onClick={() => setSelected('expand')}>Chuyện của học viên ẩn danh</button></li>
       </ol>
 
-      <div id="student-story-panel" aria-live={selected === 'overview' ? 'off' : 'polite'}>
-        {selected === 'overview'
-          ? <StudentOverview />
-          : <StudentCard key={stories[selected].focus} story={stories[selected]} />}
+      <div id="student-story-panel" aria-live="polite">
+        {selected === 'quy' ? <QuyStory onNext={nextStory} />
+          : selected === 'expand' ? <QuyStory key="expand" journey={expandJourney} onNext={nextStory} />
+          : journeys[stories[selected].focus]
+            ? <QuyStory key={stories[selected].focus} journey={{ ...stories[selected], ...journeys[stories[selected].focus] }} onNext={nextStory} />
+            : <StudentCard key={stories[selected].focus} story={stories[selected]} />}
       </div>
     </section>
   )

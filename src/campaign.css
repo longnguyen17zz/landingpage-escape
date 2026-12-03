@@ -1,11 +1,13 @@
-.campaign-hero {
+.hero.campaign-hero {
+  isolation: isolate;
   color: #10264b;
-  padding-block: clamp(28px, 5vw, 68px) 30px;
+  padding-block: clamp(16px, 1.8vw, 32px) 24px;
   background:
     radial-gradient(ellipse at 75% 40%, #d8ecff, transparent 47%),
     radial-gradient(ellipse at 97% 100%, #ffe18b, transparent 41%),
     linear-gradient(155deg, #f8fbff 38%, #e8f4ed);
 }
+.hero.campaign-hero::after { z-index: -1; }
 
 .campaign-hero .hero-grid {
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
@@ -17,7 +19,7 @@
 .campaign-hero .hero-subtitle { font-size: clamp(1.35rem, 3.05vw, 2.95rem); }
 .campaign-hook {
   margin: 0 0 10px;
-  max-width: 20ch;
+  max-width: 21ch;
   font-size: clamp(1.65rem, 3vw, 3.1rem);
   font-weight: 900;
   letter-spacing: -.055em;
@@ -41,16 +43,37 @@
 @media (prefers-reduced-motion: reduce) {
   .campaign-hero .campaign-hook, .campaign-hero .campaign-pitch, .campaign-hero .campaign-actions { animation: none; }
 }
-.campaign-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
+.campaign-actions { display: flex; justify-content: center; margin-top: 18px; }
 .campaign-primary {
-  min-height: 54px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, 420px);
+  min-height: 58px;
   padding-inline: clamp(20px, 2.3vw, 32px);
   font-size: clamp(1rem, 1.25vw, 1.18rem);
   font-weight: 900;
   text-transform: uppercase;
-  box-shadow: 0 4px #bd84192e;
+  background: linear-gradient(180deg, #ffe36c, #ffd02d);
+  box-shadow: 0 0 0 4px #ffd44d45, 0 7px 18px #9a640238;
 }
-.campaign-trial { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+.campaign-primary::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 -50%;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, #fff8cb, transparent);
+  pointer-events: none;
+  animation: campaign-cta-shine 3s ease-in-out infinite;
+}
+@keyframes campaign-cta-shine {
+  0%, 17% { transform: translateX(0); }
+  57%, 100% { transform: translateX(350%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campaign-primary::after { animation: none; }
+}
 
 .campaign-hero .hero-portrait::after {
   content: "";
@@ -62,6 +85,76 @@
   box-shadow: 0 0 18px #fff6d9;
   transform: rotate(14deg);
 }
+.hero-portrait.hero-portrait-solo {
+  aspect-ratio: 1250 / 927;
+  width: 88%;
+  justify-self: center;
+  top: -8px;
+}
+.hero-portrait.hero-portrait-solo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.hero-portrait-solo .hero-gyroscope { width: 92%; left: 4%; top: 5%; }
+.hero-portrait-solo .gyro-track { stroke-width: 37; }
+.hero-portrait-solo .gyro-track-edge { stroke-width: 42; }
+.hero-portrait-solo .hero-portrait-labels span {
+  top: 73%;
+  left: 48%;
+  transform: translate(-50%, -50%) rotate(-7deg);
+}
+.hero-neuron-network { display: none; }
+.hero-brand-lockup { display: block; }
+@media (max-width: 600px) {
+  .campaign-hero .hero-copy { display: flex; flex-direction: column; }
+  .campaign-hero .campaign-hook { order: -1; margin-bottom: 14px; }
+  .hero-brand-lockup { position: relative; display: grid; place-items: center; max-width: 400px; min-height: 174px; margin-inline: auto; isolation: isolate; }
+  .hero-brand-lockup .hero-word { z-index: 1; }
+  .hero-neuron-network { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .hero-neuron-network svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .hero-neuron-network path {
+    fill: none;
+    stroke: #497dad;
+    stroke-width: 1.4;
+    stroke-opacity: .67;
+    vector-effect: non-scaling-stroke;
+  }
+  .hero-neuron-network circle { fill: #698fba; }
+  .hero-neuron-labels {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 48px);
+    column-gap: 7px;
+    align-content: space-between;
+    align-items: center;
+  }
+  .hero-neuron-labels span {
+    justify-self: stretch;
+    align-self: center;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 34px;
+    padding: 4px 5px;
+    border: 1px solid #90add0;
+    border-radius: 999px;
+    background: #f8fbff;
+    color: #10264b;
+    font-size: clamp(.68rem, 2.8vw, .81rem);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: 0;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
 
 .campaign-index {
   display: grid;
@@ -70,54 +163,64 @@
   border-block: 1px solid #10264b29;
 }
 .campaign-index a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 55px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  gap: 5px;
+  min-height: 80px;
+  padding: 9px 8px;
+  text-align: center;
+  text-decoration: none;
   font-weight: 750;
   background: #ffffff56;
 }
 .campaign-index a + a { border-inline-start: 1px solid #10264b20; }
 .campaign-index a:hover { background: #fff7d8; }
+.campaign-index strong { display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; font-size: x-large; }
 .campaign-index span { color: #a54b21; font: 400 1.65rem/1 var(--display-font); }
+.campaign-index small { color: #314866; font-size: .82rem; font-weight: 600; line-height: 1.3; }
+.campaign-index small mark {
+  padding-inline: .17em;
+  border-radius: 3px;
+  color: #10264b;
+  background: #ffdf72;
+  font-size: 1.1em;
+  font-weight: 900;
+  white-space: nowrap;
+}
 
-.campaign-pain { padding-block: clamp(32px, 5vw, 64px); background: linear-gradient(118deg, #fff8ef, #fff 72%); }
-.campaign-pain-intro h2 { margin-bottom: 8px; font-size: clamp(1.85rem, 4vw, 3.25rem); }
-.campaign-pain-intro p { max-width: 60ch; color: #415674; }
-.campaign-pain-portrait { display: block; width: min(100%, 235px); height: auto; }
-.campaign-pain-list {
-  list-style: none;
-  margin: 22px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 18px;
-}
-.campaign-pain-list li { border-top: 1px solid #10264b29; }
-.campaign-pain-list a {
-  display: grid;
-  align-content: center;
-  min-height: 92px;
-  height: 100%;
-  gap: 4px;
-  padding: 10px 6px;
-  text-decoration: none;
-  transition: background-color .2s ease;
-}
-.campaign-pain-list a:hover { background: #fff4cb; }
-.campaign-pain-list span { color: #28486f; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
-.campaign-pain a:focus-visible, .campaign-hero a:focus-visible { outline: 3px solid #25538c; outline-offset: 3px; }
+.campaign-hero a:focus-visible { outline: 3px solid #25538c; outline-offset: 3px; }
 
 @media (max-width: 800px) {
+  .hero-portrait.hero-portrait-solo { width: min(92%, 390px); top: 0; }
   .campaign-hero .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .campaign-hero h1 { margin-bottom: 18px; }
+  .campaign-hero .hero-copy { text-align: center; }
+  .campaign-hero .hero-word,
+  .campaign-hero .campaign-hook,
+  .campaign-hero .campaign-pitch { margin-inline: auto; }
   .campaign-index { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .campaign-index strong { font-size: 1.125rem; }
+}
+@media (max-width: 800px) {
   .campaign-index a:nth-child(n+4) { border-top: 1px solid #10264b20; }
   .campaign-index a:nth-child(4) { border-inline-start: 0; }
-  .campaign-pain-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .campaign-hero .campaign-pitch { display: none; }
+  .campaign-index { margin-top: 8px; }
+  .campaign-index a {
+    grid-template-rows: auto;
+    align-content: center;
+    min-height: 44px;
+    padding: 4px;
+  }
+  .campaign-index strong {
+    gap: 4px;
+    font-size: clamp(.93rem, 3.1vw, .93rem);
+  }
+  .campaign-index span { font-size: 1.15rem; }
+  .campaign-index small { display: none; }
 }
 @media (max-width: 520px) {
-  .campaign-pain-list { grid-template-columns: minmax(0, 1fr); }
-  .campaign-pain-list a { min-height: 68px; }
 }
