@@ -43,6 +43,19 @@
 .student-result figcaption img { flex: none; border-radius: 50%; object-fit: cover; }
 .student-result figcaption span { display: block; font-size: .875rem; opacity: .9; }
 
+@media (max-width: 600px) {
+  .student-results { padding-block: 26px; }
+  .student-results-heading { margin-bottom: 14px; }
+  .student-results-heading h2 { font-size: clamp(1.48rem, 6vw, 1.8rem); }
+  .student-result { padding: 13px; gap: 9px; }
+  .student-result-score { font-size: .8rem; }
+  .student-result-score strong { font-size: 2.2rem; }
+  .student-result blockquote { font-size: .875rem; line-height: 1.48; }
+  .student-result figcaption { gap: 8px; padding-top: 2px; font-size: .84rem; line-height: 1.35; }
+  .student-result figcaption img { width: 38px; height: 38px; }
+  .student-result figcaption span { font-size: .77rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .student-results-rail { scroll-snap-type: x mandatory; }
   .student-result-repeat { display: none; }

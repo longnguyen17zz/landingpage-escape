@@ -4,7 +4,7 @@ import Demo from './Demo'
 import Consultation from './Consultation'
 import StudentStories from './StudentStories'
 import StudentResults from './StudentResults'
-import Teachers from './Teachers'
+import CourseRoadmap from './CourseRoadmap'
 import EscapeChapterSlider from './EscapeChapterSlider'
 import { privacyUrl } from './lead'
 import HeroPortrait from './HeroPortrait'
@@ -14,7 +14,7 @@ import './campaign.css'
 
 const navigation = [
   ['escape-chapters', '6 nguyên tắc'],
-  ['stories', 'Chia sẻ học viên'], ['teachers', 'Hai thầy'], ['faq', 'FAQ'],
+  ['stories', 'Chia sẻ học viên'], ['faq', 'FAQ'],
 ]
 
 const principles = [
@@ -118,6 +118,6 @@ export default function App() {
   }, [])
   return <><a href="#main" className="skip">Đến nội dung chính</a><Header /><main id="main">
     <Hero /><CreatorStory /><StudentStories /><EscapeChapterSlider onConsult={consultForMethod} /><StudentResults />
-    <Teachers /><FAQ /><Consultation source={source} />
+    <CourseRoadmap /><FAQ /><Consultation source={source} />
   </main><footer className="footer"><div className="wrap"><a href="#hero" className="brand"><span className="brand-mark" aria-hidden="true">P</span>PPS Vietnam</a><span>ESCAPE — Deep Processing Method</span>{privacyUrl && <a href={privacyUrl}>Chính sách bảo mật</a>}</div></footer></>
 }

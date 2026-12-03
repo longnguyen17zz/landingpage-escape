@@ -16,10 +16,10 @@ const illustrations = [
 ]
 
 const mobileCopy = [
-  'Trước đây Quý từng nhồi nhét công thức mà không hiểu bản chất, khiến đầu sáo rỗng.',
-  'Từ 1 lần thầy Phúc ghé trường Nguyễn Du, Quý như đã tìm được phương thuốc chữa trị.',
-  'Đổi mới phương pháp học với Essence ở tuổi 13, Quý đã đạt thành tích 8.0 Overall, 9.0 Listening và 9.0 Reading.',
-  'Vậy bạn có tò mò về Essence đã giúp Quý như nào? Cùng thử ngay nhé.',
+  'Quý từng học nhiều công thức nhưng vẫn bí khi phải chọn cấu trúc để diễn đạt điều mình muốn viết.',
+  'Quý biết đến ESCAPE khi thầy Phúc ghé trường Nguyễn Du. Essence bắt đầu từ câu hỏi: cấu trúc này giúp mình làm rõ ý gì?',
+  'Quý biết cách tiếp cận biểu đồ và chọn ý cần viết. Năm 13 tuổi, Quý đạt 8.0 Overall, 9.0 Listening và 9.0 Reading.',
+  'Thử gộp hai câu về Hội An để thấy phần mô tả có thể đổi vị trí mà ý chính vẫn rõ.',
 ]
 
 function FrameImage({ step, lazy = false }: { step: number; lazy?: boolean }) {
@@ -68,7 +68,7 @@ function JourneyImage({ journey, step }: { journey: StudentJourney; step: number
     <img src={`/student-stories/${image}-frame-${step + 1}.webp`} alt="" width={640} height={480} loading="lazy" />
     {step === 2 && journey.score && <span className="quy-image-score" aria-hidden="true">{journey.score} IELTS</span>}
     {step === 3 && <span className="quy-image-essence" aria-hidden="true">{method}</span>}
-    <figcaption>Minh họa AI</figcaption>
+    {/* <figcaption>Minh họa AI</figcaption> */}
   </figure>
 }
 

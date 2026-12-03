@@ -24,10 +24,8 @@ test('publication includes the approved first student profile and retains the fo
 
 test('prerendered portraits reference published image files', async () => {
   const images = [...new Set([...html.matchAll(/(?:src|href)="([^"]+\.(?:webp|png))"/g)].map((match) => match[1]).filter((url) => !url.startsWith('/student-stories/')))]
-  assert.equal(images.length, 5)
+  assert.equal(images.length, 3)
   assert.ok(images.some((image) => image.startsWith('/assets/teacher-phuc-speaking-cutout-')))
-  assert.ok(images.some((image) => image.startsWith('/assets/teacher-profile-phuc-')))
-  assert.ok(images.some((image) => image.startsWith('/assets/teacher-profile-riley-')))
   assert.ok(images.some((image) => image.startsWith('/assets/teacher-phuc-navy-cutout-')))
   for (const image of images) {
     assert.match(image, /^\/assets\//)

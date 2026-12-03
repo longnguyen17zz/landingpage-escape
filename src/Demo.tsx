@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import "./demo.css"
 
 function Frame({ children, reset }: { children: ReactNode; reset?: () => void }) {
@@ -53,8 +53,8 @@ function EssenceSentence() {
         {joined ? 'Xem lại hai câu gốc' : 'Bấm xem Essence giúp bạn!'}
       </button>
       <p className="chapter-experience-link">
-        Bài thử này vận dụng mệnh đề quan hệ, một trong <strong>8 yếu tố ngữ pháp</strong> của PPS.
-        {' '}<a href="https://trainghiem.ppsvietnam.edu.vn/">Trải nghiệm phương pháp</a>
+        Bài thử này vận dụng mệnh đề quan hệ, một trong <strong>8 yếu tố ngữ pháp</strong> nên thử của PPS.
+        {' '}<a href="https://trainghiem.ppsvietnam.edu.vn/">Trải nghiệm phương pháp<PointingHand /></a>
       </p>
     </Frame>
   )
@@ -271,6 +271,19 @@ const holidayBranches = [
 function Expand() {
   const [open, setOpen] = useState<number[]>([])
   const [details, setDetails] = useState<number[]>([])
+  const resultContent = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const content = resultContent.current
+    const container = content?.parentElement
+    if (!content || !container || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(() => {
+      container.style.setProperty('--expand-result-height', `${content.offsetHeight}px`)
+    })
+    observer.observe(content)
+    return () => observer.disconnect()
+  }, [])
+
   const toggle = (index: number) => {
     setOpen(current => current.includes(index) ? current.filter(item => item !== index) : [...current, index])
     setDetails(current => current.filter(item => item !== index))
@@ -278,6 +291,21 @@ function Expand() {
 
   return <Frame>
     <p className="expand-map-prompt">Mở từng nhánh để biến một câu ngắn thành một đoạn kể.</p>
+    <div className="expand-map-result" aria-live="polite">
+      <div ref={resultContent} className="expand-map-result-content">
+        <p><strong>Đề bài</strong> <span lang="en">Describe a memorable holiday you went on.</span></p>
+        <strong>{open.length ? 'Đoạn kể sau khi phát triển ý' : 'Ý ban đầu'}</strong>
+        <p lang="en">
+          {open.includes(2) && <><mark>Last summer</mark>{details.includes(2) && <>, <mark>when I was on a break from school</mark></>}, </>}
+          I went {open.includes(0) ? <>to <mark>Ha Long Bay</mark></> : 'on holiday'}
+          {open.includes(1) && <> with <mark>my family</mark></>}.
+          {details.includes(0) && <> When I arrived, <mark>the view of the limestone islands was what struck me first</mark>.</>}
+          {details.includes(1) && (details.includes(0)
+            ? <> <mark>Taking in that view with my family</mark> helped me unwind.</>
+            : <> What I enjoyed most about the trip was <mark>spending time with my family</mark>, which helped me unwind.</>)}
+        </p>
+      </div>
+    </div>
     <div className="expand-map">
       <strong className="expand-map-root">Kỳ nghỉ</strong>
       <ul className="expand-map-branches">
@@ -297,19 +325,6 @@ function Expand() {
         })}
       </ul>
     </div>
-    <div className="expand-map-result" aria-live="polite">
-      <p><strong>Đề bài</strong> <span lang="en">Describe a memorable holiday you went on.</span></p>
-      <strong>{open.length ? 'Đoạn kể sau khi phát triển ý' : 'Ý ban đầu'}</strong>
-      <p lang="en">
-        {open.includes(2) && <><mark>Last summer</mark>{details.includes(2) && <>, <mark>when I was on a break from school</mark></>}, </>}
-        I went {open.includes(0) ? <>to <mark>Ha Long Bay</mark></> : 'on holiday'}
-        {open.includes(1) && <> with <mark>my family</mark></>}.
-        {details.includes(0) && <> When I arrived, <mark>the view of the limestone islands was what struck me first</mark>.</>}
-        {details.includes(1) && (details.includes(0)
-          ? <> <mark>Taking in that view with my family</mark> helped me unwind.</>
-          : <> What I enjoyed most about the trip was <mark>spending time with my family</mark>, which helped me unwind.</>)}
-      </p>
-    </div>
   </Frame>
 }
 
@@ -325,3 +340,4 @@ export default function Demo({ id, compact = false }: { id: string; compact?: bo
     default: return null
   }
 }
+import PointingHand from './PointingHand'

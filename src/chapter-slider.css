@@ -6,7 +6,8 @@
   margin-bottom:35px;
   color: var(--chapter-ink);
 }
-.chapter-slider h2 { position: relative; margin-bottom: 22px; font-family: var(--display-font); font-weight: 400; }
+.chapter-slider h2 { position: relative; margin-bottom: 6px; font-family: var(--display-font); font-weight: 400; }
+.chapter-slider .chapter-instruction { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
 .chapter-anchor { position: absolute; inset: 0 auto auto 0; }
 .chapter-slider :is(.chapter-nav, .chapter-controls, .chapter-subnav) button {
   font: inherit;
@@ -103,6 +104,7 @@
   animation: chapter-rise .32s ease-out both;
 }
 .chapter-solution { color: #314866; margin-bottom: 6px; }
+.chapter-invitation-end { white-space: nowrap; }
 .chapter-pointing-hand {
   display: inline-block;
   width: 1.95em;
@@ -200,6 +202,8 @@
 .chapter-essence-meaning strong { margin-inline-end: 5px; color: var(--chapter-ink); }
 .chapter-experience-link { margin: 10px 0 0; font-size: .94rem; color: #314866; }
 .chapter-experience-link a { display: inline-block; font-weight: 750; text-underline-offset: 3px; }
+.chapter-experience-link .chapter-pointing-hand { width: 1.45em; }
+.chapter-experience-link .chapter-pointing-hand svg { transform: scaleX(-1); }
 .chapter-essence-example { animation: chapter-rise .32s ease-out both; }
 .chapter-essence-toggle { margin-top: 12px; }
 .chapter-system { display: grid; gap: 9px; }
@@ -221,6 +225,27 @@
 }
 @media (max-width: 520px) {
   .chapter-slide { grid-template-columns: minmax(0, 1fr); }
+  .chapter-kicker { margin-bottom: 12px; }
+  .chapter-kicker > span { display: none; }
+  .chapter-kicker h3 { font-size: clamp(1.18rem, 5.25vw, 1.35rem); line-height: 1.16; }
+  .chapter-kicker p { margin-top: 4px; font-size: .83rem; line-height: 1.4; }
+  .chapter-copy .chapter-solution {
+    margin: 0 0 10px;
+    font-size: .9rem;
+    line-height: 1.5;
+  }
+  .chapter-copy .chapter-pointing-hand { width: 1.35em; vertical-align: -.18em; }
+  .chapter-lab .chapter-system { font-size: .9rem; gap: 8px; }
+  .chapter-lab .chapter-system button {
+    min-height: 44px;
+    padding: 5px 10px;
+    font-size: .85rem;
+    line-height: 1.2;
+    border-radius: 11px;
+  }
+  .chapter-lab .chapter-system .chapter-stress-words button { padding-inline: 4px; }
+  .chapter-stress-wave { height: 18px; }
+  .chapter-stress-wave i { max-height: 17px; }
   .chapter-portrait { width: min(55%, 190px); margin-block: -8px -20px; }
   .chapter-lab { padding-inline: 0; }
 }

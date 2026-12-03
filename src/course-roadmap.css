@@ -1,0 +1,44 @@
+.course-roadmap { padding-block: clamp(28px, 5vw, 64px); background: #f1f6fc; }
+.course-roadmap h2 { margin: 0 0 18px; font: 400 clamp(1.65rem, 4.2vw, 3rem)/1.15 var(--display-font); }
+.course-roadmap-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  text-align: left;
+}
+.course-roadmap-table :is(th, td) { padding: 12px 14px; }
+.course-roadmap-table thead { background: #10264b; color: #fff; }
+.course-roadmap-table tbody tr + tr { border-top: 1px solid #e3ebf4; }
+.course-roadmap-table tbody th { color: #10264b; }
+.course-roadmap-table td > span { display: none; }
+.course-roadmap-band strong { display: inline-block; padding: 2px 7px; border-radius: 5px; background: #fff0b8; white-space: nowrap; }
+.course-roadmap-hours { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; color: var(--muted); font-size: .82rem; }
+.course-roadmap-note { margin: 12px 0 0; color: var(--muted); font-size: .8rem; }
+
+@media (max-width: 760px) {
+  .course-roadmap-table { display: block; overflow: visible; background: transparent; }
+  .course-roadmap-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+  .course-roadmap-table tbody { display: grid; gap: 8px; }
+  .course-roadmap-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 6px 10px;
+    padding: 11px;
+    border: 1px solid #e3ebf4;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .course-roadmap-table :is(th, td) { padding: 0; font-size: .86rem; }
+  .course-roadmap-table tbody th { align-self: center; font-size: 1rem; }
+  .course-roadmap-table td > span { display: block; margin-bottom: 1px; color: var(--muted); font-size: .73rem; }
+  .course-roadmap-band { text-align: right; }
+  .course-roadmap-table :is(.course-roadmap-duration, .course-roadmap-teachers, .course-roadmap-focus) { grid-column: 1 / -1; }
+  .course-roadmap-table .course-roadmap-duration { padding-block: 6px 3px; border-top: 1px solid #e3ebf4; }
+  .course-roadmap-hours { gap: 6px; margin-top: 4px; font-size: .77rem; }
+  .course-roadmap-hours > span { padding: 3px 7px; border-radius: 6px; background: #edf4fc; white-space: nowrap; }
+  .course-roadmap-hours .course-roadmap-hours-plus { display: none; }
+  .course-roadmap-table .course-roadmap-teachers > span { display: inline; margin-inline-end: 6px; }
+}

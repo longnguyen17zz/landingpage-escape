@@ -36,7 +36,6 @@ export default function CreatorStory() {
         <ul>
           {highlights.map(item => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}
         </ul>
-        <a href="#teacher-profile-phuc">Xem thêm thông tin về thầy Phúc</a>
       </div>
       <figure className="creator-story-visual">
         <div className="creator-story-portrait">
