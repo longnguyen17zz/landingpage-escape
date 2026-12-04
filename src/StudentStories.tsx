@@ -3,6 +3,14 @@ import QuyStory, { type StudentJourney } from './QuyStory'
 
 const stories = [
   {
+    name: "Nguyễn Trọng Quý",
+    shortName: 'Quý',
+    focus: 'Bí ý khi viết',
+    school: "Trường THCS Nguyễn Du",
+    score: "8.0",
+    photo: "/student-stories/testimonial-1.webp",
+  },
+  {
     name: 'Phạm Ngọc Anh',
     focus: 'Hổng nền tảng',
     school: 'Đại học Kinh tế Quốc dân',
@@ -29,14 +37,6 @@ const stories = [
     school: 'Đại học Bách Khoa',
     score: '7.5',
     photo: '/student-stories/testimonial-5.webp',
-  },
-  {
-    name: "Nguyễn Trọng Quý",
-    shortName: 'Quý',
-    focus: 'Bí ý khi viết',
-    school: "Trường THCS Nguyễn Du",
-    score: "8.0",
-    photo: "/student-stories/testimonial-1.webp",
   },
 ]
 
