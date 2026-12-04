@@ -37,9 +37,9 @@
 .student-result-score strong { font-size: clamp(2.6rem, 5vw, 3.5rem); color: #c62c1a; line-height: 1; }
 .student-result[data-featured="true"] .student-result-score { color: #ffdf51; }
 .student-result[data-featured="true"] .student-result-score strong { color: inherit; }
-.student-result blockquote, .student-result blockquote p { margin: 0; }
-.student-result blockquote p::before { content: open-quote; }
-.student-result blockquote p::after { content: close-quote; }
+.student-result-feedback, .student-result-feedback p { margin: 0; }
+.student-result-feedback p { margin-top: .25em; }
+.student-result-edited { font-size: .8em; font-weight: 400; }
 .student-result figcaption { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 5px; }
 .student-result figcaption img { flex: none; border-radius: 50%; object-fit: cover; }
 .student-result figcaption span { display: block; font-size: .875rem; opacity: .9; }
@@ -60,7 +60,7 @@
   .student-result { padding: 13px; gap: 9px; }
   .student-result-score { font-size: .8rem; }
   .student-result-score strong { font-size: 2.2rem; }
-  .student-result blockquote { font-size: .875rem; line-height: 1.48; }
+  .student-result-feedback { font-size: .875rem; line-height: 1.48; }
   .student-result figcaption { gap: 8px; padding-top: 2px; font-size: .84rem; line-height: 1.35; }
   .student-result figcaption img { width: 38px; height: 38px; }
   .student-result figcaption span { font-size: .77rem; }

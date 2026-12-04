@@ -2,11 +2,11 @@ import { useEffect, useRef } from 'react'
 import './student-results.css'
 
 const results = [
-  { score: '8.0', name: 'Nguyễn Trọng Quý', school: 'Trường THCS Nguyễn Du', quote: 'Em nghĩ kỹ năng Viết của em tiến bộ nhiều nhất, vì hồi trước em không viết nhiều. Em nghĩ mình thực sự đã tiến bộ nhiều, đặc biệt là ở phần phân tích biểu đồ. Khi nhìn một biểu đồ, em đã biết cách tiếp cận và biết cần viết gì, thay vì mất nhiều thời gian mới tìm ra nên giải thích theo hướng nào cho rõ.' },
-  { score: '7.5', name: 'Nguyễn Anh Nhật Minh', school: 'Trường THCS Nguyễn Du', quote: 'Thầy cô không bao giờ làm tụi con cảm thấy xấu hổ khi tụi con mắc lỗi. Thầy cô sửa lỗi cho tụi con một cách nhẹ nhàng và rất có ích. Nhờ vậy mà tụi con dễ dàng rút kinh nghiệm hơn từ những lỗi sai của mình. Con cảm thấy tự tin hơn nhiều, vì con hiểu rằng sai là một phần của việc học.' },
-  { score: '7.5', name: 'Đỗ Minh Quân', school: 'Học viện Tài chính', quote: 'Các thầy cô luôn tận tâm, sẵn sàng giúp đỡ và sửa lỗi một cách nhẹ nhàng, giúp em không bị áp lực mà vẫn học được hiệu quả. Sự kiên nhẫn và thái độ nhiệt tình của các thầy cô giúp em cảm thấy mình luôn được hỗ trợ, tạo động lực để em tiếp tục cố gắng và cải thiện bản thân một cách tự nhiên và hiệu quả' },
-  { score: '7.0', name: 'Phạm Ngọc Anh', school: 'Đại học Kinh tế Quốc dân', quote: 'Chương trình học được thiết kế linh hoạt, vừa tập trung vào việc nâng cao kỹ năng giao tiếp, vừa củng cố nền tảng ngữ pháp. Nhờ sự hướng dẫn nhiệt tình và sát sao, em không chỉ tiến bộ rõ rệt mà còn tự tin hơn rất nhiều trong việc sử dụng tiếng Anh ở mọi tình huống.' },
-  { score: '7.5', name: 'Nguyễn Quốc Nhật Minh', school: 'Đại học Bách Khoa', quote: 'PPS VietNam mang đến cho em một trải nghiệm học tập tuyệt vời với đội ngũ giáo viên tận tâm và phương pháp giảng dạy hiệu quả. Nhờ đó, em không chỉ cải thiện kỹ năng tiếng Anh mà còn tự tin hơn trong giao tiếp hàng ngày.' },
+  { score: '8.0', name: 'Nguyễn Trọng Quý', school: 'Trường THCS Nguyễn Du', speaker: 'Quý', quote: 'Phần em nhớ nhất là Push. Khi làm lại bài Nghe hoặc Đọc mà vẫn vướng cùng một đoạn, em có thể quay lại đúng chỗ đó để xem mình bỏ sót gì. Nếu thử lại vẫn chưa hiểu, em biết mình cần hỏi ở đâu. Cách luyện này giúp em tập trung vào phần mình còn yếu thay vì cứ làm thêm đề. Kết quả thi của em là 9.0 ở cả Listening và Reading.' },
+  { score: '7.5', name: 'Nguyễn Anh Nhật Minh', school: 'Trường THCS Nguyễn Du', speaker: 'Anh Nhật Minh', quote: 'Em ấn tượng với System vì thầy cô hướng dẫn em nghe từ được nhấn để hiểu người nói muốn nhấn mạnh điều gì. Hồi trước, có lúc em nghe ra từng từ mà vẫn chưa nắm được ý của cả câu. Khi em hiểu sai, thầy cô góp ý nhẹ nhàng và chỉ chỗ cần nghe lại. Em thấy tự tin hơn khi thử lại vì biết mình đang cần sửa gì.' },
+  { score: '7.5', name: 'Đỗ Minh Quân', school: 'Học viện Tài chính', speaker: 'Minh Quân', quote: 'Trước đây em hay gặp cảnh hôm nay học từ mới, hôm sau đã quên. Với Connect, em thử nối các từ thành một câu chuyện. Khi nhớ lại cảnh trong câu chuyện, em dễ nhớ từ nào đi với chi tiết nào hơn. Em cũng thích cách thầy cô sửa lỗi nhẹ nhàng vì em có thể thử tiếp mà không thấy áp lực mỗi khi quên một từ.' },
+  { score: '7.0', name: 'Phạm Ngọc Anh', school: 'Đại học Kinh tế Quốc dân', speaker: 'Ngọc Anh', quote: 'Em thích nhất Essence. Trước đây em nhớ quy tắc ngữ pháp nhưng đến lúc nói vẫn khó chọn cấu trúc hợp với ý mình. Em ấn tượng với cách thầy cô đặt hai cách diễn đạt cạnh nhau trong cùng một tình huống để em thấy nghĩa thay đổi ở đâu. Nhờ hiểu vì sao mình chọn cấu trúc đó, em thấy tự tin hơn khi dùng tiếng Anh trong giao tiếp.' },
+  { score: '7.5', name: 'Nguyễn Quốc Nhật Minh', school: 'Đại học Bách Khoa', speaker: 'Quốc Nhật Minh', quote: 'Articulate là phần em thấy sát với khó khăn của mình nhất. Trước đây em hay ngập ngừng khi quên một từ giữa câu. Khi tập giải thích bằng những từ mình đã biết, em có cách để nói tiếp và vẫn truyền được ý. Em thích vì có thể đem cách luyện đó ra dùng trong những cuộc trò chuyện hằng ngày.' },
 ]
 
 export default function StudentResults() {
@@ -23,11 +23,20 @@ export default function StudentResults() {
     let previous = 0
     let remainder = 0
     let inView = false
+    let mouseOver = false
+
+    function pauseOnMouse(event: PointerEvent) {
+      if (event.pointerType === 'mouse') mouseOver = true
+    }
+
+    function resumeOnMouse(event: PointerEvent) {
+      if (event.pointerType === 'mouse') mouseOver = false
+    }
 
     function tick(time: number) {
       const elapsed = previous ? Math.min(time - previous, 40) : 0
       previous = time
-      if (inView && time >= manualUntil.current && !list!.matches(':hover, :focus-within')) {
+      if (inView && !mouseOver && time >= manualUntil.current && !list!.matches(':focus-visible')) {
         remainder += elapsed * .033
         const pixels = Math.floor(remainder)
         if (pixels) {
@@ -47,27 +56,34 @@ export default function StudentResults() {
 
     const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync() })
     observer.observe(list)
+    list.addEventListener('pointerenter', pauseOnMouse)
+    list.addEventListener('pointerleave', resumeOnMouse)
     motion.addEventListener('change', sync)
     return () => {
       cancelAnimationFrame(frame)
       observer.disconnect()
+      list.removeEventListener('pointerenter', pauseOnMouse)
+      list.removeEventListener('pointerleave', resumeOnMouse)
       motion.removeEventListener('change', sync)
     }
   }, [])
 
-  const hold = () => { manualUntil.current = performance.now() + 3500 }
+  const hold = () => { manualUntil.current = performance.now() + 250 }
 
   return <section id="student-results" className="student-results" aria-labelledby="student-results-title">
     <div className="wrap student-results-heading">
       <h2 id="student-results-title">Kết quả thi thật của học viên khi học qua ESCAPE</h2>
     </div>
     <ul ref={rail} className="student-results-rail" id="student-results-rail" aria-label="Kết quả và chia sẻ của học viên" tabIndex={0}
-      onPointerDown={hold} onPointerMove={event => { if (event.pointerType === 'touch') hold() }} onPointerUp={hold} onWheel={hold}>
-      {[0, 1, 2].flatMap(pass => results.map(({ score, name, school, quote }, index) =>
+      onPointerMove={event => { if (event.pointerType === 'touch') hold() }} onWheel={hold}>
+      {[0, 1, 2].flatMap(pass => results.map(({ score, name, school, speaker, quote }, index) =>
         <li key={pass + name} className={pass ? 'student-result-repeat' : undefined} aria-hidden={pass ? true : undefined} inert={pass > 0}>
         <figure className="student-result" data-featured={index === 0}>
           <p className="student-result-score"><strong>{score}</strong> IELTS</p>
-          <blockquote><p>{quote}</p></blockquote>
+          <blockquote className="student-result-feedback">
+              <strong>{speaker} chia sẻ <span className="student-result-edited">(bản biên tập)</span></strong>
+            <p>“{quote}”</p>
+          </blockquote>
           <figcaption>
             <img src={'/student-stories/testimonial-' + (index + 1) + '.webp'} alt="" width={52} height={52} loading="lazy" decoding="async" />
             <div><strong>{name}</strong><span>{school}</span></div>

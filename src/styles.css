@@ -829,7 +829,12 @@ html{scroll-behavior:auto}
 .student-journey { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .student-journey-with-feature { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (min-width: 1050px) {
-  .student-journey-with-feature { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .student-journey-with-feature { grid-template-columns: repeat(6, minmax(max-content, 1fr)); }
+  .student-journey-with-feature button {
+    padding-inline: 8px;
+    font-size: clamp(.75rem, 1.16vw, .93rem);
+    white-space: nowrap;
+  }
 }
 .student-stories-mobile-intro { display: none; }
 .student-overview-viewport {

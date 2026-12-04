@@ -1,16 +1,17 @@
-﻿import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef } from 'react'
 import './qui-story.css'
 
 const frames = ['Mắc bệnh', 'Tìm thuốc', 'Khỏi bệnh', 'Truyền động lực']
 
 const timelineCurve = 'M 0 0 C -8 20, -12 51, 0 67 C 16 88, 70 78, 100 100'
 
-function TimelinePath() {
+function TimelinePath({ horizontal = false }: { horizontal?: boolean }) {
+  const curve = horizontal ? 'M 0 50 C 38 -35, 62 135, 100 50' : timelineCurve
   return (
-    <svg className="quy-timeline-curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <path d={timelineCurve} />
-      <path className="quy-timeline-curve-fill" d={timelineCurve} pathLength="1" />
-      <path className="quy-timeline-curve-dashes" d={timelineCurve} />
+    <svg className={horizontal ? 'quy-timeline-curve quy-timeline-curve-horizontal' : 'quy-timeline-curve quy-timeline-curve-vertical'} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d={curve} />
+      <path className="quy-timeline-curve-fill" d={curve} pathLength="1" />
+      <path className="quy-timeline-curve-dashes" d={curve} />
     </svg>
   )
 }
@@ -32,10 +33,12 @@ export interface StudentJourney {
 function JourneyImage({ journey, step }: { journey: StudentJourney; step: number }) {
   const method = journey.method.name
   const image = journey.imagePrefix ?? method.toLowerCase()
+  const score = step === 2 ? journey.score : undefined
+  const frame = score ? '3-wide-paper' : step + 1
 
   return <figure className="quy-illustration">
-    <img src={`/student-stories/${image}-frame-${step + 1}.webp`} alt="" width={640} height={480} loading="lazy" />
-    {step === 2 && journey.score && <span className="quy-image-score" aria-hidden="true">{journey.score} IELTS</span>}
+    <img src={`/student-stories/${image}-frame-${frame}.webp`} alt="" width={640} height={480} loading="lazy" />
+    {score && <span className="quy-image-score" aria-hidden="true">{score} IELTS</span>}
     {step === 3 && <span className="quy-image-essence" aria-hidden="true">{method}</span>}
   </figure>
 }
@@ -59,7 +62,7 @@ function StoryTimeline({ journey }: { journey: StudentJourney }) {
   return <ol className="quy-timeline" ref={timeline} aria-label={`Bốn mốc trong câu chuyện của ${journey.name}`}>
     {frames.map((label, index) => <li key={label}>
       {index < frames.length - 1 && (
-        <TimelinePath />
+        <><TimelinePath /><TimelinePath horizontal /></>
       )}
       <span className="quy-timeline-node" aria-hidden="true">{index + 1}</span>
       <div className="quy-timeline-content">
@@ -75,17 +78,6 @@ function StoryTimeline({ journey }: { journey: StudentJourney }) {
 }
 
 export default function QuyStory({ journey }: { journey: StudentJourney }) {
-  const [step, setStep] = useState(0)
-  const [direction, setDirection] = useState(1)
-  const touchStart = useRef<{ x: number; y: number } | null>(null)
-  const frame = frames[step]
-
-  function goTo(next: number) {
-    if (next < 0 || next >= frames.length || next === step) return
-    setDirection(next > step ? 1 : -1)
-    setStep(next)
-  }
-
   return (
     <article className="quy-story" aria-label={`Hành trình của ${journey.name}`}>
       <header className="quy-profile">
@@ -94,33 +86,12 @@ export default function QuyStory({ journey }: { journey: StudentJourney }) {
       </header>
       <h3 className="quy-title">{journey.titleAccent && <><span className="quy-title-score">{journey.titleAccent}</span>{' '}</>}{journey.title}</h3>
       {journey.intro && <p className="quy-intro">{journey.intro}</p>}
-      <StoryTimeline journey={journey} />
-      <div className="quy-stage"
-        onTouchStart={({ touches }) => { touchStart.current = { x: touches[0].clientX, y: touches[0].clientY } }}
-        onTouchEnd={({ changedTouches }) => {
-          const start = touchStart.current
-          touchStart.current = null
-          if (!start) return
-          const dx = changedTouches[0].clientX - start.x
-          const dy = changedTouches[0].clientY - start.y
-          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(step + (dx < 0 ? 1 : -1))
-        }}
-        onTouchCancel={() => { touchStart.current = null }}>
-        <div key={step} className="quy-frame" data-step={step} data-direction={direction}>
-          <JourneyImage journey={journey} step={step} />
-          <div className="quy-frame-copy" aria-live="polite">
-            <small>{step + 1} / {frames.length} · {frame}</small>
-            <h3>{frame}</h3>
-            <p>{journey.steps[step]}</p>
-          </div>
-          {step === 1 && <a className="quy-timeline-link" href={journey.method.href}>Thử {journey.method.name} →</a>}
-        </div>
+      <div className="quy-timeline-layout">
+        <StoryTimeline journey={journey} />
+        <a className="quy-desktop-method" href={journey.method.href}>
+          Thử nguyên tắc {journey.method.name} <span aria-hidden="true">↓</span>
+        </a>
       </div>
-      <nav className="quy-controls" aria-label="Điều hướng các mốc câu chuyện">
-        <button type="button" onClick={() => goTo(step - 1)} disabled={step === 0}>Trước</button>
-        <div className="quy-dots">{frames.map((label, index) => <button key={label} type="button" aria-label={label} aria-current={step === index ? 'step' : undefined} onClick={() => goTo(index)} />)}</div>
-        <button type="button" onClick={() => goTo(step + 1)} disabled={step === frames.length - 1}>Tiếp</button>
-      </nav>
     </article>
   )
 }

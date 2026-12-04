@@ -44,12 +44,12 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
   'Bí ý khi viết': {
     title: 'ở tuổi 13',
     titleAccent: 'IELTS 8.0',
-    intro: 'Quý đạt 9.0 cả Listening và Reading. Bạn có thể luyện hai kỹ năng này với Push như thế nào?',
+    intro: 'Quý đạt 9.0 cả Listening và Reading. Bạn đã luyện hai kỹ năng này với Push như thế nào?',
     steps: [
-      'Khi tự luyện Nghe hoặc Đọc, bạn có thể làm lại nhiều lần mà vẫn vướng ở cùng một đoạn.',
-      'Push đặt một mức cần đạt. Nếu chưa tới mốc, hãy tập trung luyện lại phần còn vướng và xin gợi ý khi kết quả ngừng cải thiện.',
-      'Năm 13 tuổi, Quý đạt IELTS 8.0 Overall, với 9.0 Listening và 9.0 Reading.',
-      'Thử bài nghe mô phỏng. Khi điểm dừng ở 60% so với mục tiêu 70%, bạn sẽ nghe lại hay xin gợi ý?',
+      'Quý từng không thể học và đau đầu với IELTS.',
+      'Nhưng Quý đã tìm được Push trong phương thuốc ESCAPE của thầy Phúc.',
+      'Nhờ đó vào năm 13 tuổi, Quý thi đạt IELTS 8.0 Overall, với 9.0 Listening và 9.0 Reading.',
+      'ESCAPE đã giúp Quý nhảy vọt như thế nào? Cùng thử nhé!',
     ],
     method: { href: '#push', name: 'Push' },
     imagePrefix: 'quy-push',
@@ -89,7 +89,7 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
     title: 'Từ nói ngắt ngứ đến IELTS 7.5',
     steps: [
       'Nhật Minh đã từng nói ngắt ngứ không thể trôi chảy.',
-      'Cậu đã từng rất tự ti cho đến 1 ngày Articulate nguyên tắc trong ESCAPE đã giải quyết vấn đề đó',
+      'Cậu đã từng rất tự ti cho đến 1 ngày Articulate nguyên tắc trong ESCAPE đã giải quyết vấn đề đó.',
       'Minh đạt IELTS 7.5 khi luyện nó hàng ngày 1 cách hệ thống, chữa dứt điểm.',
       'Bây giờ cậu nói trôi chảy và muốn truyền cảm hứng đến mọi người, thử ngay nhé!',
     ],
@@ -99,17 +99,20 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
 }
 
 const expandJourney: StudentJourney = {
-  name: 'Học viên ẩn danh',
-  shortName: 'học viên ẩn danh',
-  school: 'Tình huống minh họa',
+  name: 'Nguyễn Anh Dũng',
+  shortName: 'Anh Dũng',
+  school: 'Trường THCS Nguyễn Du',
+  photo: '/student-stories/nguyen-anh-dung.png',
+  score: '7.0',
   title: 'Nói được một câu rồi hết ý?',
   steps: [
-    'Mở đầu được một câu về kỳ nghỉ, rồi khựng vì chưa biết kể gì tiếp.',
-    'Với Expand, thử hỏi thêm về nơi đã đi, người đi cùng và điều đáng nhớ.',
-    'Nối các chi tiết theo trình tự để phát triển câu mở đầu thành một đoạn kể.',
-    'Mở sơ đồ Expand và thử phát triển câu chuyện bằng các nhánh gợi ý.',
+    'Dũng đã từng mở đầu được một câu ngắn rồi khựng vì chưa biết kể gì tiếp.',
+    'Cứ loay hoay mãi mà chưa nhận ra Expand trong ESCAPE chính là liều thuốc cho căn bệnh.',
+    'Và Dũng áp dụng và đạt IELTS 7.0 vượt ngoài sự mong đợi.',
+    'Để biết bạn đã vận dụng nguyên tắc Expand như nào? Thử ngay nhé!.',
   ],
   method: { href: '#expand', name: 'Expand' },
+  imagePrefix: 'expand-blue-shirt',
 }
 
 const orderedJourneys = [...stories.map(story => ({ ...story, ...journeys[story.focus] })), expandJourney]
@@ -130,11 +133,6 @@ export default function StudentStories() {
     <section id="stories" className="wrap section-pad student-stories" aria-labelledby="student-stories-title">
       <header className="student-stories-heading">
         <h2 id="student-stories-title">Từ loay hoay đến <em>biết cách học</em></h2>
-        <ul className="student-pain-list">
-          <li>Đọc đề Writing mà chưa biết bắt đầu từ đâu.</li>
-          <li>Hiểu bài nhưng ngại lên tiếng vì sợ nói sai.</li>
-          <li>Luyện đều mà điểm IELTS vẫn chững lại.</li>
-        </ul>
         <p className="student-stories-intro">Cùng xem sơ qua xem bạn có gặp vướng mắc như những học viên đã từng tới PPS và cách họ thay đổi cách học nhé.</p>
         <p className="student-stories-mobile-intro">Cùng xem những câu chuyện của những học viên xuất sắc khi áp dụng ESCAPE nhé.</p>
       </header>
