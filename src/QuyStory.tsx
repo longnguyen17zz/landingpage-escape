@@ -1,7 +1,7 @@
 ﻿import { useEffect, useRef } from 'react'
 import './qui-story.css'
 
-const frames = ['Mắc bệnh', 'Tìm thuốc', 'Khỏi bệnh', 'Truyền động lực']
+const frames = ['Mắc bệnh', 'Tìm thuốc', 'Khỏi bệnh']
 
 const timelineCurve = 'M 0 0 C -8 20, -12 51, 0 67 C 16 88, 70 78, 100 100'
 
@@ -26,7 +26,7 @@ export interface StudentJourney {
   titleAccent?: string
   intro?: string
   imagePrefix?: string
-  steps: [string, string, string, string]
+  steps: [string, string, string]
   method: { href: string; name: string }
 }
 
@@ -39,7 +39,6 @@ function JourneyImage({ journey, step }: { journey: StudentJourney; step: number
   return <figure className="quy-illustration">
     <img src={`/student-stories/${image}-frame-${frame}.webp`} alt="" width={640} height={480} loading="lazy" />
     {score && <span className="quy-image-score" aria-hidden="true">{score} IELTS</span>}
-    {step === 3 && <span className="quy-image-essence" aria-hidden="true">{method}</span>}
   </figure>
 }
 
@@ -59,7 +58,7 @@ function StoryTimeline({ journey }: { journey: StudentJourney }) {
     return () => observer.disconnect()
   }, [])
 
-  return <ol className="quy-timeline" ref={timeline} aria-label={`Bốn mốc trong câu chuyện của ${journey.name}`}>
+  return <ol className="quy-timeline quy-timeline-compact" ref={timeline} aria-label={`Các chặng trong câu chuyện của ${journey.name}`}>
     {frames.map((label, index) => <li key={label}>
       {index < frames.length - 1 && (
         <><TimelinePath /><TimelinePath horizontal /></>
@@ -71,26 +70,26 @@ function StoryTimeline({ journey }: { journey: StudentJourney }) {
           <h4>{label}</h4>
           <p>{journey.steps[index]}</p>
         </div>
-        {index === 1 && <a className="quy-timeline-link" href={journey.method.href}>{'Thử ' + journey.method.name} →</a>}
       </div>
     </li>)}
   </ol>
 }
 
-export default function QuyStory({ journey }: { journey: StudentJourney }) {
+export default function QuyStory({ id, journey }: { id: string; journey: StudentJourney }) {
   return (
-    <article className="quy-story" aria-label={`Hành trình của ${journey.name}`}>
+    <article id={id} className="quy-story" aria-label={`Hành trình của ${journey.name}`}>
       <header className="quy-profile">
         {journey.photo && <img src={journey.photo} alt="" width={52} height={52} loading="lazy" />}
         <div><strong>{journey.name}</strong><small>{journey.school}</small></div>
       </header>
       <h3 className="quy-title">{journey.titleAccent && <><span className="quy-title-score">{journey.titleAccent}</span>{' '}</>}{journey.title}</h3>
       {journey.intro && <p className="quy-intro">{journey.intro}</p>}
-      <div className="quy-timeline-layout">
-        <StoryTimeline journey={journey} />
-        <a className="quy-desktop-method" href={journey.method.href}>
-          Thử nguyên tắc {journey.method.name} <span aria-hidden="true">↓</span>
-        </a>
+      <StoryTimeline journey={journey} />
+      <a className="quy-compact-method quy-timeline-link" href={journey.method.href}>
+        Đừng chỉ tin họ nói. Cùng thử phương pháp {journey.method.name} nhé!
+      </a>
+      <div className="student-story-actions">
+        <a className="button campaign-primary" href="#consultation">Nhận phương pháp học</a>
       </div>
     </article>
   )

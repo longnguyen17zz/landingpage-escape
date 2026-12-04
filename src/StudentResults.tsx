@@ -81,7 +81,7 @@ export default function StudentResults() {
         <figure className="student-result" data-featured={index === 0}>
           <p className="student-result-score"><strong>{score}</strong> IELTS</p>
           <blockquote className="student-result-feedback">
-              <strong>{speaker} chia sẻ <span className="student-result-edited">(bản biên tập)</span></strong>
+              <strong>{speaker} chia sẻ</strong>
             <p>“{quote}”</p>
           </blockquote>
           <figcaption>

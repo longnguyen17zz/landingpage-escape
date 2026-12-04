@@ -1,7 +1,13 @@
-import { useState } from 'react'
 import QuyStory, { type StudentJourney } from './QuyStory'
 
 const stories = [
+  {
+    name: 'Phạm Ngọc Anh',
+    focus: 'Hổng nền tảng',
+    school: 'Đại học Kinh tế Quốc dân',
+    score: '7.0',
+    photo: '/student-stories/testimonial-4.webp',
+  },
   {
     name: "Nguyễn Trọng Quý",
     shortName: 'Quý',
@@ -9,13 +15,6 @@ const stories = [
     school: "Trường THCS Nguyễn Du",
     score: "8.0",
     photo: "/student-stories/testimonial-1.webp",
-  },
-  {
-    name: 'Phạm Ngọc Anh',
-    focus: 'Hổng nền tảng',
-    school: 'Đại học Kinh tế Quốc dân',
-    score: '7.0',
-    photo: '/student-stories/testimonial-4.webp',
   },
   {
     name: "Nguyễn Anh Nhật Minh",
@@ -44,54 +43,49 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
   'Bí ý khi viết': {
     title: 'ở tuổi 13',
     titleAccent: 'IELTS 8.0',
-    intro: 'Quý đạt 9.0 cả Listening và Reading. Bạn đã luyện hai kỹ năng này với Push như thế nào?',
+    intro: 'Quý đạt 9.0 nghe - đọc như thế nào?',
     steps: [
       'Quý từng không thể học và đau đầu với IELTS.',
-      'Nhưng Quý đã tìm được Push trong phương thuốc ESCAPE của thầy Phúc.',
-      'Nhờ đó vào năm 13 tuổi, Quý thi đạt IELTS 8.0 Overall, với 9.0 Listening và 9.0 Reading.',
-      'ESCAPE đã giúp Quý nhảy vọt như thế nào? Cùng thử nhé!',
+      'Em tìm đến nghe ép đọc ép (Push) như 1 phương thuốc quý.',
+      'Quý đã đạt IELTS 8.0 Overall, với 9.0 Listening và 9.0 Reading vào năm 13 tuổi.',
     ],
     method: { href: '#push', name: 'Push' },
     imagePrefix: 'quy-push',
   },
   'Sợ mắc lỗi': {
-    title: 'Nâng band IELTS 7.5 không khó?',
+    title: 'Chữa nghe nâng band IELTS 7.5 không khó?',
     steps: [
-      'Nhật Minh từng nghe được cả câu nhưng chả hiểu nội dung nói gì.',
-      'Tình cờ thầy Phúc ghé qua mang phương thuốc ESCAPE thay đổi cuộc đời cậu.',
-      'Minh chia sẻ mình đã vận dụng nguyên tắc System và đạt IELTS 7.5',
-      'System không hề khó, hãy trải nghiệm và hưởng thụ thành quả.',
+      'Nhật Minh chia sẻ chả nghe chả được gì.',
+      'Với 1 phút thay đổi tư duy cùng System.',
+      'Minh đã làm chủ và chấm dứt căn bệnh để đạt IELTS 7.5',
     ],
     method: { href: '#system', name: 'System' },
   },
   'Dễ nản khi luyện': {
-    title: 'IELTS 7.5 chỉ là con số',
+    title: 'IELTS 7.5 bằng từ kết nối?',
     steps: [
-      'Minh Quân từng gặp trường hợp từ hôm nay học rồi hôm sau lại quên.',
-      'Trong hành trình tìm cách Quân đã gặp ESCAPE, nguyên tắc Connect là điều cậu cần.',
-      'Nhờ Connect mà từ Quân ghi nhớ nhanh và hằn sau trong não bộ.',
-      'Nếu bạn cũng giống Quân đừng bỏ lỡ Connect trong ESCAPE, trải nghiệm ngay nhé!',
+      'Minh Quân từng từ nhưng học trước quên sau .',
+      'Khi được bắt bệnh và dùng Connect để chữ trị.',
+      'Quân như nhà logic học nắm giữ không gian từ mới.',
     ],
     method: { href: '#connect-vocabulary', name: 'Connect' },
   },
   'Hổng nền tảng': {
-    title: 'Từ vướng ngữ pháp đến IELTS 7.0',
+    title: 'Chuẩn trị bệnh ngữ pháp đến IELTS 7.0',
     steps: [
-      'Ngọc Anh từng không thể hệ thống được ngữ pháp.',
-      'Qua lần cơ duyên đã biết đến viên thuốc thần kỳ ESCAPE.',
-      'Và nhờ chuẩn trị áp dụng Essence Ngọc Anh đã đạt IELTS 7.0',
-      'Để biết Ngọc Anh đã làm gì, hãy cùng tìm đến ESCAPE nhé!',
+      'Ngọc Anh từng không thể dùng ngữ pháp vì không hiểu bản chất.',
+      'Sừ dụng Essence, 20 giờ đánh bay căn bệnh tiềm ẩn.',
+      'Ngọc Anh đạt IELTS 7.0.',
     ],
     method: { href: '#essence', name: 'Essence' },
     imagePrefix: 'ngoc-anh-essence',
   },
   'Ngại giao tiếp': {
-    title: 'Từ nói ngắt ngứ đến IELTS 7.5',
+    title: 'Articulate đưa Minh đến IELTS 7.5',
     steps: [
-      'Nhật Minh đã từng nói ngắt ngứ không thể trôi chảy.',
-      'Cậu đã từng rất tự ti cho đến 1 ngày Articulate nguyên tắc trong ESCAPE đã giải quyết vấn đề đó.',
-      'Minh đạt IELTS 7.5 khi luyện nó hàng ngày 1 cách hệ thống, chữa dứt điểm.',
-      'Bây giờ cậu nói trôi chảy và muốn truyền cảm hứng đến mọi người, thử ngay nhé!',
+      'Nhật Minh từng không thể nói trôi chảy.',
+      'Được bắt bệnh và chữa bằng Articulate Minh như lột xác.',
+      'Minh đạt IELTS 7.5 chữa dứt điểm căn bệnh.',
     ],
     method: { href: '#articulate', name: 'Articulate' },
     imagePrefix: 'quoc-nhat-minh-articulate',
@@ -104,56 +98,34 @@ const expandJourney: StudentJourney = {
   school: 'Trường THCS Nguyễn Du',
   photo: '/student-stories/nguyen-anh-dung.png',
   score: '7.0',
-  title: 'Nói được một câu rồi hết ý?',
+  title: 'Bệnh bí ý bí từ?',
   steps: [
-    'Dũng đã từng mở đầu được một câu ngắn rồi khựng vì chưa biết kể gì tiếp.',
-    'Cứ loay hoay mãi mà chưa nhận ra Expand trong ESCAPE chính là liều thuốc cho căn bệnh.',
-    'Và Dũng áp dụng và đạt IELTS 7.0 vượt ngoài sự mong đợi.',
-    'Để biết bạn đã vận dụng nguyên tắc Expand như nào? Thử ngay nhé!.',
+    'Dũng trước đây chả biết nói gì vì tư duy mở ý không có.',
+    'Cậu tìm ra Expand trong ESCAPE chính là liều thuốc cho căn bệnh.',
+    'Và Dũng đã khỏi bệnh và đạt IELTS 7.0',
   ],
   method: { href: '#expand', name: 'Expand' },
   imagePrefix: 'expand-blue-shirt',
 }
 
+const methodOrder = ['Essence', 'System', 'Connect', 'Articulate', 'Push', 'Expand']
 const orderedJourneys = [...stories.map(story => ({ ...story, ...journeys[story.focus] })), expandJourney]
+  .sort((a, b) => methodOrder.indexOf(a.method.name) - methodOrder.indexOf(b.method.name))
 
 export default function StudentStories() {
-  const [selected, setSelected] = useState(0)
-
-  function nextStory() {
-    setSelected(current => (current + 1) % orderedJourneys.length)
-    requestAnimationFrame(() => {
-      const active = document.querySelector<HTMLButtonElement>('#stories .student-journey button[aria-pressed="true"]')
-      active?.focus({ preventScroll: true })
-      active?.scrollIntoView({ block: 'center', inline: 'nearest' })
-    })
-  }
-
   return <div className="student-stories-band">
     <section id="stories" className="wrap section-pad student-stories" aria-labelledby="student-stories-title">
       <header className="student-stories-heading">
-        <h2 id="student-stories-title">Từ loay hoay đến <em>biết cách học</em></h2>
+        <h2 id="student-stories-title">Liều thuốc <em>ESCAPE</em> có như lời đồn? </h2>
         <p className="student-stories-intro">Cùng xem sơ qua xem bạn có gặp vướng mắc như những học viên đã từng tới PPS và cách họ thay đổi cách học nhé.</p>
         <p className="student-stories-mobile-intro">Cùng xem những câu chuyện của những học viên xuất sắc khi áp dụng ESCAPE nhé.</p>
       </header>
 
-      <ol className="student-journey student-journey-with-feature" aria-label="Chọn câu chuyện học viên">
-        {orderedJourneys.map(({ name, shortName }, index) => (
-          <li key={name}>
-            <button type="button" aria-pressed={selected === index} aria-controls="student-story-panel" onClick={() => setSelected(index)}>
-              Chuyện của {shortName ?? name.slice(name.indexOf(' ') + 1)}
-            </button>
-          </li>
+      <div id="student-story-panel" className="student-story-list">
+        {orderedJourneys.map((journey, index) => (
+          <QuyStory key={journey.name} id={`student-story-${index + 1}`} journey={journey} />
         ))}
-      </ol>
-
-      <div id="student-story-panel" aria-live="polite">
-        <QuyStory key={orderedJourneys[selected].name} journey={orderedJourneys[selected]} />
       </div>
     </section>
-    <div className="student-story-actions">
-      <a className="button campaign-primary" href="#consultation">Đăng ký tư vấn</a>
-      <button type="button" className="quy-next-story" onClick={nextStory}>Câu chuyện khác <span aria-hidden="true">→</span></button>
-    </div>
   </div>
 }

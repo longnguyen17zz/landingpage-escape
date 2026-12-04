@@ -1,12 +1,12 @@
 import './course-roadmap.css'
 
 const courses = [
-  { name: 'AE1', band: '0 – 3.0', sessions: 20, classHours: 40, tutoringHours: 20, focus: 'Xây dựng nền tảng tiếng Anh A2' },
-  { name: 'AE2', band: '3.0 – 4.0', sessions: 20, classHours: 40, tutoringHours: 20, focus: 'Phát triển khả năng diễn đạt B1' },
-  { name: 'AE3', band: '4.0 – 5.0', sessions: 20, classHours: 40, tutoringHours: 20, focus: 'Phát triển tư duy và lập luận' },
-  { name: 'Pre-IELTS', band: '5.0 – 5.5', sessions: 25, classHours: 50, tutoringHours: 25, focus: 'Chuyển tiếp sang luyện thi IELTS' },
-  { name: 'IELTS Foundation', band: '5.5 – 6.5', sessions: 35, classHours: 70, tutoringHours: 35, international: true, focus: 'Luyện thi IELTS toàn diện' },
-  { name: 'IELTS Intensive', band: '6.5 – 7.5', sessions: 35, classHours: 70, tutoringHours: 35, international: true, focus: 'Luyện thi IELTS chuyên sâu' },
+  { name: 'AE1', band: '0 – 3.0', sessions: 20, classHours: 40, tutoringHours: 20, focus: 'Sử dụng Connect, Push' },
+  { name: 'AE2', band: '3.0 – 4.0', sessions: 20, classHours: 40, tutoringHours: 20, focus: 'Sử dụng Connect, System, Expand, Articulate, Push' },
+  { name: 'AE3', band: '4.0 – 5.0', sessions: 20, classHours: 40, tutoringHours: 20, focus: 'Sử dụng Essence, Connect, System, Expand, Articulate, Push' },
+  { name: 'Pre-IELTS', band: '5.0 – 5.5', sessions: 25, classHours: 50, tutoringHours: 25, focus: 'Sử dụng Essence, Connect, System, Expand, Articulate, Push' },
+  { name: 'IELTS Foundation', band: '5.5 – 6.5', sessions: 35, classHours: 70, tutoringHours: 35, international: true, focus: 'Sử dụng Connect, System, Expand, Articulate, Push' },
+  { name: 'IELTS Intensive', band: '6.5 – 7.5', sessions: 35, classHours: 70, tutoringHours: 35, international: true, focus: 'Sử dụng Connect, System, Expand, Articulate, Push' },
 ]
 
 export default function CourseRoadmap() {
@@ -21,7 +21,7 @@ export default function CourseRoadmap() {
               <th scope="col" role="columnheader">Đầu vào – Đầu ra mục tiêu</th>
               <th scope="col" role="columnheader">Số buổi và thời lượng</th>
               <th scope="col" role="columnheader">Giáo viên</th>
-              <th scope="col" role="columnheader">Trọng tâm</th>
+              <th scope="col" role="columnheader">Nguyên tắc trong giai đoạn này</th>
             </tr>
           </thead>
           <tbody role="rowgroup">
@@ -38,7 +38,7 @@ export default function CourseRoadmap() {
                   </small>
                 </td>
                 <td className="course-roadmap-teachers" role="cell"><span aria-hidden="true">Giáo viên</span>{international ? '70% GVVN – 30% GVNN' : '100% GVVN'}</td>
-                <td className="course-roadmap-focus" role="cell"><span aria-hidden="true">Trọng tâm</span>{focus}</td>
+                <td className="course-roadmap-focus" role="cell"><span aria-hidden="true">Nguyên tắc trong giai đoạn này</span>{focus}</td>
               </tr>
             ))}
           </tbody>
@@ -46,18 +46,16 @@ export default function CourseRoadmap() {
         <ol className="course-roadmap-mobile" aria-label="Các khóa học IELTS Online PPS">
           {courses.map(({ name, band, sessions, classHours, tutoringHours, international, focus }, index) => (
             <li key={name}>
-              <details>
-                <summary>
-                  <strong>{index < 3 ? `Academic English ${index + 1} (${name})` : name}</strong>
-                  <span className="course-mobile-band">{band.replace(' – ', ' → ')}</span>
-                  <span className="course-mobile-total">{classHours + tutoringHours} giờ</span>
-                </summary>
-                <div className="course-mobile-details">
-                  <p><strong>{sessions} buổi chính</strong> · {classHours} giờ trên lớp + {tutoringHours} giờ gia sư</p>
-                  <p><strong>Giáo viên</strong> {international ? '70% GVVN – 30% GVNN' : '100% GVVN'}</p>
-                  <p><strong>Trọng tâm</strong> {focus}</p>
-                </div>
-              </details>
+              <div className="course-mobile-head">
+                <strong>{index < 3 ? `Academic English ${index + 1} (${name})` : name}</strong>
+                <span className="course-mobile-band">{band.replace(' – ', ' → ')}</span>
+                <span className="course-mobile-total">{classHours + tutoringHours} giờ</span>
+              </div>
+              <div className="course-mobile-details">
+                <p><strong>{sessions} buổi chính</strong> · {classHours} giờ trên lớp + {tutoringHours} giờ gia sư</p>
+                <p><strong>Giáo viên</strong> {international ? '70% GVVN – 30% GVNN' : '100% GVVN'}</p>
+                <p><strong>Nguyên tắc trong giai đoạn này:</strong> {focus}</p>
+              </div>
             </li>
           ))}
         </ol>

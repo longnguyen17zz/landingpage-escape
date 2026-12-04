@@ -26,29 +26,16 @@
   .course-roadmap-table { display: none; }
   .course-roadmap-mobile { display: block; list-style: none; margin: 0; padding: 0; }
   .course-roadmap-mobile li { border-bottom: 1px solid #ffffff24; }
-  .course-roadmap-mobile summary {
+  .course-mobile-head {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
     gap: 2px 8px;
-    padding: 10px 0;
-    cursor: pointer;
-    list-style: none;
+    padding: 10px 0 6px;
   }
-  .course-roadmap-mobile summary::-webkit-details-marker { display: none; }
-  .course-roadmap-mobile summary::after {
-    content: "+";
-    grid-column: 3;
-    grid-row: 2;
-    color: #ffe184;
-    font-weight: 800;
-    line-height: 1;
-  }
-  .course-roadmap-mobile details[open] summary::after { content: "?"; }
-  .course-roadmap-mobile summary strong { grid-column: 1 / -1; font-size: .94rem; }
+  .course-mobile-head strong { grid-column: 1 / -1; font-size: .94rem; }
   .course-mobile-band { color: #ffe184; font-size: 1.12rem; font-weight: 800; }
   .course-mobile-total { color: #f1eae5; font-size: .88rem; font-weight: 650; }
   .course-mobile-details { padding: 0 0 10px; color: #eee9e7; font-size: .83rem; }
   .course-mobile-details p { margin: 0 0 4px; }
-  .course-roadmap-mobile summary:focus-visible { outline-color: #ffe184; }
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { methods } from './methods'
 import Demo from './Demo'
 import Consultation from './Consultation'
@@ -54,20 +54,48 @@ function Header() {
 }
 
 function Hero() {
+  const lockup = useRef<HTMLSpanElement>(null)
+  const [neuronLines, setNeuronLines] = useState<{ path: string; x: number; y: number }[]>([])
+
+  useEffect(() => {
+    const root = lockup.current
+    if (!root) return
+    const letters = [...root.querySelectorAll('.hero-word-letter')]
+    const labels = [...root.querySelectorAll('.hero-neuron-labels > span')]
+
+    function connectLetters() {
+      if (!root) return
+      const bounds = root.getBoundingClientRect()
+      setNeuronLines(letters.map((letter, index) => {
+        const glyph = letter.getBoundingClientRect()
+        const label = labels[index].getBoundingClientRect()
+        const above = index < 3
+        const startX = label.left + label.width / 2 - bounds.left
+        const startY = (above ? label.bottom : label.top) - bounds.top
+        const x = glyph.left + glyph.width / 2 - bounds.left
+        const y = glyph.top + glyph.height * (above ? .18 : .81) - bounds.top
+        const bend = startY + (y - startY) * .55
+        return { path: `M${startX} ${startY} C${startX} ${bend} ${x} ${bend} ${x} ${y}`, x, y }
+      }))
+    }
+
+    const observer = new ResizeObserver(connectLetters)
+    for (const element of [root, ...letters, ...labels]) observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+
   return <section className="hero campaign-hero" id="hero">
     <div className="wrap hero-grid">
       <div className="hero-copy">
         <p className="campaign-hook">Phương thuốc đặc trị những <mark>căn bệnh</mark> IELTS</p>
-        <h1 aria-label="ESCAPE — Deep Processing Method"><span className="hero-brand-lockup"><span className="hero-word">ESCAPE</span>
+        <h1 aria-label="ESCAPE — Deep Processing Method"><span className="hero-brand-lockup" ref={lockup}><span className="hero-word"><span className="hero-word-letters">{Array.from('ESCAPE', (letter, index) => <span className="hero-word-letter" key={index}>{letter}</span>)}</span></span>
           <span className="hero-neuron-network" aria-hidden="true">
-            <svg viewBox="0 0 400 174" preserveAspectRatio="none" focusable="false">
-              <path d="M67 24 Q67 53 134 58 L157 70 M200 24 V68 M333 24 Q333 53 266 58 L243 70 M153 105 L134 115 Q67 119 67 150 M200 105 V150 M247 105 L266 115 Q333 119 333 150" />
-              <circle cx="134" cy="58" r="3" /><circle cx="266" cy="58" r="3" />
-              <circle cx="134" cy="115" r="3" /><circle cx="266" cy="115" r="3" />
+            <svg focusable="false">
+              {neuronLines.map(({ path, x, y }, index) => <g key={index}><path d={path} /><circle cx={x} cy={y} r="2.5" /></g>)}
             </svg>
             <span className="hero-neuron-labels">
               <span><span><mark>20 giờ</mark> làm chủ ngữ pháp</span></span>
-              <span><span><mark>2 phút</mark> thay đổi tư duy</span></span>
+              <span><span><mark>1 phút</mark> thay đổi tư duy</span></span>
               <span><span><mark>thuộc 50 từ</mark> mới 1 ngày</span></span>
               <span><span>Đặc trị <mark>bệnh</mark> nói ngắt ngứ</span></span>
               <span><span><mark>Tăng band</mark> trong 1 vận dụng</span></span>
