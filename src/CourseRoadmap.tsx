@@ -43,6 +43,24 @@ export default function CourseRoadmap() {
             ))}
           </tbody>
         </table>
+        <ol className="course-roadmap-mobile" aria-label="Các khóa học IELTS Online PPS">
+          {courses.map(({ name, band, sessions, classHours, tutoringHours, international, focus }, index) => (
+            <li key={name}>
+              <details>
+                <summary>
+                  <strong>{index < 3 ? `Academic English ${index + 1} (${name})` : name}</strong>
+                  <span className="course-mobile-band">{band.replace(' – ', ' → ')}</span>
+                  <span className="course-mobile-total">{classHours + tutoringHours} giờ</span>
+                </summary>
+                <div className="course-mobile-details">
+                  <p><strong>{sessions} buổi chính</strong> · {classHours} giờ trên lớp + {tutoringHours} giờ gia sư</p>
+                  <p><strong>Giáo viên</strong> {international ? '70% GVVN – 30% GVNN' : '100% GVVN'}</p>
+                  <p><strong>Trọng tâm</strong> {focus}</p>
+                </div>
+              </details>
+            </li>
+          ))}
+        </ol>
         <p className="course-roadmap-note">GVVN là giáo viên Việt Nam. GVNN là giáo viên nước ngoài.</p>
       </div>
     </section>

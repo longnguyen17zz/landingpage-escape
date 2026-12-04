@@ -43,13 +43,40 @@ export function readLead(data: FormData, source: string): Lead {
   }
 }
 
-export function validateLead(lead: Lead): { field: string; message: string } | undefined {
-  if (lead.name.length < 2 || lead.name.length > 80) return { field: 'name', message: 'Nhập họ và tên từ 2 đến 80 ký tự.' }
-  if (!/^(?:0|\+84)\d{9}$/.test(lead.phone)) return { field: 'phone', message: 'Nhập số điện thoại Việt Nam gồm 10 chữ số hoặc dùng mã +84.' }
-  if (lead.level && !levels.includes(lead.level)) return { field: 'level', message: 'Chọn một trình độ trong danh sách.' }
-  if (lead.goal && !goals.includes(lead.goal)) return { field: 'goal', message: 'Chọn một mục tiêu trong danh sách.' }
-  if (lead.calltime && !calltimes.includes(lead.calltime)) return { field: 'calltime', message: 'Chọn một giờ liên hệ trong danh sách.' }
-  if (!lead.consent) return { field: 'consent', message: 'Xác nhận đồng ý trước khi gửi đăng ký.' }
+const leadFields = ['name', 'phone', 'level', 'goal', 'calltime', 'consent'] as const
+export type LeadField = typeof leadFields[number]
+
+export function validateLeadField(lead: Lead, field: LeadField) {
+  switch (field) {
+    case 'name':
+      if (!lead.name) return 'Vui lòng nhập họ tên.'
+      if (lead.name.length < 2 || lead.name.length > 80 || !/\p{L}/u.test(lead.name) || /\p{N}/u.test(lead.name)) {
+        return 'Họ tên cần từ 2 đến 80 ký tự và không chứa chữ số.'
+      }
+      break
+    case 'phone':
+      if (!lead.phone) return 'Vui lòng nhập số điện thoại.'
+      if (!/^(?:0|\+84)\d{9}$/.test(lead.phone)) return 'Nhập số Việt Nam gồm 10 chữ số hoặc dùng mã +84.'
+      break
+    case 'level':
+      if (lead.level && !levels.includes(lead.level)) return 'Chọn một trình độ trong danh sách.'
+      break
+    case 'goal':
+      if (lead.goal && !goals.includes(lead.goal)) return 'Chọn một mục tiêu trong danh sách.'
+      break
+    case 'calltime':
+      if (lead.calltime && !calltimes.includes(lead.calltime)) return 'Chọn một giờ liên hệ trong danh sách.'
+      break
+    case 'consent':
+      if (!lead.consent) return 'Vui lòng tích ô đồng ý trước khi gửi.'
+  }
+}
+
+export function validateLead(lead: Lead) {
+  for (const field of leadFields) {
+    const message = validateLeadField(lead, field)
+    if (message) return { field, message }
+  }
 }
 
 export async function submitLead(lead: Lead, requestId: string): Promise<void> {

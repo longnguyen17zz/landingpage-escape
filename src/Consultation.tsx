@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { calltimes, goals, levels, isLeadEnabled, isLeadMock, privacyUrl, readLead, submitLead, validateLead, type Lead } from './lead'
+import { isLeadEnabled, isLeadMock, privacyUrl, readLead, submitLead, validateLead, validateLeadField, type Lead, type LeadField } from './lead'
 import './consultation.css'
+
+const policyLink = privacyUrl || 'https://thongtinhaithay.ppsvietnam.edu.vn/chinh-sach-bao-mat.html'
+const consentText = 'Tôi đồng ý để PPS Vietnam sử dụng thông tin trên để liên hệ tư vấn. Nếu chưa thành niên, tôi đã được cha mẹ hoặc người giám hộ đồng ý.'
 
 type Feedback = { kind: 'pending' | 'success' | 'error'; message: string }
 
@@ -9,7 +12,7 @@ export default function Consultation({ source }: { source: string }) {
   useEffect(() => setReady(true), [])
   const enabled = ready && isLeadEnabled
   const [feedback, setFeedback] = useState<Feedback>()
-  const [invalidField, setInvalidField] = useState<string>()
+  const [errors, setErrors] = useState<Partial<Record<LeadField, string>>>({})
   const inFlight = useRef(false)
   const request = useRef<{ fingerprint: string; id: string; lead: Lead } | undefined>(undefined)
 
@@ -20,13 +23,13 @@ export default function Consultation({ source }: { source: string }) {
     const lead = readLead(new FormData(form), source)
     const validation = validateLead(lead)
     if (validation) {
-      setInvalidField(validation.field)
-      setFeedback({ kind: 'error', message: validation.message })
+      setErrors(current => ({ ...current, [validation.field]: validation.message }))
+      setFeedback(undefined)
       form.querySelector<HTMLElement>(`[name="${validation.field}"]`)?.focus()
       return
     }
 
-    setInvalidField(undefined)
+    setErrors({})
     const fingerprint = JSON.stringify({ ...lead, timestamp: undefined })
     if (request.current?.fingerprint !== fingerprint) {
       request.current = { fingerprint, id: crypto.randomUUID(), lead }
@@ -49,31 +52,43 @@ export default function Consultation({ source }: { source: string }) {
   }
 
   const pending = feedback?.kind === 'pending'
-  function fieldState(name: string) {
-    return invalidField === name ? { 'aria-invalid': true as const, 'aria-describedby': 'consultation-feedback' } : {}
+  function fieldState(name: LeadField, helpId?: string) {
+    function validate(input: HTMLInputElement) {
+      if (!input.form) return
+      const message = validateLeadField(readLead(new FormData(input.form), source), name)
+      setErrors(current => ({ ...current, [name]: message }))
+    }
+    const description = [helpId, errors[name] && `consultation-${name}-error`].filter(Boolean).join(' ')
+    return {
+      'aria-invalid': errors[name] ? true as const : undefined,
+      'aria-describedby': description || undefined,
+      onBlur: (event: React.FocusEvent<HTMLInputElement>) => validate(event.currentTarget),
+      onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
+        if (errors[name]) validate(event.currentTarget)
+      },
+    }
+  }
+
+  function fieldError(name: LeadField) {
+    return <span id={`consultation-${name}-error`} className="consultation-field-error" aria-live="polite">{errors[name]}</span>
   }
 
   return (
     <section id="consultation" className="consultation consultation-campaign" aria-labelledby="consultation-title">
       <div className="consultation-copy">
-        <h2 id="consultation-title">Khám phá lộ trình ESCAPE <em>dành riêng cho bạn.</em></h2>
-        <p>Cho PPS biết bạn đang ở đâu và muốn đạt band nào. Tư vấn viên sẽ cùng bạn chọn cách luyện phù hợp.</p>
-        <ul className="consultation-benefits">
-          <li>Chọn giờ thuận tiện hoặc nhắn Zalo trước.</li>
-          <li>Bạn có thể nghe tư vấn rồi quyết định có đăng ký học hay không.</li>
-        </ul>
-        <a className="button secondary consultation-experience" href="https://trainghiem.ppsvietnam.edu.vn/">Đến website trải nghiệm</a>
+        <h2 id="consultation-title">Tìm hiểu lộ trình <span className="consultation-title-pair">ESCAPE <em>dành</em></span> <em>riêng cho bạn.</em></h2>
       </div>
       <form className="consultation-form" onSubmit={handleSubmit} aria-busy={pending} aria-describedby={enabled ? undefined : 'consultation-availability'} noValidate>
         <h3>Đăng ký tư vấn</h3>
-        {!enabled && <p id="consultation-availability" className="consultation-status">Biểu mẫu đăng ký tư vấn hiện chưa mở.</p>}
+        {/* {!enabled && <p id="consultation-availability" className="consultation-status">Biểu mẫu đăng ký tư vấn hiện chưa mở.</p>} */}
         {isLeadMock && <p className="consultation-status">Chế độ kiểm thử. Vui lòng nhập dữ liệu mẫu.</p>}
-        <fieldset className="consultation-fields" disabled={!enabled || pending}>
-          <label>Họ tên<input name="name" autoComplete="name" maxLength={80} required {...fieldState('name')} /></label>
+        <fieldset className="consultation-fields" disabled={pending}>
+          <label>Họ tên<input name="name" autoComplete="name" maxLength={80} required {...fieldState('name')} />{fieldError('name')}</label>
           <label>Số điện thoại (có Zalo)
             <input name="phone" type="tel" autoComplete="tel" maxLength={20} required
-              aria-describedby="consultation-phone-help" {...fieldState('phone')} />
+              {...fieldState('phone', 'consultation-phone-help')} />
             <small id="consultation-phone-help">Ví dụ 0912 345 678</small>
+            {fieldError('phone')}
           </label>
           {/* <label><span>Trình độ hiện tại <small>(không bắt buộc)</small></span>
             <select name="level" defaultValue="" {...fieldState('level')}>
@@ -93,12 +108,15 @@ export default function Consultation({ source }: { source: string }) {
               {calltimes.map(time => <option key={time}>{time}</option>)}
             </select>
           </label> */}
-          <label className="consultation-consent">
-            <input type="checkbox" name="consent" required {...fieldState('consent')} />
-            <span>Tôi đồng ý để PPS Vietnam dùng thông tin này để liên hệ tư vấn. Nếu tôi là người chưa thành niên, tôi đã có sự đồng ý của cha mẹ hoặc người giám hộ.</span>
-          </label>
-          {privacyUrl && <a className="consultation-policy" href={privacyUrl}>Chính sách bảo mật</a>}
-          <button type="submit" className="button button-primary">{pending ? 'Đang gửi…' : 'Gửi thông tin, nhận tư vấn'}</button>
+          <div className="consultation-consent-group">
+            <label className="consultation-consent">
+              <input type="checkbox" name="consent" required {...fieldState('consent')} />
+              <span>{consentText}</span>
+            </label>
+            {fieldError('consent')}
+            <a className="consultation-policy" href={policyLink} target="_blank" rel="noopener noreferrer">Chính sách bảo vệ dữ liệu cá nhân</a>
+          </div>
+          <button type="submit" className="button button-primary" disabled={!enabled || pending}>{pending ? 'Đang gửi…' : 'Gửi thông tin, nhận tư vấn'}</button>
         </fieldset>
         <p id="consultation-feedback" role="status" className="consultation-status" data-state={feedback?.kind}>{feedback?.message}</p>
         <p className="consultation-zalo">Muốn nhắn tin? <a href="https://zalo.me/0906262636">Nhắn Zalo 0906 262 636</a></p>

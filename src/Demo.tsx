@@ -46,10 +46,11 @@ function EssenceSentence() {
         <div className="chapter-essence-meaning">
           <p><strong>Nghĩa</strong> {joined ? 'Hội An, một thị trấn xinh đẹp, thu hút nhiều du khách mỗi năm.' : 'Hội An là một thị trấn xinh đẹp. Nhiều du khách đến đó mỗi năm.'}</p>
           {/* {!joined && <p>Câu từ khá cứng nhắc và công thức hóa không uyển chuyển trong cách dùng</p>} */}
-          {joined && <p><strong>Vì sao?</strong> Mệnh đề <em lang="en">which is a beautiful town</em> bổ sung thông tin về Hội An. Ý chính vẫn là Hội An thu hút nhiều du khách mỗi năm.</p>}
+          {joined && <p><strong>Essence giúp gì?</strong> Mệnh đề <em lang="en">which is a beautiful town</em> bổ sung thông tin về Hội An. Ý chính vẫn là Hội An thu hút nhiều du khách mỗi năm.</p>}
         </div>
       </div>
-       <button className="chapter-essence-toggle" type="button" aria-pressed={joined} onClick={() => setJoined(!joined)}>
+      {!joined && <p><strong>Bạn nghĩ câu này đã đủ ăn điểm?</strong></p>}
+      <button className="chapter-essence-toggle" type="button" aria-pressed={joined} onClick={() => setJoined(!joined)}>
         {joined ? 'Xem lại hai câu gốc' : 'Bấm xem Essence giúp bạn!'}
       </button>
       <p className="chapter-experience-link">
@@ -171,7 +172,7 @@ function ConnectVocabulary() {
             <path d="M182 36c4-7 5-14 4-22m0 2c-2-8-11-10-18-5 7 0 12 2 18 5Zm0 0c3-7 12-10 20-5-8 0-14 3-20 5Zm0 0c-7 0-13 6-13 12 4-5 8-8 13-12Zm0 0c8 1 13 6 14 12-5-5-9-8-14-12Zm-9 20h13" />
           </svg>
           <p className="chapter-response" lang="en">The <mark>drunk</mark> <mark>cat</mark> wearing <mark>headphones</mark> was driving a <mark>car</mark> and crashed into a <mark>banana</mark> tree.</p>
-          <p>Con mèo say rượu đeo tai nghe, lái ô tô rồi đâm vào cây chuối.</p>
+          <p>Con <mark>mèo</mark> <mark>say rượu</mark> đeo <mark>tai nghe</mark>, lái <mark>ô tô</mark> rồi đâm vào cây <mark>chuối</mark>.</p>
         </>}
       </div>
       <p className="chapter-experience-link">
@@ -207,12 +208,13 @@ function Articulate() {
         <p>Bạn sẽ mô tả vật này thế nào nếu quên từ <em lang="en">umbrella</em>?</p>
         <div aria-live="polite">{showExample && <p className="chapter-response" lang="en">Something you hold over your head to keep yourself dry when it rains.</p>}</div>
       </div>
+      {showExample && <p><strong>Quên từ, bạn vẫn có thể nói tiếp.</strong> Đăng ký tư vấn để PPS giúp bạn luyện cách diễn đạt này cho IELTS Speaking.</p>}
       <button type="button" aria-pressed={showExample} onClick={() => setShowExample(!showExample)}>{showExample ? 'Ẩn câu mẫu' : 'Xem một cách nói'}</button>
     </Frame>
   )
 }
 
-const pushScores = [40, 55, 60, 60, 70]
+const pushScores = [40, 60, 60, 60, 70]
 const pushTarget = 70
 
 function Push() {
@@ -256,6 +258,7 @@ function Push() {
           </div>
           <small>Bước {step}/{totalSteps} · {passed ? 'Hoàn tất' : `Còn ${totalSteps - step} lần bấm`}</small>
         </div>
+        {passed && <p><strong>Luyện đúng đoạn còn vướng giúp bạn biết cần cải thiện gì ở lượt sau.</strong> Đăng ký tư vấn để PPS giúp bạn đặt mục tiêu Nghe và Đọc phù hợp với trình độ hiện tại.</p>}
       </div>
       <button type="button" onClick={advance}>{passed ? 'Xem lại từ đầu' : needsHint ? 'Xem gợi ý' : support ? 'Thử lại sau gợi ý' : 'Giả lập lượt nghe tiếp'}</button>
     </Frame>
@@ -325,6 +328,7 @@ function Expand() {
         })}
       </ul>
     </div>
+    {open.length > 0 && <p><strong>Một câu ngắn có thể thành cả đoạn kể khi bạn biết hỏi tiếp.</strong> Đăng ký tư vấn để PPS giúp bạn luyện cách phát triển ý cho IELTS Speaking.</p>}
   </Frame>
 }
 

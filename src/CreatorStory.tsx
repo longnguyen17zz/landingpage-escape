@@ -1,5 +1,5 @@
 import portrait from './assets/teacher-phuc-speaking-cutout.png'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import HeroPortrait from './HeroPortrait'
 import './creator-story.css'
 
@@ -11,28 +11,35 @@ const highlights = [
 
 export default function CreatorStory() {
   const [expanded, setExpanded] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const toggle = <button ref={toggleRef} className="creator-story-toggle" type="button" aria-expanded={expanded} aria-controls="creator-story-details" onClick={() => {
+    setExpanded(!expanded)
+    requestAnimationFrame(() => toggleRef.current?.focus({ preventScroll: !expanded }))
+  }}>
+    {expanded ? 'Thu gọn' : 'Đọc thêm'}
+  </button>
   return <section id="thay-phuc" className="creator-story" aria-labelledby="creator-story-title">
     <div className="wrap creator-story-layout">
       <div className="creator-story-copy">
         <h2 id="creator-story-title">Cha đẻ của ESCAPE<em>– thầy Nguyễn Hữu Phúc</em></h2>
-        <HeroPortrait mobile />
-        <p>Qua nhiều năm đứng lớp, thầy Hữu Phúc nhận ra nhiều học viên thường mắc một <strong>Bệnh án chung</strong>:</p>
+        <div className="creator-story-problem">
+        <p><strong className="creator-story-problem-label">Vì sao thầy Phúc xây dựng ESCAPE?</strong> Qua nhiều năm đứng lớp, thầy nhận ra nhiều học viên thường vướng ở cùng những chỗ.</p>
         <div id="creator-story-details" className="creator-story-details" data-expanded={expanded}>
         <ul className="creator-story-pains">
           <li>
             <span className="creator-story-preview-line">
               <span className="creator-story-preview-text">Học mãi, luyện đều nhưng điểm IELTS vẫn chững lại.</span>
-              <button className="creator-story-toggle" type="button" aria-expanded={expanded} aria-controls="creator-story-details" onClick={() => setExpanded(value => !value)}>
-                {expanded ? 'Thu gọn' : 'Đọc thêm'}
-              </button>
+              {!expanded && toggle}
             </span>
           </li>
           <li>Nghe từ nào hiểu từ đó nhưng vẫn bỏ lỡ ý chính.</li>
           <li>Nghẹn ý trong đầu, biết mình muốn nói gì mà vẫn khó diễn đạt.</li>
           <li>…</li>
         </ul>
-        <p>Từ những <strong>“căn bệnh IELTS”</strong> ấy, <strong>ESCAPE</strong>  ra đời như một phác đồ đặc trị giúp bẻ gãy điểm nghẽn và chữa dứt điểm bế tắc cho người học IELTS.</p>
+        <p>Từ những <strong>“căn bệnh IELTS”</strong> ấy, <strong>ESCAPE</strong>  ra đời như một phác đồ đặc trị giúp bẻ gãy điểm nghẽn và chữa dứt điểm bế tắc cho người học IELTS.{expanded && <> {toggle}</>}</p>
         </div>
+        </div>
+        <HeroPortrait mobile />
         <ul>
           {highlights.map(item => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}
         </ul>

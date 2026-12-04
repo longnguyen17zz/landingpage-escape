@@ -1,44 +1,54 @@
-.course-roadmap { padding-block: clamp(28px, 5vw, 64px); background: #f1f6fc; }
-.course-roadmap h2 { margin: 0 0 18px; font: 400 clamp(1.65rem, 4.2vw, 3rem)/1.15 var(--display-font); }
+.course-roadmap { padding-block: clamp(28px, 5vw, 64px); background: #101829; color: var(--escape-paper); }
+.course-roadmap h2 { color: var(--escape-paper); margin: 0 0 18px; font: 400 clamp(1.65rem, 4.2vw, 3rem)/1.15 var(--display-font); }
 .course-roadmap-table {
   width: 100%;
   border-collapse: collapse;
   border-radius: 16px;
   overflow: hidden;
   background: #fff;
+  color: var(--ink);
   text-align: left;
 }
 .course-roadmap-table :is(th, td) { padding: 12px 14px; }
-.course-roadmap-table thead { background: #10264b; color: #fff; }
+.course-roadmap-table thead { background: var(--escape-wine); color: #fff; }
 .course-roadmap-table tbody tr + tr { border-top: 1px solid #e3ebf4; }
 .course-roadmap-table tbody th { color: #10264b; }
 .course-roadmap-table td > span { display: none; }
 .course-roadmap-band strong { display: inline-block; padding: 2px 7px; border-radius: 5px; background: #fff0b8; white-space: nowrap; }
 .course-roadmap-hours { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; color: var(--muted); font-size: .82rem; }
-.course-roadmap-note { margin: 12px 0 0; color: var(--muted); font-size: .8rem; }
+.course-roadmap-note { margin: 12px 0 0; color: var(--escape-paper); font-size: .8rem; }
+
+.course-roadmap-mobile { display: none; }
 
 @media (max-width: 760px) {
-  .course-roadmap-table { display: block; overflow: visible; background: transparent; }
-  .course-roadmap-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
-  .course-roadmap-table tbody { display: grid; gap: 8px; }
-  .course-roadmap-table tbody tr {
+  .course-roadmap { background: #101829; color: #fff8f0; }
+  .course-roadmap h2 { max-width: 16ch; font-size: clamp(1.75rem, 7vw, 2.2rem); text-wrap: balance; }
+  .course-roadmap-table { display: none; }
+  .course-roadmap-mobile { display: block; list-style: none; margin: 0; padding: 0; }
+  .course-roadmap-mobile li { border-bottom: 1px solid #ffffff24; }
+  .course-roadmap-mobile summary {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    gap: 6px 10px;
-    padding: 11px;
-    border: 1px solid #e3ebf4;
-    border-radius: 12px;
-    background: #fff;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: 2px 8px;
+    padding: 10px 0;
+    cursor: pointer;
+    list-style: none;
   }
-  .course-roadmap-table :is(th, td) { padding: 0; font-size: .86rem; }
-  .course-roadmap-table tbody th { align-self: center; font-size: 1rem; }
-  .course-roadmap-table td > span { display: block; margin-bottom: 1px; color: var(--muted); font-size: .73rem; }
-  .course-roadmap-band { text-align: right; }
-  .course-roadmap-table :is(.course-roadmap-duration, .course-roadmap-teachers, .course-roadmap-focus) { grid-column: 1 / -1; }
-  .course-roadmap-table .course-roadmap-duration { padding-block: 6px 3px; border-top: 1px solid #e3ebf4; }
-  .course-roadmap-hours { gap: 6px; margin-top: 4px; font-size: .77rem; }
-  .course-roadmap-hours > span { padding: 3px 7px; border-radius: 6px; background: #edf4fc; white-space: nowrap; }
-  .course-roadmap-hours .course-roadmap-hours-plus { display: none; }
-  .course-roadmap-table .course-roadmap-teachers > span { display: inline; margin-inline-end: 6px; }
+  .course-roadmap-mobile summary::-webkit-details-marker { display: none; }
+  .course-roadmap-mobile summary::after {
+    content: "+";
+    grid-column: 3;
+    grid-row: 2;
+    color: #ffe184;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .course-roadmap-mobile details[open] summary::after { content: "?"; }
+  .course-roadmap-mobile summary strong { grid-column: 1 / -1; font-size: .94rem; }
+  .course-mobile-band { color: #ffe184; font-size: 1.12rem; font-weight: 800; }
+  .course-mobile-total { color: #f1eae5; font-size: .88rem; font-weight: 650; }
+  .course-mobile-details { padding: 0 0 10px; color: #eee9e7; font-size: .83rem; }
+  .course-mobile-details p { margin: 0 0 4px; }
+  .course-roadmap-mobile summary:focus-visible { outline-color: #ffe184; }
 }

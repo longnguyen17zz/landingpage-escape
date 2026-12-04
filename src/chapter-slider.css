@@ -1,12 +1,12 @@
 .wrap.chapter-slider {
   --chapter-ink: #10264b;
-  width: 1240px;
-  max-width: calc(100% - 36px);
-  /* margin-block: 24px clamp(52px, 8vw, 96px); */
-  margin-bottom:35px;
+  width: 100%;
+  max-width: none;
+  padding: 24px max(18px, calc((100% - 1240px) / 2)) 35px;
+  background: #fff;
   color: var(--chapter-ink);
 }
-.chapter-slider h2 { position: relative; margin-bottom: 6px; font-family: var(--display-font); font-weight: 400; }
+.chapter-slider h2 { position: relative; margin-bottom: 6px; color: var(--chapter-ink); font-family: var(--display-font); font-weight: 400; }
 .chapter-slider .chapter-instruction { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
 .chapter-anchor { position: absolute; inset: 0 auto auto 0; }
 .chapter-slider :is(.chapter-nav, .chapter-controls, .chapter-subnav) button {
@@ -36,7 +36,7 @@
 .chapter-nav button > span:not(.chapter-indicator) { font: 400 1.65rem/1.1 var(--display-font); }
 .chapter-nav button[aria-selected="true"] { color: #fff; }
 .chapter-nav button[aria-selected="true"] > span:not(.chapter-indicator) { color: #ffd644; }
-.chapter-indicator { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #10264b; }
+.chapter-indicator { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--escape-wine); }
 .chapter-progress { height: 5px; margin-block: 12px; background: #e7edf5; border-radius: 5px; overflow: hidden; }
 .chapter-progress span { display: block; height: 100%; background: #d2a012; transition: width .5s cubic-bezier(.22,1,.36,1); }
 .chapter-viewport {
@@ -50,6 +50,8 @@
   border-radius: 23px;
   touch-action: pan-y pinch-zoom;
   transition: background-color .5s;
+  --chapter-surface: #fff9f6;
+  border: 1px solid #efdbd5;
 }
 .chapter-slide {
   display: grid;
@@ -83,9 +85,14 @@
 .chapter-choices { display: flex; flex-wrap: wrap; gap: 6px; }
 .chapter-subnav { grid-column: 1 / -1; }
 .chapter-subnav button[aria-pressed="true"] { background: #10264b; color: #fff; }
-.chapter-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
-.chapter-controls span { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.chapter-controls button:last-child { background: #10264b; color: #fff; }
+.chapter-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 12px; }
+.chapter-controls .chapter-previous { grid-column: 1; justify-self: start; }
+.chapter-controls > span { grid-column: 2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chapter-controls button span { font-size: 1.2em; line-height: 1; vertical-align: -.04em; }
+.chapter-controls .chapter-next { grid-column: 3; justify-self: end; background: #10264b; color: #fff; }
+@media (min-width: 901px) {
+  .chapter-viewport { height: clamp(490px, 65vh, 620px); }
+}
 @media (max-width: 760px) {
   .chapter-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .chapter-slide { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; }
@@ -121,7 +128,9 @@
 @media (max-width: 900px) {
   .chapter-pointing-hand svg { transform: rotate(90deg); }
 }
-.chapter-links { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.chapter-links { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 16px; }
+.chapter-links .chapter-practice-toggle,
+.chapter-slider #chapter-practice { display: none; }
 .chapter-links a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 800; text-underline-offset: 3px; }
 .chapter-links .button {
   position: relative;
@@ -224,6 +233,16 @@
   .chapter-lab { grid-column: 1 / -1; min-height: 0; }
 }
 @media (max-width: 520px) {
+  .wrap.chapter-slider { position: relative; }
+  .wrap.chapter-slider::before {
+    content: "";
+    position: absolute;
+    inset: -10px 0 auto;
+    height: 11px;
+    border-radius: 55% 62% 0 0 / 100% 100% 0 0;
+    background: #fff;
+    pointer-events: none;
+  }
   .chapter-slide { grid-template-columns: minmax(0, 1fr); }
   .chapter-kicker { margin-bottom: 12px; }
   .chapter-kicker > span { display: none; }

@@ -69,6 +69,10 @@ function ChapterViewport({ active, direction, listening, setListening, practiceO
   const prompt = chapterPrompts[method.id]
   const invitationEnd = prompt.invitation.lastIndexOf(' ') + 1
   const portrait = portraits['./assets/methods/' + method.id + '.webp']
+  const actions = <>
+    <a className="button" href={'?source=' + method.id + '#consultation'} onClick={event => onConsult(event, method.id)}>Đăng ký tư vấn</a>
+    <button className="chapter-practice-toggle" type="button" aria-expanded={practiceOpen} aria-controls="chapter-practice" onClick={togglePractice}>Quy trình luyện tập</button>
+  </>
   return <m.article className="chapter-slide" data-active={present} inert={!present} tabIndex={0}
     variants={panelVariants} custom={reduce ? 0 : direction}
     initial={reduce ? false : 'enter'} animate="visible" exit="exit" transition={reduce ? { duration: 0 } : motionTiming}>
@@ -82,10 +86,6 @@ function ChapterViewport({ active, direction, listening, setListening, practiceO
         <PointingHand />
         </span>
       </p>
-      <div className="chapter-links">
-        <a className="button" href={'?source=' + method.id + '#consultation'} onClick={event => onConsult(event, method.id)}>Đăng ký tư vấn</a>
-        <button className="chapter-practice-toggle" type="button" aria-expanded={practiceOpen} aria-controls="chapter-practice" onClick={togglePractice}>Quy trình luyện tập</button>
-      </div>
     </div>
     {portrait && <img className="chapter-portrait" src={portrait} alt="" width={600} height={600} loading="lazy" decoding="async" />}
     <div className="chapter-lab">
@@ -94,15 +94,18 @@ function ChapterViewport({ active, direction, listening, setListening, practiceO
         <button aria-pressed={listening} onClick={() => setListening(true)}>Nghe kết nối</button>
       </div>}
       <Demo key={method.id} id={method.id} compact />
+      <div className="chapter-links">{actions}</div>
     </div>
   </m.article>
 }
 
 function ChapterControls({ active, select }: { active: number; select: (index: number) => void }) {
+  const previous = chapters[active - 1]
+  const next = chapters[active + 1]
   return <div className="chapter-controls">
-    <button aria-disabled={active === 0} onClick={() => select(active - 1)}>Chương trước</button>
+    {previous && <button className="chapter-previous" type="button" onClick={() => select(active - 1)}><span aria-hidden="true">‹</span> {copy[previous.id].name}</button>}
     <span aria-live="polite">{active + 1} / {chapters.length}</span>
-    <button aria-disabled={active === chapters.length - 1} onClick={() => select(active + 1)}>Chương tiếp</button>
+    {next && <button className="chapter-next" type="button" onClick={() => select(active + 1)}>{copy[next.id].name} <span aria-hidden="true">›</span></button>}
   </div>
 }
 
@@ -185,7 +188,7 @@ export default function EscapeChapterSlider({ onConsult }: {
       <ChapterNavigation active={active} select={select} />
       <ChapterProgress active={active} />
       <div id="chapter-panel" className="chapter-viewport" role="tabpanel" aria-labelledby={'chapter-tab-' + active}
-        style={{ backgroundColor: chapters[active].color }}
+        style={{ backgroundColor: `var(--chapter-surface, ${chapters[active].color})` }}
         onPointerDown={event => {
           if (event.pointerType !== 'touch' || !(event.target instanceof Element) || event.target.closest('button,a,input,select')) return
           touch.current = { x: event.clientX, y: event.clientY }

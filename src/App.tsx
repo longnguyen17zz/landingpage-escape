@@ -27,12 +27,12 @@ const principles = [
 ]
 
 const questions = [
-  ['ESCAPE là gì?', 'ESCAPE là hệ thống phương pháp học tiếng Anh được nghiên cứu dành riêng cho người Việt, gồm Essence, System, Connect, Articulate, Push và Expand.'],
-  ['ESCAPE dành cho ai?', 'Trang này dành cho học sinh lớp 9–12, phụ huynh, sinh viên và người muốn xây lại nền tảng tiếng Anh.'],
+  ['ESCAPE là gì?', 'ESCAPE gồm sáu nguyên tắc học tiếng Anh dành cho người Việt: Essence, System, Connect, Articulate, Push và Expand.'],
+  ['ESCAPE dành cho ai?', 'Phương pháp này dành cho học sinh lớp 9–12, phụ huynh, sinh viên và người muốn xây lại nền tảng tiếng Anh.'],
   ['Mất gốc có tìm hiểu ESCAPE được không?', 'Có. Bạn có thể bắt đầu bằng các ví dụ minh họa và tìm hiểu cách luyện phù hợp với khó khăn hiện tại.'],
   ['Có cần điểm IELTS để bắt đầu?', 'Bạn có thể khám phá các minh họa ngay trên trang mà không cần cung cấp điểm IELTS.'],
   ['Tôi có thể trải nghiệm phương pháp ở đâu?', 'Các minh họa tương tác nằm trong từng khối nguyên tắc trên trang.'],
-  ['Cần học trong bao lâu?', 'Thời gian phụ thuộc nền tảng, mục tiêu và cách luyện tập của mỗi người.'],
+  ['Cần học trong bao lâu?', 'Thời gian phụ thuộc vào trình độ và khóa, mục tiêu và cách luyện tập của mỗi người.'],
   ['Ai nghiên cứu phương pháp ESCAPE?', 'Thầy Nguyễn Hữu Phúc nghiên cứu, xây dựng và giảng dạy ESCAPE. Thầy Riley tham gia giảng dạy.'],
 ]
 
@@ -57,6 +57,7 @@ function Hero() {
   return <section className="hero campaign-hero" id="hero">
     <div className="wrap hero-grid">
       <div className="hero-copy">
+        <p className="campaign-hook">Phương thuốc đặc trị những <mark>căn bệnh</mark> IELTS</p>
         <h1 aria-label="ESCAPE — Deep Processing Method"><span className="hero-brand-lockup"><span className="hero-word">ESCAPE</span>
           <span className="hero-neuron-network" aria-hidden="true">
             <svg viewBox="0 0 400 174" preserveAspectRatio="none" focusable="false">
@@ -64,11 +65,17 @@ function Hero() {
               <circle cx="134" cy="58" r="3" /><circle cx="266" cy="58" r="3" />
               <circle cx="134" cy="115" r="3" /><circle cx="266" cy="115" r="3" />
             </svg>
-            <span className="hero-neuron-labels">{['20 giờ làm chủ ngữ pháp', '1 phút xóa gốc học cũ', 'thuộc 50 từ 1 ngày', 'Đặc trị bệnh nói ngắt ngứ', 'Tăng band trong 1 vận dụng', 'Đặc trị bệnh bí ý'].map(label => <span key={label}>{label}</span>)}</span>
+            <span className="hero-neuron-labels">
+              <span><span><mark>20 giờ</mark> làm chủ ngữ pháp</span></span>
+              <span><span><mark>2 phút</mark> thay đổi tư duy</span></span>
+              <span><span><mark>thuộc 50 từ</mark> mới 1 ngày</span></span>
+              <span><span>Đặc trị <mark>bệnh</mark> nói ngắt ngứ</span></span>
+              <span><span><mark>Tăng band</mark> trong 1 vận dụng</span></span>
+              <span><span>Đặc trị <mark>bệnh</mark> bí ý - bí từ</span></span>
+            </span>
           </span>
         </span><span className="hero-subtitle">Deep Processing Method</span></h1>
-        <p className="campaign-hook">Phương thuốc đặc trị những <mark> căn bệnh </mark>IELTS</p>
-        <p className="campaign-pitch">Đừng để bệnh IELTS làm cản đường bạn.</p>
+        {/* <p className="campaign-pitch">Đừng để bệnh IELTS làm cản đường bạn.</p> */}
       </div>
       <HeroPortrait />
     </div>
@@ -88,7 +95,7 @@ function Hero() {
 
 function FAQ() {
   return <section id="faq" className="section-pad wrap faq"><div><div className="eyebrow"><span /> FAQ</div><h2>Câu hỏi thường gặp <span aria-hidden="true">?</span></h2></div>
-    <div>{questions.map(([question, answer], index) => <details key={question} open={index === 0}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    <div>{questions.map(([question, answer]) => <details key={question} name="escape-faq"><summary>{question}</summary><p>{answer}</p></details>)}</div>
   </section>
 }
 

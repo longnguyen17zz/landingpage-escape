@@ -15,11 +15,15 @@ test('the production HTML preserves the seven method links in the slider', () =>
 test('publication includes the approved first student profile and retains the form gate', () => {
   assert.match(html, /id="stories"[\s\S]*id="escape-chapters"[\s\S]*id="essence"[\s\S]*id="student-results"/)
   assert.equal([...html.matchAll(/<li><figure class="student-result"/g)].length, 5)
+  const storyPanel = html.slice(html.indexOf('id="student-story-panel"'), html.indexOf('id="escape-chapters"'))
+  assert.ok(storyPanel.includes('Hành trình của Phạm Ngọc Anh'))
+  assert.ok(storyPanel.includes('/student-stories/ngoc-anh-essence-frame-1.webp'))
   assert.match(html, /Nguyễn Trọng Quý/)
   assert.match(html, /Trường THCS Nguyễn Du/)
   assert.match(html, /\/student-stories\/testimonial-1\.webp/)
   assert.match(html, /class="chapter-experience-link"[^<]*>[\s\S]*?href="https:\/\/trainghiem\.ppsvietnam\.edu\.vn\/"/)
-  if (!process.env.VITE_LEAD_ENDPOINT) assert.match(html, /Biểu mẫu đăng ký tư vấn hiện chưa mở/)
+  const consultation = html.slice(html.indexOf('id="consultation"'), html.indexOf('</form>'))
+  assert.match(consultation, /<button[^>]*type="submit"[^>]*disabled/)
 })
 
 test('prerendered portraits reference published image files', async () => {

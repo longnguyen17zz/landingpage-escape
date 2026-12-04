@@ -8,19 +8,16 @@
 .consultation-campaign .consultation-copy h2 {
   max-width: none;
   margin-bottom: clamp(22px, 4vw, 48px);
-  font: 400 clamp(2.65rem, 5vw, 4.9rem)/1.1 var(--display-font);
+  font: 400 clamp(2.25rem, 5vw, 4.9rem)/1.1 var(--display-font);
   letter-spacing: -.025em;
 }
+.consultation-title-pair { white-space: nowrap; }
 .consultation-campaign .consultation-copy h2 em {
-  display: block;
-  width: fit-content;
-  margin-top: 8px;
-  padding: 3px 13px 10px;
-  border-radius: 20px;
-  color: #fff;
-  background: #102035;
+  color: #17171a;
   font-style: normal;
-  line-height: 1.13;
+  text-decoration: underline;
+  text-decoration-thickness: .07em;
+  text-underline-offset: .1em;
 }
 .consultation-campaign .consultation-copy > p { max-width: 56ch; margin-bottom: 12px; }
 .consultation-campaign .consultation-benefits li::before { color: #102035; }
@@ -37,7 +34,20 @@
 .consultation-campaign .consultation-fields small { color: #536581; font-weight: 450; }
 .consultation-campaign .consultation-form .consultation-consent { align-items: flex-start; font-weight: 450; }
 .consultation-campaign .consultation-consent input { margin-top: 2px; }
+.consultation-consent-group { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 4px; }
+.consultation-field-error { color: #9b2923; font-size: .8rem; font-weight: 650; }
+.consultation-field-error:empty { display: none; }
+.consultation-campaign .consultation-consent { font-size: .875rem; line-height: 1.45; }
+.consultation-consent-group .consultation-policy { justify-self: start; margin-inline-start: 24px; font-weight: 750; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .consultation-campaign .consultation-fields { grid-template-columns: minmax(0, 1fr); }
+  .consultation-campaign .consultation-form .consultation-consent { min-height: 0; }
+  .consultation-consent input { flex: none; }
+  .consultation-consent span { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .consultation-consent input:checked + span { overflow: visible; white-space: normal; }
+}
 .consultation-campaign .consultation-fields .button { background: #102035; border-color: #102035; color: #fff; }
+.consultation-campaign .consultation-fields .button:disabled { opacity: .72; cursor: default; }
 .consultation-campaign .consultation-policy, .consultation-campaign .consultation-zalo { font-size: .875rem; }
 .consultation-campaign .consultation-zalo { margin: 12px 0 0; }
 .consultation-campaign .consultation-zalo a { font-weight: 750; }
