@@ -39,7 +39,7 @@ Có thể chạy bản mặc định ngay. Để đổi cấu hình phát triể
 | `VITE_LEAD_MOCK_RESULT` | `success` hoặc `error` để thử hai trạng thái của form mock. |
 | `VITE_LEAD_ENDPOINT` | URL công khai của API nhận đăng ký tư vấn. |
 | `VITE_PRIVACY_URL` | URL công khai của chính sách bảo mật. |
-| `VITE_SITE_ORIGIN` | Origin HTTPS đã duyệt, không có đường dẫn. Nếu để trống, build có `VERCEL_ENV=production` dùng `https://landingpage-escape.vercel.app`. Các bản build còn lại dùng `noindex`. Khi có origin, build tạo canonical, Open Graph URL, robots.txt và sitemap.xml. |
+| `VITE_SITE_ORIGIN` | Origin HTTPS chính thức, không có đường dẫn. Để trống hoặc dùng `https://landingpage-escape.vercel.app` sẽ bật `noindex`. Khi dùng origin chính thức, build tạo canonical, Open Graph URL, robots.txt và sitemap.xml. |
 
 Form mặc định khóa khi thiếu endpoint hoặc URL chính sách. Khi có tích hợp thật, form xác nhận thành công sau khi nhận HTTP 2xx và JSON `{"accepted":true}`. Các biến `VITE_*` có thể xuất hiện trong mã gửi tới trình duyệt, nên giữ khóa và thông tin đăng nhập ở máy chủ. [Hợp đồng API và điều kiện mở form](docs/INTEGRATION.md)
 

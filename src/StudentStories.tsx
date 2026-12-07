@@ -40,7 +40,7 @@ const stories = [
 
 const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' | 'score'>> = {
   'Bí ý khi viết': {
-    title: 'ở tuổi 13?',
+    title: 'ở tuổi 13',
     titleAccent: 'IELTS 8.0',
     intro: 'Quý đạt 9.0 nghe - đọc như thế nào?',
     steps: [
@@ -62,7 +62,7 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
     solutionImage: 'system-1-phut.webp',
   },
   'Dễ nản khi luyện': {
-    title: 'Học sao cho nhớ lâu?',
+    title: 'Từ mới chóng quên, Quân đã làm gì?',
     steps: [
       'Quân từng học trước quên sau, thiếu phương pháp ghi nhớ hệ thống.',
       'Áp dụng Connect Quân dễ dàng học thuộc 50 từ mới 1 ngày.',
@@ -83,7 +83,7 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
     solutionImage: 'ngoc-anh-essence-20-gio.webp',
   },
   'Ngại giao tiếp': {
-    title: 'Nói ngắc ngứ, thiếu trôi chảy: Làm sao để đạt IELTS Speaking 7.5?',
+    title: 'Nói ngắc ngứ, thiếu trôi chảy: Làm sao Minh đạt IELTS 7.5?',
     steps: [
       'Nhật Minh từng không thể nói trôi chảy, thiếu phản xạ tự nhiên.',
       'Cậu bất ngờ khi band speaking tăng nhanh nhờ Articulate.',

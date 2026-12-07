@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { methods } from './methods'
 import Demo from './Demo'
 import Consultation from './Consultation'
+import ContactLinks from './ContactLinks'
 import StudentStories from './StudentStories'
 import StudentResults from './StudentResults'
 import CourseRoadmap from './CourseRoadmap'
@@ -87,7 +88,7 @@ function Hero() {
   return <section className="hero campaign-hero" id="hero">
     <div className="wrap hero-grid">
       <div className="hero-copy">
-        <p className="campaign-hook">Khóa học IELTS ESCAPE: Giải pháp <mark>"đặc trị"</mark> mất gốc và nâng band toàn diện</p>
+        <p className="campaign-hook">Nguyên tắc ESCAPE: Phương thuốc <mark>"đặc trị"</mark> những căn bệnh IELTS</p>
         <h1 aria-label="ESCAPE — Deep Processing Method"><span className="hero-brand-lockup" ref={lockup}><span className="hero-word"><span className="hero-word-letters">{Array.from('ESCAPE', (letter, index) => <span className="hero-word-letter" key={index}>{letter}</span>)}</span></span>
           <span className="hero-neuron-network" aria-hidden="true">
             <svg focusable="false">
@@ -103,7 +104,7 @@ function Hero() {
             </span>
           </span>
         </span><span className="hero-subtitle">Deep Processing Method</span></h1>
-        {/* <p className="campaign-pitch">Đừng để bệnh IELTS làm cản đường bạn.</p> */}
+        <p className="campaign-pitch">Tìm hiểu sáu nguyên tắc ESCAPE và đăng ký tư vấn lộ trình học phù hợp với bạn.</p>
       </div>
       <HeroPortrait />
     </div>
@@ -152,5 +153,6 @@ export default function App() {
   return <><a href="#main" className="skip">Đến nội dung chính</a><Header /><main id="main">
     <Hero /><CreatorStory /><StudentStories /><EscapeChapterSlider onConsult={consultForMethod} /><StudentResults />
     <CourseRoadmap /><FAQ /><Consultation source={source} />
+    <ContactLinks />
   </main><footer className="footer"><div className="wrap"><a href="#hero" className="brand"><span className="brand-mark" aria-hidden="true">P</span>PPS Vietnam</a><span>ESCAPE — Deep Processing Method</span>{privacyUrl && <a href={privacyUrl}>Chính sách bảo mật</a>}</div></footer></>
 }

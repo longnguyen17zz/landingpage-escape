@@ -127,7 +127,7 @@ export default function Consultation({ source }: { source: string }) {
           <button type="submit" className="button button-primary" disabled={!enabled || pending}>{pending ? 'Đang gửi…' : 'Gửi thông tin, nhận tư vấn'}</button>
         </fieldset>
         <p id="consultation-feedback" role="status" className="consultation-status" data-state={feedback?.kind}>{feedback?.message}</p>
-        <p className="consultation-zalo">Muốn nhắn tin? <a href="https://zalo.me/0906262636">Nhắn Zalo 0906 262 636</a></p>
+        <p className="consultation-zalo">Muốn nhắn tin? <a href={consultationZalo}>Nhắn Zalo 0906 262 636</a></p>
       </form>
       <dialog ref={successDialog} className="consultation-success-dialog" aria-labelledby="consultation-success-title" aria-describedby="consultation-success-message">
         <span className="consultation-success-icon" aria-hidden="true">✓</span>
@@ -142,3 +142,4 @@ export default function Consultation({ source }: { source: string }) {
     </section>
   )
 }
+import { consultationZalo } from './ContactLinks'

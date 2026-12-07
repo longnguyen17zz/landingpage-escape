@@ -90,7 +90,24 @@
   box-shadow: 0 0 0 3px #ffd45c42;
 }
 [data-reached] > .quy-timeline-content { animation: quy-timeline-enter .48s ease-out; }
-.quy-timeline-content h4 { margin: 0; font-size: 1rem; }
+.quy-timeline-content h4 {
+  width: fit-content;
+  margin: 0;
+  padding: .12em .48em;
+  border: 1px solid #ffe184;
+  border-radius: 6px;
+  background: #ffe8e1;
+  color: #751f24;
+  font-size: 1rem;
+}
+.quy-timeline > li:nth-child(2) .quy-timeline-content h4 {
+  background: #ffe184;
+  color: #513300;
+}
+.quy-timeline > li:nth-child(3) .quy-timeline-content h4 {
+  background: #d9f4e4;
+  color: #14563b;
+}
 .quy-timeline-content p { margin: 4px 0 0; color: var(--muted); font-size: .86rem; font-weight: 650; }
 .quy-timeline-link { font-size: .85rem; font-weight: 700;}
 .quy-timeline.quy-timeline-compact .quy-timeline-content {

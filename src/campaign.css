@@ -258,7 +258,7 @@
   .campaign-index a:nth-child(4) { border-inline-start: 0; }
 }
 @media (max-width: 600px) {
-  .campaign-hero .campaign-pitch { display: none; }
+  .campaign-hero .campaign-pitch { margin-bottom: 8px; font-size: .9rem; }
   .campaign-index { margin-top: 8px; }
   .campaign-index a {
     grid-template-rows: auto;

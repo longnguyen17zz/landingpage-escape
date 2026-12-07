@@ -8,7 +8,7 @@ try {
   const path = new URL('index.html', output)
   const html = await readFile(path, 'utf8')
   const configured = loadEnv('production', process.cwd(), 'VITE_').VITE_SITE_ORIGIN?.trim()
-    || (process.env.VERCEL_ENV === 'production' ? 'https://landingpage-escape.vercel.app' : '')
+  const testOrigin = 'https://landingpage-escape.vercel.app'
   const manifest = JSON.parse(await readFile(new URL('.vite/manifest.json', output), 'utf8'))
   const markup = render().replace(/\b(src|href)="\/((?:src\/)[^"]+)"/g, (_, attribute, source) => {
     const asset = manifest[source]
@@ -16,7 +16,7 @@ try {
     return `${attribute}="/${asset.file}"`
   })
   let page = html.replace('<!--app-html-->', () => markup)
-  if (configured) {
+  if (configured && configured !== testOrigin && configured !== testOrigin + '/') {
     const url = new URL(configured)
     if (url.protocol !== 'https:' || ![url.origin, url.origin + '/'].includes(configured)) {
       throw new Error('VITE_SITE_ORIGIN must be an approved HTTPS origin without a path')
