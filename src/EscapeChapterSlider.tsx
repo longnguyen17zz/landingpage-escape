@@ -79,7 +79,7 @@ function ChapterViewport({ active, direction, listening, setListening, practiceO
     <div className="chapter-copy">
       <div className="chapter-kicker"><span aria-hidden="true">{method.letter}</span><div>
         <h3>{prompt.question}</h3>
-        {method.id !== 'push' && <p>{method.name} · {method.subtitle}</p>}
+        <p>{method.name} · {method.subtitle}</p>
       </div></div>
       <p className="chapter-solution">
         {prompt.invitation.slice(0, invitationEnd)}<span className="chapter-invitation-end">{prompt.invitation.slice(invitationEnd)}
