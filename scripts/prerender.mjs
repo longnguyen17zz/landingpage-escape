@@ -8,6 +8,7 @@ try {
   const path = new URL('index.html', output)
   const html = await readFile(path, 'utf8')
   const configured = loadEnv('production', process.cwd(), 'VITE_').VITE_SITE_ORIGIN?.trim()
+    || (process.env.VERCEL_ENV === 'production' ? 'https://landingpage-escape.vercel.app' : '')
   const manifest = JSON.parse(await readFile(new URL('.vite/manifest.json', output), 'utf8'))
   const markup = render().replace(/\b(src|href)="\/((?:src\/)[^"]+)"/g, (_, attribute, source) => {
     const asset = manifest[source]

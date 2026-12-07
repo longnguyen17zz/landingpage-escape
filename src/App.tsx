@@ -18,12 +18,12 @@ const navigation = [
 ]
 
 const principles = [
-  ['E', 'Essence', 'Ngữ pháp hiểu bản chất', 'essence', 'Mục tiêu 20 giờ để làm chủ hệ thống ngữ pháp'],
-  ['S', 'System', 'Nghe hệ ngôn ngữ', 'system', 'Thử 1 phút để phá bẫy học theo cách cũ'],
-  ['C', 'Connect', 'Kết nối ngôn ngữ', 'connect-vocabulary', 'Luyện ghi nhớ 50 từ mới mỗi ngày một cách khoa học'],
-  ['A', 'Articulate', 'Nói giải thích', 'articulate', 'Đặc trị “bệnh” nói ngắt ngứ, thiếu trôi chảy'],
-  ['P', 'Push', 'Nghe ép, đọc ép', 'push', 'Mục tiêu luyện Nghe/Đọc: tăng 1 band trong 1 tuần'],
-  ['E', 'Expand', 'Phát triển ý', 'expand', 'Đặc trị “bệnh” bí ý khi nói'],
+  ['E', 'Essence', 'Ngữ pháp hiểu bản chất', 'essence'],
+  ['S', 'System', 'Nghe hệ ngôn ngữ', 'system'],
+  ['C', 'Connect', 'Kết nối ngôn ngữ', 'connect-vocabulary'],
+  ['A', 'Articulate', 'Nói giải thích', 'articulate'],
+  ['P', 'Push', 'Nghe ép, đọc ép', 'push'],
+  ['E', 'Expand', 'Phát triển ý', 'expand'],
 ]
 
 const questions = [
@@ -108,12 +108,9 @@ function Hero() {
       <HeroPortrait />
     </div>
     <nav className="wrap campaign-index" aria-label="Sáu nguyên tắc ESCAPE">
-      {principles.map(([letter, name, subtitle, id, detail]) => <a key={id} href={'#' + id}>
+      {principles.map(([letter, name, subtitle, id]) => <a key={id} href={'#' + id}>
         <strong><span aria-hidden="true">{letter}</span>{name}</strong>
         <small className="campaign-index-note">{subtitle}</small>
-        <small className="campaign-index-detail">{detail.split(/(20 giờ|1 phút|50 từ|bệnh|1 band)/gi).map((part, index) =>
-          index % 2 ? <mark key={index}>{part}</mark> : part
-        )}</small>
       </a>)}
     </nav>
     <div className="wrap campaign-actions">

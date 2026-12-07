@@ -210,10 +210,8 @@
 .campaign-index a {
   position: relative;
   display: grid;
-  grid-template-rows: auto 1fr;
-  justify-items: center;
-  gap: 5px;
-  min-height: 80px;
+  place-items: center;
+  min-height: 48px;
   padding: 9px 8px;
   text-align: center;
   text-decoration: none;
@@ -241,15 +239,6 @@
   pointer-events: none;
 }
 .campaign-index a:is(:hover, :focus-visible) .campaign-index-note { opacity: 1; }
-.campaign-index small mark {
-  padding-inline: .17em;
-  border-radius: 3px;
-  color: #10264b;
-  background: #ffdf72;
-  font-size: 1.1em;
-  font-weight: 900;
-  white-space: nowrap;
-}
 
 .campaign-hero a:focus-visible { outline: 3px solid #25538c; outline-offset: 3px; }
 
@@ -282,7 +271,6 @@
     font-size: clamp(.93rem, 3.1vw, .93rem);
   }
   .campaign-index span { font-size: 1.15rem; }
-  .campaign-index .campaign-index-detail { display: none; }
 }
 @media (max-width: 520px) {
 }
