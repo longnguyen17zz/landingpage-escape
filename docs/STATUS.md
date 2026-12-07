@@ -46,3 +46,8 @@ Các quyết định kỹ thuật nằm trong DECISION_LOG. Tài liệu nguồn 
 
 - Product Owner yêu cầu commit và cập nhật `main` với bản hiện tại. Bản này gồm slider ESCAPE, carousel kết quả, khối Hai thầy và form tư vấn theo bố cục mới.
 - Build và 4 bài kiểm thử đạt. Form đã qua lượt thử với API mô phỏng. Gửi đăng ký thật cần cấu hình endpoint và URL chính sách bảo mật theo [hướng dẫn tích hợp](INTEGRATION.md).
+
+### Trải nghiệm sáu nguyên tắc theo luồng cuộn
+
+- Hiển thị cả sáu nguyên tắc theo thứ tự ESCAPE trong HTML. Trên desktop, khối sau trượt đè lên khối trước. Khối dài bắt đầu ghim sau khi cuộn đến cuối nội dung. Mobile và chế độ giảm chuyển động hiển thị theo luồng dọc.
+- Giữ bài thử, hai nhánh Connect, các liên kết theo nguyên tắc và nguồn đăng ký tư vấn. Build và 4 bài kiểm thử đầu ra đạt.

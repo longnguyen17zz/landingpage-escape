@@ -58,7 +58,7 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
       'System tốn 1 phút để thay đổi tư duy cũ đó.',
       'Biến điểm yếu thành vũ khí giúp Minh đạt IELTS 7.5',
     ],
-    method: { href: '#system', name: 'System', invitation: 'Anh Nhật Minh đã vượt qua trở ngại khi nghe. Đến lượt bạn thử System!' },
+    method: { href: '#system', name: 'System', invitation: 'Minh đã vượt qua trở ngại khi nghe. Đến lượt bạn thử System!' },
     solutionImage: 'system-1-phut.webp',
   },
   'Dễ nản khi luyện': {
@@ -89,7 +89,7 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
       'Cậu bất ngờ khi band speaking tăng nhanh nhờ Articulate.',
       'Minh đã tự tin bứt phá mốc IELTS 7.5.',
     ],
-    method: { href: '#articulate', name: 'Articulate', invitation: 'Quốc Nhật Minh đã tự tin nói tiếp. Bạn muốn thử cách Minh luyện với Articulate không?' },
+    method: { href: '#articulate', name: 'Articulate', invitation: 'Minh đã tự tin nói tiếp. Bạn muốn thử cách Minh luyện với Articulate không?' },
     imagePrefix: 'quoc-nhat-minh-articulate',
     solutionImage: 'quoc-nhat-minh-articulate-solution.webp',
   },

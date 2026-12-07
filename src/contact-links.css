@@ -23,6 +23,7 @@
 
 .contact-links a:is(:hover, :focus-visible) { background: #23517e; }
 .contact-links svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.contact-links .contact-messenger-icon { fill: currentColor; stroke: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .contact-links a { animation: contact-wiggle .65s ease-in-out infinite, contact-glow 1.15s ease-in-out infinite; }

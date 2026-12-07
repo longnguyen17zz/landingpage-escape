@@ -4,7 +4,9 @@ import { readFile } from 'node:fs/promises'
 
 const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
 
-test('the production HTML preserves the seven method links in the slider', () => {
+test('the production HTML renders six chapters in order and preserves the method links', () => {
+  assert.deepEqual([...html.matchAll(/<article class="chapter-slide" aria-labelledby="([^"]+)-title"/g)].map((match) => match[1]),
+    ['essence', 'system', 'connect-vocabulary', 'articulate', 'push', 'expand'])
   assert.deepEqual([...html.matchAll(/class="chapter-anchor" id="([^"]+)-example"/g)].map((match) => match[1]),
     ['essence', 'system', 'connect-vocabulary', 'connect-listening', 'articulate', 'push', 'expand'])
   assert.match(html, /<html lang="vi">/)
@@ -21,14 +23,16 @@ test('publication includes the approved first student profile and retains the fo
   assert.match(html, /Nguyễn Trọng Quý/)
   assert.match(html, /Trường THCS Nguyễn Du/)
   assert.match(html, /\/student-stories\/testimonial-1\.webp/)
-  assert.match(html, /class="chapter-experience-link"[^<]*>[\s\S]*?href="https:\/\/trainghiem\.ppsvietnam\.edu\.vn\/"/)
+  for (const path of ['m1', 'm2']) {
+    assert.ok(html.includes('href="https://trainghiem.ppsvietnam.edu.vn/' + path + '"'))
+  }
   const consultation = html.slice(html.indexOf('id="consultation"'), html.indexOf('</form>'))
   assert.match(consultation, /<button[^>]*type="submit"[^>]*disabled/)
 })
 
 test('prerendered portraits reference published image files', async () => {
   const images = [...new Set([...html.matchAll(/(?:src|href)="([^"]+\.(?:webp|png))"/g)].map((match) => match[1]).filter((url) => !url.startsWith('/student-stories/')))]
-  assert.equal(images.length, 3)
+  assert.equal([...html.matchAll(/class="chapter-portrait"/g)].length, 6)
   assert.ok(images.some((image) => image.startsWith('/assets/teacher-phuc-speaking-cutout-')))
   assert.ok(images.some((image) => image.startsWith('/assets/teacher-phuc-navy-cutout-')))
   for (const image of images) {

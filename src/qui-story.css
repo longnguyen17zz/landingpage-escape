@@ -117,7 +117,11 @@
 }
 .quy-timeline-compact .quy-timeline-content p { color: inherit; }
 .quy-compact-method {
-  display: table;
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  width: fit-content;
+  max-width: 100%;
   margin: 12px auto 0;
   color: var(--escape-paper);
   text-decoration: underline;
@@ -242,7 +246,23 @@
 
 }
 
+.quy-compact-method .chapter-pointing-hand {
+  flex: 0 0 clamp(34px, 3vw, 52px);
+  margin-inline: 0 .35em;
+  color: #711c14;
+  animation: quy-point-at-link 1.6s ease-in-out infinite;
+}
+.quy-compact-method .chapter-pointing-hand svg { transform: scaleX(-1); }
+@keyframes quy-point-at-link {
+  0%, 45%, 100% { transform: translateX(0); }
+  10%, 28% { transform: translateX(-8px) rotate(-10deg) scale(1.22); }
+  19%, 37% { transform: translateX(4px) rotate(7deg); }
+}
+.quy-compact-method:is(:hover, :focus-visible) .chapter-pointing-hand {
+  animation-duration: .85s;
+}
 @media (prefers-reduced-motion: reduce) {
+  .quy-compact-method .chapter-pointing-hand { animation: none; }
   [data-reached] > .quy-timeline-content { animation: none; }
   .quy-timeline-curve .quy-timeline-curve-fill, .quy-timeline-node { transition: none; }
 }

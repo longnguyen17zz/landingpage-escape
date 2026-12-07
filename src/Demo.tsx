@@ -55,7 +55,7 @@ function EssenceSentence() {
       </button>
       <p className="chapter-experience-link">
         Bài thử này vận dụng mệnh đề quan hệ, một trong <strong>8 yếu tố ngữ pháp</strong> nên thử của PPS.
-        {' '}<a href="https://trainghiem.ppsvietnam.edu.vn/">Trải nghiệm phương pháp<PointingHand /></a>
+        {' '}<a className="chapter-experience-nudge" href="https://trainghiem.ppsvietnam.edu.vn/m2">Trải nghiệm phương pháp<PointingHand /></a>
       </p>
     </Frame>
   )
@@ -177,7 +177,7 @@ function ConnectVocabulary() {
       </div>
       <p className="chapter-experience-link">
         Bài thử này dùng <strong>Phương pháp Từ kết nối</strong> để ghi nhớ từ qua một câu chuyện.
-        {' '}<a href="https://trainghiem.ppsvietnam.edu.vn/">Trải nghiệm phương pháp</a>
+        {' '}<a className="chapter-experience-nudge" href="https://trainghiem.ppsvietnam.edu.vn/m1">Trải nghiệm phương pháp<PointingHand /></a>
       </p>
     </Frame>
   )

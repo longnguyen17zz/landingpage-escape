@@ -1,4 +1,5 @@
 ﻿import { useEffect, useRef } from 'react'
+import PointingHand from './PointingHand'
 import './qui-story.css'
 
 const frames = ['Mắc bệnh', 'Tìm thuốc', 'Khỏi bệnh']
@@ -89,7 +90,8 @@ export default function QuyStory({ id, journey }: { id: string; journey: Student
       {journey.intro && <p className="quy-intro">{journey.intro}</p>}
       <StoryTimeline journey={journey} />
       <a className="quy-compact-method quy-timeline-link" href={journey.method.href}>
-        {journey.method.invitation}
+        <span>{journey.method.invitation}</span>
+        <PointingHand />
       </a>
       <div className="student-story-actions">
         <a className="button campaign-primary" href="#consultation">Nhận phương pháp học</a>
