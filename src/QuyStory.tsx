@@ -1,7 +1,7 @@
 ﻿import { useEffect, useRef } from 'react'
 import './qui-story.css'
 
-const frames = ['Vấn đề', 'Giải pháp', 'Kết quả']
+const frames = ['Mắc bệnh', 'Tìm thuốc', 'Khỏi bệnh']
 
 const timelineCurve = 'M 0 0 C -8 20, -12 51, 0 67 C 16 88, 70 78, 100 100'
 
