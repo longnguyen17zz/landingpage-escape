@@ -7,6 +7,12 @@
   color: var(--chapter-ink);
 }
 .chapter-slider h2 { position: relative; margin-bottom: 6px; color: var(--chapter-ink); font-family: var(--display-font); font-weight: 400; }
+.chapter-title-emphasis {
+  color: #89162a;
+  background: linear-gradient(transparent 64%, #ffe38a 64%, #ffe38a 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .chapter-slider .chapter-instruction { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
 .chapter-anchor { position: absolute; inset: 0 auto auto 0; }
 .chapter-slider :is(.chapter-nav, .chapter-controls, .chapter-subnav) button {

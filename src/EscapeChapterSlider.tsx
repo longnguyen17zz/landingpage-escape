@@ -183,7 +183,11 @@ export default function EscapeChapterSlider({ onConsult }: {
 
   return <MotionConfig reducedMotion="user"><LazyMotion features={loadMotion} strict>
     <section id="escape-chapters" ref={section} className="wrap chapter-slider" aria-labelledby="chapter-title" onKeyDown={navigate}>
-      <h2 id="chapter-title">{chapterAnchors.map(anchor => <span className="chapter-anchor" key={anchor} id={anchor} />)}Thử sáu nguyên tắc ESCAPE</h2>
+      <h2 id="chapter-title">
+        {chapterAnchors.map(anchor => <span className="chapter-anchor" key={anchor} id={anchor} />)}
+        Đừng nghe chúng tôi nói. Hãy{' '}
+        <span className="chapter-title-emphasis">kiểm chứng sáu nguyên tắc ESCAPE</span>.
+      </h2>
       <p className="chapter-instruction">Chọn một nguyên tắc để xem cách áp dụng.</p>
       <ChapterNavigation active={active} select={select} />
       <ChapterProgress active={active} />

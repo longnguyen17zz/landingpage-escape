@@ -40,9 +40,9 @@ const stories = [
 
 const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' | 'score'>> = {
   'Bí ý khi viết': {
-    title: 'ở tuổi 13',
-    titleAccent: 'IELTS 8.0',
-    intro: 'Quý đạt 9.0 nghe - đọc như thế nào?',
+    title: 'Nghe - đọc ở tuổi 13 Quý đã làm gì?',
+    titleAccent: 'IELTS 9.0',
+    // intro: 'Quý đạt 9.0 nghe - đọc như thế nào?',
     steps: [
       'Quý từng không thể học và đau đầu với IELTS.',
       'Em tìm đến nghe ép đọc ép (Push) như 1 phương thuốc quý.',
@@ -72,7 +72,7 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
     solutionImageLabel: 'CONNECT',
   },
   'Hổng nền tảng': {
-    title: 'IELTS 7.0 có thực sự khó?',
+    title: 'Ngọc Anh đạt IELTS 7.0 do đâu?',
     steps: [
       'Ngọc Anh từng không thể dùng ngữ pháp vì không hiểu bản chất.',
       'Chỉ 20 giờ với Essence, Ngọc Anh đã nắm vững tư duy cốt lõi.',
