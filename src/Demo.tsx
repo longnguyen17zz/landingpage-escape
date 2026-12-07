@@ -50,9 +50,12 @@ function EssenceSentence() {
         </div>
       </div>
       {!joined && <p><strong>Bạn nghĩ câu này đã đủ ăn điểm?</strong></p>}
-      <button className="chapter-essence-toggle" type="button" aria-pressed={joined} onClick={() => setJoined(!joined)}>
-        {joined ? 'Xem lại hai câu gốc' : 'Bấm xem Essence giúp bạn!'}
-      </button>
+      <div className="chapter-essence-action">
+        {!joined && <span className="chapter-essence-arrow" aria-hidden="true"><span>➮</span></span>}
+        <button className="chapter-essence-toggle" type="button" aria-pressed={joined} onClick={() => setJoined(!joined)}>
+          {joined ? 'Xem lại hai câu gốc' : 'Bấm xem Essence giúp bạn!'}
+        </button>
+      </div>
       <p className="chapter-experience-link">
         Bài thử này vận dụng mệnh đề quan hệ, một trong <strong>8 yếu tố ngữ pháp</strong> nên thử của PPS.
         {' '}<a className="chapter-experience-nudge" href="https://trainghiem.ppsvietnam.edu.vn/m2">Trải nghiệm phương pháp<PointingHand /></a>

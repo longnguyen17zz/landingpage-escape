@@ -15,7 +15,7 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.chapter-slider .chapter-instruction { margin: 20px 0 14px; color: var(--muted); font-size: .9rem; }
+.chapter-slider .chapter-instruction { margin: 20px 0 14px; color: var(--muted); font-size: 1.1rem; }
 .chapter-stack { list-style: none; margin: 0; padding: 0; isolation: isolate; }
 .chapter-stack > li { display: contents; }
 .chapter-stack > li:nth-child(odd) { --chapter-band: #b92017; }
@@ -212,7 +212,42 @@
   16%, 32% { transform: translateX(4px) rotate(2deg); }
 }
 .chapter-essence-example { animation: chapter-rise .32s ease-out both; }
-.chapter-essence-toggle { margin-top: 12px; }
+.chapter-essence-action {
+  --essence-nudge-duration: .45s;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 12px;
+}
+.chapter-essence-action:has(.chapter-essence-arrow) { padding-top: 36px; }
+.chapter-essence-arrow {
+  position: absolute;
+  top: -4px;
+  inset-inline: 0;
+  color: #fff;
+  text-align: center;
+  font: 800 2rem/1 "Segoe UI Symbol", system-ui, sans-serif;
+  animation: chapter-essence-arrow var(--essence-nudge-duration) ease-in-out infinite;
+}
+.chapter-essence-arrow > span {
+  display: inline-block;
+  transform: rotate(90deg);
+  -webkit-text-stroke: 1px #89162a;
+  text-shadow: 0 2px 4px #89162a66;
+}
+.chapter-essence-action .chapter-essence-toggle[aria-pressed="false"] {
+  background-color: #fff0b3;
+  border-color: #a66b14;
+  animation: chapter-essence-glow var(--essence-nudge-duration) ease-in-out infinite;
+}
+@keyframes chapter-essence-arrow {
+  0%, 30%, 100% { transform: translateY(0); }
+  15% { transform: translateY(5px); }
+}
+@keyframes chapter-essence-glow {
+  0%, 50%, 100% { box-shadow: 0 0 0 0 #f5b92500; }
+  24% { box-shadow: 0 0 0 5px #f5b9254d; }
+}
 .chapter-system { display: grid; gap: 9px; }
 .chapter-system p { margin: 0; }
 .chapter-system small, .chapter-system-prompt { color: #415674; }
