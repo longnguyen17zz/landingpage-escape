@@ -48,7 +48,7 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
       'Em tìm đến nghe ép đọc ép (Push) như 1 phương thuốc quý.',
       'Quý xuất sắc đạt IELTS 8.0 Overall, với điểm tuyệt đối 9.0 Listening và 9.0 Reading.',
     ],
-    method: { href: '#push', name: 'Push', invitation: 'Quý đã luyện Nghe và Đọc ra sao? Thử cách Quý luyện với Push.' },
+    method: { href: '#push', name: 'Push', invitation: 'Quý đã chinh phục phần Nghe và Đọc. Còn bạn, thử Push ngay nhé!' },
     imagePrefix: 'quy-push',
   },
   'Sợ mắc lỗi': {
@@ -58,7 +58,7 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
       'System tốn 1 phút để thay đổi tư duy cũ đó.',
       'Biến điểm yếu thành vũ khí giúp Minh đạt IELTS 7.5',
     ],
-    method: { href: '#system', name: 'System', invitation: 'Nhật Minh bứt phá nghe bằng cách nào? Thử ngay cách bạn ấy đổi cách nghe với System.' },
+    method: { href: '#system', name: 'System', invitation: 'Anh Nhật Minh đã vượt qua trở ngại khi nghe. Đến lượt bạn thử System!' },
     solutionImage: 'system-1-phut.webp',
   },
   'Dễ nản khi luyện': {
@@ -68,7 +68,7 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
       'Áp dụng Connect Quân dễ dàng học thuộc 50 từ mới 1 ngày.',
       'Vốn từ vựng tăng vọt Quân tự tin đạt IELTS 7.5.',
     ],
-    method: { href: '#connect-vocabulary', name: 'Connect', invitation: 'Bạn cũng học trước quên sau như Quân? Thử cách Quân ghi nhớ từ với Connect.' },
+    method: { href: '#connect-vocabulary', name: 'Connect', invitation: 'Minh Quân đã tìm được cách nhớ từ lâu hơn. Bạn cũng có thể bắt đầu với Connect!' },
     solutionImageLabel: 'CONNECT',
   },
   'Hổng nền tảng': {
@@ -78,7 +78,7 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
       'Chỉ 20 giờ với Essence, Ngọc Anh đã nắm vững tư duy cốt lõi.',
       'Và Ngọc Anh đạt IELTS 7.0 trong lần thi đầu tiên.',
     ],
-    method: { href: '#essence', name: 'Essence', invitation: 'Ngọc Anh đã hiểu bản chất ngữ pháp bằng cách nào? Thử cách bạn ấy học với Essence.' },
+    method: { href: '#essence', name: 'Essence', invitation: 'Ngọc Anh đã thành công. Còn bạn, thử Essence ngay nhé!' },
     imagePrefix: 'ngoc-anh-essence',
     solutionImage: 'ngoc-anh-essence-20-gio.webp',
   },
@@ -89,7 +89,7 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
       'Cậu bất ngờ khi band speaking tăng nhanh nhờ Articulate.',
       'Minh đã tự tin bứt phá mốc IELTS 7.5.',
     ],
-    method: { href: '#articulate', name: 'Articulate', invitation: 'Nhật Minh chữa nói ngắc ngứ ra sao? Thử cách Minh tập nói tiếp với Articulate.' },
+    method: { href: '#articulate', name: 'Articulate', invitation: 'Quốc Nhật Minh đã tự tin nói tiếp. Bạn muốn thử cách Minh luyện với Articulate không?' },
     imagePrefix: 'quoc-nhat-minh-articulate',
     solutionImage: 'quoc-nhat-minh-articulate-solution.webp',
   },
@@ -106,7 +106,7 @@ const expandJourney: StudentJourney = {
     'Expand đưa cậu đến cách triển khai lập luận mạch lạc, tự nhiên.',
     'Vượt qua rào cản bí từ, đạt IELTS 7.0',
   ],
-  method: { href: '#expand', name: 'Expand', invitation: 'Bạn có tò mò Dũng đã làm gì? Thử cách Dũng mở rộng một ý với Expand.' },
+  method: { href: '#expand', name: 'Expand', invitation: 'Anh Dũng đã biết cách phát triển ý khi nói. Cùng thử Expand như Dũng nhé!' },
   imagePrefix: 'expand-blue-shirt',
 }
 

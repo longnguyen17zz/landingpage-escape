@@ -13,7 +13,7 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.chapter-slider .chapter-instruction { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
+.chapter-slider .chapter-instruction { margin: 20px 0 14px; color: var(--muted); font-size: .9rem; }
 .chapter-anchor { position: absolute; inset: 0 auto auto 0; }
 .chapter-slider :is(.chapter-nav, .chapter-controls, .chapter-subnav) button {
   font: inherit;
