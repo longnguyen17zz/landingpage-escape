@@ -18,7 +18,6 @@ function TimelinePath({ horizontal = false }: { horizontal?: boolean }) {
 
 export interface StudentJourney {
   name: string
-  shortName?: string
   school?: string
   photo?: string
   score?: string

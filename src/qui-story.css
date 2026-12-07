@@ -23,7 +23,7 @@
   background: #e7f2fd;
 }
 .quy-illustration img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.quy-image-score, .quy-image-essence {
+.quy-image-score {
   position: absolute;
   color: var(--ink);
   font: clamp(1.15rem, 3vw, 2.45rem)/1 var(--display-font);
@@ -35,7 +35,7 @@
   font-size: 8.5cqw;
   white-space: nowrap;
 }
-.quy-image-essence { top: 51%; left: 72%; }
+
 .quy-image-label {
   position: absolute;
   inset: auto 0 4%;
@@ -45,15 +45,7 @@
   line-height: 1;
   text-align: center;
 }
-.quy-illustration figcaption {
-  position: absolute;
-  bottom: 8px;
-  right: 8px;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: #fff;
-  font-size: .7rem;
-}
+
 .student-story-actions {
   display: grid;
   justify-items: center;
@@ -167,26 +159,9 @@
   }
   .quy-timeline .quy-illustration img { aspect-ratio: 1; border-radius: 50%; height: auto; }
   .quy-timeline .quy-illustration img[src$="articulate-solution.webp"] { object-fit: contain; background: #f8ebd9; }
-  .quy-timeline .quy-illustration figcaption {
-    position: static;
-    padding: 0;
-    margin-top: 3px;
-    text-align: center;
-    font-size: .58rem;
-  }
-  .quy-timeline .quy-image-essence {
-    font-size: clamp(.5rem, 1.8vw, .72rem);
-    white-space: nowrap;
-  }
-  .quy-timeline .quy-image-essence {
-    top: 39%;
-    left: 72%;
-    padding: 2px 3px;
-    border-radius: 4px;
-    background: #fff0bb;
-    transform: translate(-50%, -50%) rotate(-7deg);
-  }
-  .quy-timeline-content > .quy-timeline-link { grid-column: 1 / -1; }
+
+
+
 }
 @keyframes quy-timeline-enter { from { transform: translate(6px, 8px); opacity: .72; } }
 @media (max-width: 760px) {
@@ -209,7 +184,6 @@
   .quy-timeline {
     --quy-column-gap: clamp(10px, 1.4vw, 16px);
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--quy-column-gap);
     margin: 16px 0 0;
     padding: 0;
@@ -247,9 +221,8 @@
   }
   .quy-timeline-content h4 { font-size: 1.12rem; }
   .quy-timeline-content p { font-size: .97rem; line-height: 1.45; }
-  .quy-timeline-link { align-self: flex-start; margin-top: 20px; }
-  .quy-timeline .quy-image-essence { font-size: clamp(.75rem, 1.25vw, 1.15rem); }
-  .quy-timeline .quy-image-essence { padding: 2px 5px; border-radius: 4px; background: #fff0bb; }
+
+
 }
 
 @media (prefers-reduced-motion: reduce) {

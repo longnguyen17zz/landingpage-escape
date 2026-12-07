@@ -47,8 +47,9 @@ Form mặc định khóa khi thiếu endpoint hoặc URL chính sách. Khi có t
 
 | Tệp | Nội dung |
 |---|---|
-| [CONTENT_SPEC.md](CONTENT_SPEC.md) | Nguồn nội dung chuyên môn. |
-| [UI_REFERENCE.png](UI_REFERENCE.png) | Ảnh tham chiếu bố cục và phong cách. |
+| [CONTENT_SPEC.md](docs/reference/CONTENT_SPEC.md) | Nguồn nội dung chuyên môn. |
+| [UI_REFERENCE.png](docs/reference/UI_REFERENCE.png) | Ảnh tham chiếu bố cục và phong cách. |
+| [Tài liệu quá trình](docs/archive/) | Kế hoạch, chỉ thị điều phối, báo cáo marketing và đề xuất UX. |
 | [src/methods.ts](src/methods.ts) | Nội dung bảy khối học. |
 | [src/Demo.tsx](src/Demo.tsx) | Các demo tương tác. |
 | [src/HeroPortrait.tsx](src/HeroPortrait.tsx) | Khung SVG và chân dung hai thầy ở hero. |

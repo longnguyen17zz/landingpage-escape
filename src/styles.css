@@ -792,18 +792,6 @@ html{scroll-behavior:auto}
 }
 
 .student-stories-mobile-intro { display: none; }
-.student-overview-viewport {
-  width: 94%;
-  margin-inline: auto;
-  max-height: clamp(320px, 52vh, 490px);
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #d8b75e transparent;
-}
-.student-overview-list { list-style: none; padding: 0 5px; margin: 0; }
-.student-overview-list > li { padding-bottom: 14px; }
-.student-overview .student-story { animation: none; }
 @media (max-width: 760px) {
   .student-stories-heading h2 {
     margin: 0 0 12px;
@@ -819,7 +807,6 @@ html{scroll-behavior:auto}
     font-size: .95rem;
     text-align: center;
   }
-  .student-overview-viewport { max-height: min(580px, 70vh); }
 }
 @media (max-width: 600px) {
   .wrap.student-stories { position: relative; }
@@ -832,7 +819,4 @@ html{scroll-behavior:auto}
     background: var(--escape-red);
     pointer-events: none;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .student-overview-repeat { display: none; }
 }

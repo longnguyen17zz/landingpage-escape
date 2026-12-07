@@ -27,7 +27,7 @@ Các quyết định kỹ thuật nằm trong DECISION_LOG. Tài liệu nguồn 
 ## 02/12/2026 — Marketing & UI/UX Redesign V2
 
 - Nhánh `feat/escape-marketing-redesign-v2` kế thừa việc bỏ khối câu hỏi thử nghiệm và khôi phục CTA tư vấn.
-- Phase 0–2 đã hoàn thành audit source và đối chiếu `UI_REFERENCE.png`. Xem [Marketing Audit](../MARKETING_AUDIT.md), [UX Redesign V2](../UX_REDESIGN_V2.md) và [Design System V2](../DESIGN_SYSTEM_V2.md).
+- Phase 0–2 đã hoàn thành audit source và đối chiếu `UI_REFERENCE.png`. Xem [Marketing Audit](archive/MARKETING_AUDIT.md), [UX Redesign V2](archive/UX_REDESIGN_V2.md) và [Design System V2](reference/DESIGN_SYSTEM_V2.md).
 - Phase 3 dùng lại ảnh hai thầy mặc vest và nhãn tên phía trên theo phản hồi Product Owner, cùng vòng chữ chuyển động và quỹ đạo ánh sáng. Hero có CTA tư vấn, CTA trải nghiệm và điều hướng sáu nguyên tắc. Sáu khó khăn dẫn tới từng ví dụ hiện có.
 - Build và bốn bài test đầu ra đạt. Chrome qua kiểm tra ở 320, 390, 768 và 1440 px về tràn ngang, đích liên kết, điều hướng bàn phím, tải chân dung và giảm chuyển động. Đã kiểm tra vòng chữ chạy ở chế độ chuyển động mặc định. [Ảnh duyệt](screenshots/redesign-v2/).
 - Chờ Product Owner duyệt Hero và Pain Points trước Phase 4. Bản duyệt chạy local. Kiểm tra Vercel, M1 và M2 từ môi trường hiện tại chưa nhận phản hồi. Còn chờ xác nhận Essence → M2, thông tin kinh nghiệm giảng dạy, API lead và URL chính sách bảo mật, hệ thống tracking và bằng chứng điểm số để hoàn thiện các phase sau.

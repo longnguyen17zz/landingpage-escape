@@ -10,7 +10,6 @@ const stories = [
   },
   {
     name: "Nguyễn Trọng Quý",
-    shortName: 'Quý',
     focus: 'Bí ý khi viết',
     school: "Trường THCS Nguyễn Du",
     score: "8.0",
@@ -98,7 +97,6 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
 
 const expandJourney: StudentJourney = {
   name: 'Nguyễn Anh Dũng',
-  shortName: 'Anh Dũng',
   school: 'Trường THCS Nguyễn Du',
   photo: '/student-stories/nguyen-anh-dung.png',
   score: '7.0',
