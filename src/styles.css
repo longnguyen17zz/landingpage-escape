@@ -601,7 +601,7 @@ html{scroll-behavior:auto}
 .student-stories-band { background: var(--escape-red); }
 .wrap.student-stories {
   width: 100%;
-  padding: 16px max(18px, calc((100% - 1140px) / 2));
+  padding: 16px max(18px, calc((100% - 1160px) / 2));
 }
 
 .student-stories-heading { text-align: center; }

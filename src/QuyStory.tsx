@@ -1,7 +1,7 @@
 ﻿import { useEffect, useRef } from 'react'
 import './qui-story.css'
 
-const frames = ['Mắc bệnh', 'Tìm thuốc', 'Khỏi bệnh']
+const frames = ['Vấn đề', 'Giải pháp', 'Kết quả']
 
 const timelineCurve = 'M 0 0 C -8 20, -12 51, 0 67 C 16 88, 70 78, 100 100'
 
@@ -26,8 +26,10 @@ export interface StudentJourney {
   titleAccent?: string
   intro?: string
   imagePrefix?: string
+  solutionImage?: string
+  solutionImageLabel?: string
   steps: [string, string, string]
-  method: { href: string; name: string }
+  method: { href: string; name: string; invitation: string }
 }
 
 function JourneyImage({ journey, step }: { journey: StudentJourney; step: number }) {
@@ -35,10 +37,12 @@ function JourneyImage({ journey, step }: { journey: StudentJourney; step: number
   const image = journey.imagePrefix ?? method.toLowerCase()
   const score = step === 2 ? journey.score : undefined
   const frame = score ? '3-wide-paper' : step + 1
+  const filename = (step === 1 ? journey.solutionImage : undefined) ?? `${image}-frame-${frame}.webp`
 
   return <figure className="quy-illustration">
-    <img src={`/student-stories/${image}-frame-${frame}.webp`} alt="" width={640} height={480} loading="lazy" />
+    <img src={`/student-stories/${filename}`} alt="" width={640} height={480} loading="lazy" />
     {score && <span className="quy-image-score" aria-hidden="true">{score} IELTS</span>}
+    {step === 1 && journey.solutionImageLabel && <span className="quy-image-label" aria-hidden="true">{journey.solutionImageLabel}</span>}
   </figure>
 }
 
@@ -86,7 +90,7 @@ export default function QuyStory({ id, journey }: { id: string; journey: Student
       {journey.intro && <p className="quy-intro">{journey.intro}</p>}
       <StoryTimeline journey={journey} />
       <a className="quy-compact-method quy-timeline-link" href={journey.method.href}>
-        Đừng chỉ tin họ nói. Cùng thử phương pháp {journey.method.name} nhé!
+        {journey.method.invitation}
       </a>
       <div className="student-story-actions">
         <a className="button campaign-primary" href="#consultation">Nhận phương pháp học</a>

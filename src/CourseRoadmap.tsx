@@ -2,11 +2,11 @@ import './course-roadmap.css'
 
 const courses = [
   { name: 'AE1', band: '0 – 3.0', sessions: 20, classHours: 40, tutoringHours: 20, focus: 'Sử dụng Connect, Push' },
-  { name: 'AE2', band: '3.0 – 4.0', sessions: 20, classHours: 40, tutoringHours: 20, focus: 'Sử dụng Connect, System, Expand, Articulate, Push' },
-  { name: 'AE3', band: '4.0 – 5.0', sessions: 20, classHours: 40, tutoringHours: 20, focus: 'Sử dụng Essence, Connect, System, Expand, Articulate, Push' },
-  { name: 'Pre-IELTS', band: '5.0 – 5.5', sessions: 25, classHours: 50, tutoringHours: 25, focus: 'Sử dụng Essence, Connect, System, Expand, Articulate, Push' },
-  { name: 'IELTS Foundation', band: '5.5 – 6.5', sessions: 35, classHours: 70, tutoringHours: 35, international: true, focus: 'Sử dụng Connect, System, Expand, Articulate, Push' },
-  { name: 'IELTS Intensive', band: '6.5 – 7.5', sessions: 35, classHours: 70, tutoringHours: 35, international: true, focus: 'Sử dụng Connect, System, Expand, Articulate, Push' },
+  { name: 'AE2', band: '3.0 – 4.0', sessions: 20, classHours: 40, tutoringHours: 20, focus: 'Sử dụng System, Connect, Articulate, Push, Expand' },
+  { name: 'AE3', band: '4.0 – 5.0', sessions: 20, classHours: 40, tutoringHours: 20, focus: 'Sử dụng Essence, System, Connect, Articulate, Push, Expand' },
+  { name: 'Pre-IELTS', band: '5.0 – 5.5', sessions: 25, classHours: 50, tutoringHours: 25, focus: 'Sử dụng Essence, System, Connect, Articulate, Push, Expand' },
+  { name: 'IELTS Foundation', band: '5.5 – 6.5', sessions: 35, classHours: 70, tutoringHours: 35, international: true, focus: 'Sử dụng System, Connect, Articulate, Push, Expand' },
+  { name: 'IELTS Intensive', band: '6.5 – 7.5', sessions: 35, classHours: 70, tutoringHours: 35, international: true, focus: 'Sử dụng System, Connect, Articulate, Push, Expand' },
 ]
 
 export default function CourseRoadmap() {

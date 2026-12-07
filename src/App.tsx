@@ -18,7 +18,7 @@ const navigation = [
 ]
 
 const principles = [
-  ['E', 'Essence', 'Hiểu bản chất', 'essence', 'Mục tiêu 20 giờ để làm chủ hệ thống ngữ pháp'],
+  ['E', 'Essence', 'Ngữ pháp hiểu bản chất', 'essence', 'Mục tiêu 20 giờ để làm chủ hệ thống ngữ pháp'],
   ['S', 'System', 'Nghe hệ ngôn ngữ', 'system', 'Thử 1 phút để phá bẫy học theo cách cũ'],
   ['C', 'Connect', 'Kết nối ngôn ngữ', 'connect-vocabulary', 'Luyện ghi nhớ 50 từ mới mỗi ngày một cách khoa học'],
   ['A', 'Articulate', 'Nói giải thích', 'articulate', 'Đặc trị “bệnh” nói ngắt ngứ, thiếu trôi chảy'],
@@ -87,19 +87,19 @@ function Hero() {
   return <section className="hero campaign-hero" id="hero">
     <div className="wrap hero-grid">
       <div className="hero-copy">
-        <p className="campaign-hook">Phương thuốc đặc trị những <mark>căn bệnh</mark> IELTS</p>
+        <p className="campaign-hook">Khóa học IELTS ESCAPE: Giải pháp <mark>"đặc trị"</mark> mất gốc và nâng band toàn diện</p>
         <h1 aria-label="ESCAPE — Deep Processing Method"><span className="hero-brand-lockup" ref={lockup}><span className="hero-word"><span className="hero-word-letters">{Array.from('ESCAPE', (letter, index) => <span className="hero-word-letter" key={index}>{letter}</span>)}</span></span>
           <span className="hero-neuron-network" aria-hidden="true">
             <svg focusable="false">
               {neuronLines.map(({ path, x, y }, index) => <g key={index}><path d={path} /><circle cx={x} cy={y} r="2.5" /></g>)}
             </svg>
             <span className="hero-neuron-labels">
-              <span><span><mark>20 giờ</mark> làm chủ ngữ pháp</span></span>
-              <span><span><mark>1 phút</mark> thay đổi tư duy</span></span>
+              <span><span><mark>20 giờ</mark> làm chủ ngữ pháp IELTS</span></span>
+              <span><span><mark>1 phút</mark> thay đổi tư duy cũ</span></span>
               <span><span><mark>thuộc 50 từ</mark> mới 1 ngày</span></span>
-              <span><span>Đặc trị <mark>bệnh</mark> nói ngắt ngứ</span></span>
+              <span><span> Đánh bay<mark>nói ngắt ngứ</mark></span></span>
               <span><span><mark>Tăng band</mark> trong 1 vận dụng</span></span>
-              <span><span>Đặc trị <mark>bệnh</mark> bí ý - bí từ</span></span>
+              <span><span>Khắc phục <mark>bí ý, bí từ</mark></span></span>
             </span>
           </span>
         </span><span className="hero-subtitle">Deep Processing Method</span></h1>
@@ -108,9 +108,10 @@ function Hero() {
       <HeroPortrait />
     </div>
     <nav className="wrap campaign-index" aria-label="Sáu nguyên tắc ESCAPE">
-      {principles.map(([letter, name, , id, detail]) => <a key={id} href={'#' + id}>
+      {principles.map(([letter, name, subtitle, id, detail]) => <a key={id} href={'#' + id}>
         <strong><span aria-hidden="true">{letter}</span>{name}</strong>
-        <small>{detail.split(/(20 giờ|1 phút|50 từ|bệnh|1 band)/gi).map((part, index) =>
+        <small className="campaign-index-note">{subtitle}</small>
+        <small className="campaign-index-detail">{detail.split(/(20 giờ|1 phút|50 từ|bệnh|1 band)/gi).map((part, index) =>
           index % 2 ? <mark key={index}>{part}</mark> : part
         )}</small>
       </a>)}

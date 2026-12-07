@@ -41,54 +41,58 @@ const stories = [
 
 const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' | 'score'>> = {
   'Bí ý khi viết': {
-    title: 'ở tuổi 13',
+    title: 'ở tuổi 13?',
     titleAccent: 'IELTS 8.0',
     intro: 'Quý đạt 9.0 nghe - đọc như thế nào?',
     steps: [
       'Quý từng không thể học và đau đầu với IELTS.',
       'Em tìm đến nghe ép đọc ép (Push) như 1 phương thuốc quý.',
-      'Quý đã đạt IELTS 8.0 Overall, với 9.0 Listening và 9.0 Reading vào năm 13 tuổi.',
+      'Quý xuất sắc đạt IELTS 8.0 Overall, với điểm tuyệt đối 9.0 Listening và 9.0 Reading.',
     ],
-    method: { href: '#push', name: 'Push' },
+    method: { href: '#push', name: 'Push', invitation: 'Quý đã luyện Nghe và Đọc ra sao? Thử cách Quý luyện với Push.' },
     imagePrefix: 'quy-push',
   },
   'Sợ mắc lỗi': {
-    title: 'Chữa nghe nâng band IELTS 7.5 không khó?',
+    title: 'Yếu nghe có chạm được IELTS 7.5?',
     steps: [
-      'Nhật Minh chia sẻ chả nghe chả được gì.',
-      'Với 1 phút thay đổi tư duy cùng System.',
-      'Minh đã làm chủ và chấm dứt căn bệnh để đạt IELTS 7.5',
+      'Nhật Minh chia sẻ từng chả nghe chả được gì.',
+      'System tốn 1 phút để thay đổi tư duy cũ đó.',
+      'Biến điểm yếu thành vũ khí giúp Minh đạt IELTS 7.5',
     ],
-    method: { href: '#system', name: 'System' },
+    method: { href: '#system', name: 'System', invitation: 'Nhật Minh bứt phá nghe bằng cách nào? Thử ngay cách bạn ấy đổi cách nghe với System.' },
+    solutionImage: 'system-1-phut.webp',
   },
   'Dễ nản khi luyện': {
-    title: 'IELTS 7.5 bằng từ kết nối?',
+    title: 'Học sao cho nhớ lâu?',
     steps: [
-      'Minh Quân từng từ nhưng học trước quên sau .',
-      'Khi được bắt bệnh và dùng Connect để chữ trị.',
-      'Quân như nhà logic học nắm giữ không gian từ mới.',
+      'Quân từng học trước quên sau, thiếu phương pháp ghi nhớ hệ thống.',
+      'Áp dụng Connect Quân dễ dàng học thuộc 50 từ mới 1 ngày.',
+      'Vốn từ vựng tăng vọt Quân tự tin đạt IELTS 7.5.',
     ],
-    method: { href: '#connect-vocabulary', name: 'Connect' },
+    method: { href: '#connect-vocabulary', name: 'Connect', invitation: 'Bạn cũng học trước quên sau như Quân? Thử cách Quân ghi nhớ từ với Connect.' },
+    solutionImageLabel: 'CONNECT',
   },
   'Hổng nền tảng': {
-    title: 'Chuẩn trị bệnh ngữ pháp đến IELTS 7.0',
+    title: 'IELTS 7.0 có thực sự khó?',
     steps: [
       'Ngọc Anh từng không thể dùng ngữ pháp vì không hiểu bản chất.',
-      'Sừ dụng Essence, 20 giờ đánh bay căn bệnh tiềm ẩn.',
-      'Ngọc Anh đạt IELTS 7.0.',
+      'Chỉ 20 giờ với Essence, Ngọc Anh đã nắm vững tư duy cốt lõi.',
+      'Và Ngọc Anh đạt IELTS 7.0 trong lần thi đầu tiên.',
     ],
-    method: { href: '#essence', name: 'Essence' },
+    method: { href: '#essence', name: 'Essence', invitation: 'Ngọc Anh đã hiểu bản chất ngữ pháp bằng cách nào? Thử cách bạn ấy học với Essence.' },
     imagePrefix: 'ngoc-anh-essence',
+    solutionImage: 'ngoc-anh-essence-20-gio.webp',
   },
   'Ngại giao tiếp': {
-    title: 'Articulate đưa Minh đến IELTS 7.5',
+    title: 'Nói ngắc ngứ, thiếu trôi chảy: Làm sao để đạt IELTS Speaking 7.5?',
     steps: [
-      'Nhật Minh từng không thể nói trôi chảy.',
-      'Được bắt bệnh và chữa bằng Articulate Minh như lột xác.',
-      'Minh đạt IELTS 7.5 chữa dứt điểm căn bệnh.',
+      'Nhật Minh từng không thể nói trôi chảy, thiếu phản xạ tự nhiên.',
+      'Cậu bất ngờ khi band speaking tăng nhanh nhờ Articulate.',
+      'Minh đã tự tin bứt phá mốc IELTS 7.5.',
     ],
-    method: { href: '#articulate', name: 'Articulate' },
+    method: { href: '#articulate', name: 'Articulate', invitation: 'Nhật Minh chữa nói ngắc ngứ ra sao? Thử cách Minh tập nói tiếp với Articulate.' },
     imagePrefix: 'quoc-nhat-minh-articulate',
+    solutionImage: 'quoc-nhat-minh-articulate-solution.webp',
   },
 }
 
@@ -98,13 +102,13 @@ const expandJourney: StudentJourney = {
   school: 'Trường THCS Nguyễn Du',
   photo: '/student-stories/nguyen-anh-dung.png',
   score: '7.0',
-  title: 'Bệnh bí ý bí từ?',
+  title: 'Bí ý, bí từ khi thi IELTS Speaking & Writing: Giải quyết thế nào?',
   steps: [
     'Dũng trước đây chả biết nói gì vì tư duy mở ý không có.',
-    'Cậu tìm ra Expand trong ESCAPE chính là liều thuốc cho căn bệnh.',
-    'Và Dũng đã khỏi bệnh và đạt IELTS 7.0',
+    'Expand đưa cậu đến cách triển khai lập luận mạch lạc, tự nhiên.',
+    'Vượt qua rào cản bí từ, đạt IELTS 7.0',
   ],
-  method: { href: '#expand', name: 'Expand' },
+  method: { href: '#expand', name: 'Expand', invitation: 'Bạn có tò mò Dũng đã làm gì? Thử cách Dũng mở rộng một ý với Expand.' },
   imagePrefix: 'expand-blue-shirt',
 }
 

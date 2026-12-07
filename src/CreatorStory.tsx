@@ -6,6 +6,7 @@ const highlights = [
   'Thạc sĩ TESOL UK, hơn 12 năm làm chương trình Cambridge và IELTS',
   'Đồng hành cùng hơn 10.000 học viên',
   'Làm diễn giả tại hơn 20 trường và học viện đối tác',
+  'Chuyên gia chuẩn đoán khuyết điểm IELTS'
 ]
 
 export default function CreatorStory() {
