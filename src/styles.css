@@ -396,10 +396,10 @@ html{scroll-behavior:auto}
   }
   .faq > div:last-child { max-width: none; }
   .faq details { margin: 0; border: 0; border-bottom: 1px solid #eee1df; border-radius: 0; }
-  .faq summary { padding-inline: 2px; }
+  .faq summary { padding-inline: 2px; font-size: 1.18rem; }
   .faq summary::before { content: none; }
   .faq summary::after, .faq details[open] summary { color: var(--escape-wine); }
-  .faq details p { padding-inline: 2px 22px; }
+  .faq details p { padding-inline: 2px 22px; font-size: 1.05rem; line-height: 1.55; }
 }
 @media (max-width: 600px) {
   :is(.wrap.faq, .consultation.consultation-campaign) { position: relative; }
