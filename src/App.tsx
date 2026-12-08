@@ -105,7 +105,7 @@ function Hero() {
             </span>
           </span>
         </span><span className="hero-subtitle">Deep Processing Method</span></h1>
-        <p className="campaign-pitch">Tìm hiểu sáu nguyên tắc ESCAPE và đăng ký tư vấn lộ trình học phù hợp với bạn.</p>
+        {/* <p className="campaign-pitch">Tìm hiểu sáu nguyên tắc ESCAPE và đăng ký tư vấn lộ trình học phù hợp với bạn.</p> */}
       </div>
       <HeroPortrait />
     </div>
