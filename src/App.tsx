@@ -3,6 +3,7 @@ import { methods } from './methods'
 import Demo from './Demo'
 import Consultation from './Consultation'
 import ContactLinks from './ContactLinks'
+import ConsultationToastPreview from './ConsultationToastPreview'
 import StudentStories from './StudentStories'
 import StudentResults from './StudentResults'
 import CourseRoadmap from './CourseRoadmap'
@@ -154,5 +155,6 @@ export default function App() {
     <Hero /><CreatorStory /><StudentStories /><EscapeChapterSlider onConsult={consultForMethod} /><StudentResults />
     <CourseRoadmap /><FAQ /><Consultation source={source} />
     <ContactLinks />
+    {import.meta.env.DEV && <ConsultationToastPreview />}
   </main><footer className="footer"><div className="wrap"><a href="#hero" className="brand"><span className="brand-mark" aria-hidden="true">P</span>PPS Vietnam</a><span>ESCAPE — Deep Processing Method</span>{privacyUrl && <a href={privacyUrl}>Chính sách bảo mật</a>}</div></footer></>
 }
