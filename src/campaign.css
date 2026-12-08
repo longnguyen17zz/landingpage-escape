@@ -93,6 +93,11 @@
   justify-self: center;
   top: -8px;
 }
+@media (min-width: 901px) {
+  .campaign-hero .hero-portrait.hero-portrait-solo {
+    top: clamp(-52px, -2.7vw, -26px);
+  }
+}
 .hero-portrait.hero-portrait-solo img {
   position: absolute;
   inset: 0;

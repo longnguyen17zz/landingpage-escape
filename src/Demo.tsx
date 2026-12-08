@@ -33,29 +33,32 @@ function Choices<T extends string>({ options, selected, choose, label }: {
 
 const tenseOptions = ["I lived here for five years", "I have lived here for five years"] as const
 
+function DemoAction({ revealed, onToggle, label }: { revealed: boolean; onToggle: () => void; label: string }) {
+  return <div className="chapter-demo-action">
+    {!revealed && <span className="chapter-demo-arrow" aria-hidden="true"><span>➮</span></span>}
+    <button type="button" aria-pressed={revealed} onClick={onToggle}>{label}</button>
+  </div>
+}
+
 function EssenceSentence() {
   const [joined, setJoined] = useState(false)
   return (
     <Frame>
       <div aria-live="polite">
         {!joined && <p>Một số người sẽ chỉ máy móc như sau:</p>}
-        {joined && <p>Bạn thấy câu sau thế nào? Còn đơn giản và công thức hóa không?</p>}
+        {joined && <p>Bạn thấy có điểm gì khác lạ? Còn đơn giản và công thức hóa không?</p>}
         <p className="chapter-sentence chapter-essence-example" key={String(joined)} lang="en">
           {joined ? <>Hoi An, <mark>which is a beautiful town</mark>, attracts many tourists every year.</> : <>Hoi An is a beautiful town.<br />Many tourists visit it every year.</>}
         </p>
         <div className="chapter-essence-meaning">
           <p><strong>Nghĩa</strong> {joined ? 'Hội An, một thị trấn xinh đẹp, thu hút nhiều du khách mỗi năm.' : 'Hội An là một thị trấn xinh đẹp. Nhiều du khách đến đó mỗi năm.'}</p>
           {/* {!joined && <p>Câu từ khá cứng nhắc và công thức hóa không uyển chuyển trong cách dùng</p>} */}
-          {joined && <p><strong>Essence giúp gì?</strong> Mệnh đề <em lang="en">which is a beautiful town</em> bổ sung thông tin về Hội An. Ý chính vẫn là Hội An thu hút nhiều du khách mỗi năm.</p>}
+          {joined && <p><strong>Essence giúp gì?</strong> Đưa mệnh đề <em lang="en">which is a beautiful town</em> bổ sung thông tin về Hội An. Ý chính vẫn là Hội An đẹp và thu hút nhiều du khách nhưng lại được đánh giá cực cao.</p>}
         </div>
       </div>
       {!joined && <p><strong>Bạn nghĩ câu này đã đủ ăn điểm?</strong></p>}
-      <div className="chapter-essence-action">
-        {!joined && <span className="chapter-essence-arrow" aria-hidden="true"><span>➮</span></span>}
-        <button className="chapter-essence-toggle" type="button" aria-pressed={joined} onClick={() => setJoined(!joined)}>
-          {joined ? 'Xem lại hai câu gốc' : 'Bấm xem Essence giúp bạn!'}
-        </button>
-      </div>
+      <DemoAction revealed={joined} onToggle={() => setJoined(!joined)}
+        label={joined ? 'Xem lại hai câu gốc' : 'Bấm xem Essence giúp bạn!'} />
       <p className="chapter-experience-link">
         Bài thử này vận dụng mệnh đề quan hệ, một trong <strong>8 yếu tố ngữ pháp</strong> nên thử của PPS.
         {' '}<a className="chapter-experience-nudge" href="https://trainghiem.ppsvietnam.edu.vn/m2">Trải nghiệm phương pháp<PointingHand /></a>
@@ -163,7 +166,7 @@ function ConnectVocabulary() {
       <div className="escape-demo-chain" lang="en" data-connected={connected}>
         {vocabulary.map(word => <span key={word}>{word}</span>)}
       </div>
-      <button type="button" aria-pressed={connected} onClick={() => setConnected(!connected)}>{connected ? 'Xem lại 5 từ' : 'Nối thành một cảnh'}</button>
+      <p><strong>Từ 5 từ rời rạc xâu chuỗi thành câu chuyện có nghĩa</strong></p>
       <div className="escape-demo-result" aria-live="polite">
         {connected && <>
           <svg className="chapter-story-sketch" viewBox="0 0 216 45" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
@@ -178,6 +181,8 @@ function ConnectVocabulary() {
           <p>Con <mark>mèo</mark> <mark>say rượu</mark> đeo <mark>tai nghe</mark>, lái <mark>ô tô</mark> rồi đâm vào cây <mark>chuối</mark>.</p>
         </>}
       </div>
+      <DemoAction revealed={connected} onToggle={() => setConnected(!connected)}
+        label={connected ? 'Xem lại 5 từ' : 'Connect sẽ làm gì?'} />
       <p className="chapter-experience-link">
         Bài thử này dùng <strong>Phương pháp Từ kết nối</strong> để ghi nhớ từ qua một câu chuyện.
         {' '}<a className="chapter-experience-nudge" href="https://trainghiem.ppsvietnam.edu.vn/m1">Trải nghiệm phương pháp<PointingHand /></a>

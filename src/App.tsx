@@ -96,10 +96,10 @@ function Hero() {
             </svg>
             <span className="hero-neuron-labels">
               <span><span><mark>20 giờ</mark> làm chủ ngữ pháp IELTS</span></span>
-              <span><span><mark>1 phút</mark> thay đổi tư duy cũ</span></span>
-              <span><span><mark>thuộc 50 từ</mark> mới 1 ngày</span></span>
+              <span><span>Gỡ tư duy<mark>học cũ</mark> ngay từ đầu</span></span>
+              <span><span><mark>Nhớ 50 từ</mark> mới 1 ngày</span></span>
               <span><span> Đánh bay<mark>nói ngắt ngứ</mark></span></span>
-              <span><span><mark>Tăng band</mark> trong 1 vận dụng</span></span>
+              <span><span><mark>Tăng band</mark> qua từng lần áp dụng</span></span>
               <span><span>Khắc phục <mark>bí ý, bí từ</mark></span></span>
             </span>
           </span>

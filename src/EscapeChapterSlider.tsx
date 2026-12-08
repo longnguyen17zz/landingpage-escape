@@ -101,7 +101,7 @@ export default function EscapeChapterSlider({ onConsult }: { onConsult: ConsultH
   return <section id="escape-chapters" className="wrap chapter-slider" aria-labelledby="chapter-title">
     <h2 id="chapter-title">
       Đừng nghe chúng tôi nói. Hãy{' '}
-      <span className="chapter-title-emphasis">kiểm chứng sáu nguyên tắc ESCAPE</span>.
+      <span className="chapter-title-emphasis">kiểm chứng 6 nguyên tắc ESCAPE</span>.
     </h2>
     <p className="chapter-instruction">Cuộn xuống để xem lần lượt sáu nguyên tắc và thử ngay từng ví dụ.</p>
     <ol className="chapter-stack" role="list">
