@@ -8,7 +8,7 @@ test('the production HTML renders six chapters in order and preserves the method
   assert.deepEqual([...html.matchAll(/<article class="chapter-slide" aria-labelledby="([^"]+)-title"/g)].map((match) => match[1]),
     ['essence', 'system', 'connect-vocabulary', 'articulate', 'push', 'expand'])
   assert.deepEqual([...html.matchAll(/class="chapter-anchor" id="([^"]+)-example"/g)].map((match) => match[1]),
-    ['essence', 'system', 'connect-vocabulary', 'connect-listening', 'articulate', 'push', 'expand'])
+    ['essence', 'system', 'connect-listening', 'connect-vocabulary', 'articulate', 'push', 'expand'])
   assert.match(html, /<html lang="vi">/)
   assert.match(html, /<h1[ >]/)
   assert.match(html, /id="consultation"/)
