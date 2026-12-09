@@ -270,3 +270,40 @@
 .student-story-list { display: grid; gap: clamp(28px, 5vw, 35px); }
 .student-story-list > article { width: 100%; }
 .student-story-list > article + article { padding-top: 22px; border-top: 1px solid #fff5; }
+.quy-method-intro {
+  margin-bottom: clamp(16px, 2.5vw, 28px);
+  padding: clamp(14px, 2vw, 22px);
+  border-inline-start: 4px solid #ffe184;
+  border-radius: 0 14px 14px 0;
+  background: #fff8f0;
+  color: #10264b;
+}
+.quy-method-intro h3 {
+  margin: 0 0 .6em;
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+}
+.quy-method-intro h3 span { color: #8d291e; }
+.quy-method-intro p { margin: 0; }
+.quy-method-intro .quy-connect-question { font-size: clamp(1.125rem, 1.7vw, 1.4rem); }
+.quy-method-intro p + p { margin-top: .35em; }
+.quy-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px clamp(12px, 2vw, 24px);
+}
+.quy-experience-cta {
+  color: #fff8f0;
+  font-size: clamp(1.05rem, 1.6vw, 1.45rem);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.quy-experience-cta:is(:hover, :focus-visible) { color: #ffe184; }
+@media (prefers-reduced-motion: no-preference) {
+  .quy-experience-cta:not(:hover, :focus-visible) { animation: quy-experience-pulse 2s ease-in-out infinite; }
+}
+@keyframes quy-experience-pulse {
+  0%, 100% { color: #fff8f0; text-shadow: none; }
+  45%, 60% { color: #ffe184; text-shadow: 0 0 10px #ffe18499; }
+}

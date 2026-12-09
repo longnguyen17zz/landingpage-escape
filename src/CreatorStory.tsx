@@ -1,12 +1,11 @@
-import portrait from './assets/teacher-phuc-speaking-cutout.png'
 import HeroPortrait from './HeroPortrait'
 import './creator-story.css'
 
 const highlights = [
-  'Thạc sĩ TESOL UK, hơn 12 năm làm chương trình Cambridge và IELTS',
-  'Đồng hành cùng hơn 10.000 học viên',
-  'Làm diễn giả tại hơn 20 trường và học viện đối tác',
-  'Chuyên gia chuẩn đoán khuyết điểm IELTS'
+  'Thạc sĩ nghiên cứu giảng dạy phương pháp học Tiếng Anh Anh Quốc và Thụy Sĩ',
+  'Thạc sĩ giáo dục của Anh Quốc - Thụy Sĩ',
+  'Diễn giả hàng đầu tại top trường Đại học và học viện tại Việt Nam',
+  'Giám đốc học thuật chương trình giáo dục Oxford tại nhiều trường quốc tế'
 ]
 
 export default function CreatorStory() {
@@ -14,17 +13,14 @@ export default function CreatorStory() {
     <div className="wrap creator-story-layout">
       <div className="creator-story-copy">
         <h2 id="creator-story-title">Cha đẻ của ESCAPE<em>– thầy Nguyễn Hữu Phúc</em></h2>
-        <HeroPortrait mobile />
         <ul>
           {highlights.map(item => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}
         </ul>
       </div>
-      <figure className="creator-story-visual">
-        <div className="creator-story-portrait">
-          <img src={portrait} alt="Ảnh minh họa thầy Phúc mặc vest xanh và cầm micro phát biểu" width={1312} height={1199} loading="lazy" decoding="async" />
-        </div>
-        <blockquote>Tiếng Anh không khó ở việc bạn biết bao nhiêu từ, mà ở cách bạn xâu chuỗi, nâng cấp tư duy và mở rộng dòng chảy ý tưởng.</blockquote>
-      </figure>
+      <div className="creator-story-visual">
+        <HeroPortrait />
+        <blockquote>Đừng học quá chăm chỉ hãy học một cách thông minh và đúng phương pháp.</blockquote>
+      </div>
     </div>
   </section>
 }

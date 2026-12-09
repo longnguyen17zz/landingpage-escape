@@ -9,7 +9,7 @@
   color: var(--escape-paper);
   text-align: left;
 }
-.course-roadmap-table :is(th, td) { padding: 12px 14px; }
+.course-roadmap-table :is(th, td) { padding: 12px 14px; vertical-align: top; }
 .course-roadmap-table thead { background: var(--escape-wine); color: #fff; }
 .course-roadmap-table tbody tr + tr { border-top: 1px solid #ffffff24; }
 .course-roadmap-table tbody th { color: inherit; }
@@ -18,11 +18,13 @@
 .course-roadmap-table td > span { display: none; }
 .course-roadmap-band strong { display: inline-block; padding: 2px 7px; border-radius: 5px; background: #fff0b8; white-space: nowrap; }
 .course-roadmap-hours { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; color: var(--muted); font-size: .82rem; }
-.course-roadmap-note { margin: 12px 0 0; color: var(--escape-paper); font-size: .8rem; }
 
 .course-roadmap-mobile { display: none; }
+.course-principles { margin: 0; padding-inline-start: 1.15em; }
+.course-principles li + li { margin-top: .3em; }
+.course-roadmap-mobile .course-principles li { border: 0; }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .course-roadmap { background: #101829; color: #fff8f0; }
   .course-roadmap h2 { max-width: 16ch; font-size: clamp(1.75rem, 7vw, 2.2rem); text-wrap: balance; }
   .course-roadmap-table { display: none; }
@@ -35,9 +37,10 @@
     gap: 2px 8px;
     padding: 10px 0 6px;
   }
-  .course-mobile-head strong { grid-column: 1 / -1; font-size: .94rem; }
+  .course-mobile-head strong { grid-column: 1 / -1; font-size: 1.2rem; color: #ff9d5c; letter-spacing: .01em; }
   .course-mobile-band { color: #ffe184; font-size: 1.12rem; font-weight: 800; }
   .course-mobile-total { color: #f1eae5; font-size: .88rem; font-weight: 650; }
-  .course-mobile-details { padding: 0 0 10px; color: #eee9e7; font-size: .83rem; }
-  .course-mobile-details p { margin: 0 0 4px; }
+  .course-mobile-details { padding: 0 0 10px; color: #eee9e7; font-size: .95rem; line-height: 1.5; }
+  .course-mobile-details p { margin: 0 0 10px; }
+  .course-mobile-details p > strong { font-size: 1.05rem; }
 }

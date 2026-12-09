@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useRef, type MouseEvent } from 'react'
 import { methods } from './methods'
 import Demo from './Demo'
 import './chapter-slider.css'
@@ -11,9 +11,8 @@ const portraits = import.meta.glob<string>('./assets/methods/*.webp', {
 })
 const chapterPrompts: Record<string, { question: string; invitation: string }> = {
   essence: { question: 'Tiếng Anh có đơn giản chỉ là công thức?', invitation: 'Cùng xem ESCAPE đã làm gì để thay đổi tư duy của bạn.' },
-  system: { question: 'Nghe được từng từ mà vẫn lỡ ý?', invitation: 'Vì chưa hiểu âm tiết rơi vào đâu, làm ngữ cảnh hiểu bị lỡ nhịp, ESCAPE đã làm gì.' },
+  system: { question: 'Nghe được vài từ mà vẫn chưa nắm ý chính?', invitation: 'Thử nhìn chủ đề để đoán ý cả đoạn trước. Khi nghe, bạn dùng dự đoán đó để kiểm tra rồi mới chú ý đến chi tiết.' },
   'connect-vocabulary': { question: 'Vừa học từ mới, quay đi đã quên?', invitation: 'Hãy học từ theo cách kể chuyện, các mảnh ghép từ sẽ ghép vào trí não.' },
-  'connect-listening': { question: 'Bài nghe vừa bắt đầu, bạn đã mất mạch?', invitation: 'Nhìn chủ đề trước và thử đoán cụm còn thiếu. Khi nghe thật, dùng dự đoán để kiểm tra.' },
   articulate: { question: 'Quên một từ giữa câu, nói tiếp thế nào?', invitation: 'Cùng xem ESCAPE đưa ra cho bạn hướng giải quyết như thế nào!' },
   push: { question: 'Làm lại bài nghe vẫn sai chỗ cũ?', invitation: 'Thử xem khi nào nên nghe lại, khi nào nên xin gợi ý đúng đoạn bạn đang vướng.' },
   expand: { question: 'Nói được một câu rồi hết ý?', invitation: 'Bài viết của bạn ngắn tũn không phải do bạn bí ý mà do bạn chưa biết cách triển khai mở rộng.' },
@@ -25,9 +24,8 @@ function ChapterSection({ id, index, onConsult }: {
   id: typeof chapters[number]; index: number; onConsult: ConsultHandler
 }) {
   const article = useRef<HTMLElement>(null)
-  const connect = id === 'connect-vocabulary'
-  const [listening, setListening] = useState(false)
-  const method = copy[connect && listening ? 'connect-listening' : id]
+  const method = copy[id]
+  const demoId = id === 'system' ? 'connect-listening' : method.id
   const prompt = chapterPrompts[method.id]
   const invitationEnd = prompt.invitation.lastIndexOf(' ') + 1
   const portrait = portraits['./assets/methods/' + method.id + '.webp']
@@ -46,28 +44,6 @@ function ChapterSection({ id, index, onConsult }: {
     return () => observer.disconnect()
   }, [])
 
-  useEffect(() => {
-    if (!connect) return
-    function syncBranch() {
-      const anchor = location.hash
-      if (anchor === '#connect-listening' || anchor === '#connect-listening-example') setListening(true)
-      if (anchor === '#connect-vocabulary' || anchor === '#connect-vocabulary-example') setListening(false)
-    }
-
-    function repeatLink(event: globalThis.MouseEvent) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-      if (event.target instanceof Element && event.target.closest('a')?.getAttribute('href') === location.hash) syncBranch()
-    }
-
-    syncBranch()
-    window.addEventListener('hashchange', syncBranch)
-    document.addEventListener('click', repeatLink)
-    return () => {
-      window.removeEventListener('hashchange', syncBranch)
-      document.removeEventListener('click', repeatLink)
-    }
-  }, [connect])
-
   return <article ref={article} className="chapter-slide" aria-labelledby={id + '-title'}>
     <div className="chapter-copy">
       <div className="chapter-kicker">
@@ -85,13 +61,9 @@ function ChapterSection({ id, index, onConsult }: {
     </div>
     {portrait && <img className="chapter-portrait" src={portrait} alt="" width={600} height={600} loading="lazy" decoding="async" />}
     <div className="chapter-lab">
-      {connect && <div className="chapter-choices chapter-subnav" role="group" aria-label="Chọn nhánh Connect">
-        <button type="button" aria-pressed={!listening} onClick={() => setListening(false)}>Từ kết nối</button>
-        <button type="button" aria-pressed={listening} onClick={() => setListening(true)}>Nghe kết nối</button>
-      </div>}
-      <Demo key={method.id} id={method.id} compact />
+      <Demo id={demoId} compact />
       <div className="chapter-links">
-        <a className="button" href={'?source=' + method.id + '#consultation'} onClick={event => onConsult(event, method.id)}>Đăng ký tư vấn</a>
+        <a className="button" href={'?source=' + method.id + '#consultation'} onClick={event => onConsult(event, method.id)}>Nhận phương pháp học</a>
       </div>
     </div>
   </article>
@@ -108,8 +80,8 @@ export default function EscapeChapterSlider({ onConsult }: { onConsult: ConsultH
       {chapters.map((id, index) => <li key={id} role="listitem">
         <span className="chapter-anchor" id={id} />
         <span className="chapter-anchor" id={id + '-example'} />
-        {id === 'system' && <span className="chapter-anchor" id="try-system" />}
-        {id === 'connect-vocabulary' && <>
+        {id === 'system' && <>
+          <span className="chapter-anchor" id="try-system" />
           <span className="chapter-anchor" id="connect-listening" />
           <span className="chapter-anchor" id="connect-listening-example" />
         </>}

@@ -35,7 +35,7 @@ export const methods: Method[] = [
     note: 'Quy trình và ví dụ minh họa đề xuất, chờ thầy duyệt.',
   },
   {
-    id: 'system', letter: 'S', name: 'System', subtitle: 'Nghe hệ ngôn ngữ',
+    id: 'system', letter: 'S', name: 'System', subtitle: 'Nghe kết nối',
     pain: 'Nghe từng chữ, bỏ lỡ một từ thì mất ý. Khi nói, khó nhấn đúng từ.',
     cause: 'Khác biệt về trọng âm, ngữ điệu và cách nhận diện âm.',
     solution: 'Ở tầng câu, nhận diện từ khóa và ngữ điệu qua cường độ, cao độ, trường độ hoặc ngắt nhịp. Cử chỉ có thể đi kèm. Ở tầng từ, luyện nhận diện phụ âm, đặc biệt là phụ âm cuối.',

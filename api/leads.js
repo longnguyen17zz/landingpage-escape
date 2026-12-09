@@ -75,6 +75,15 @@ async function retryPending() {
   return response(synced ? 200 : 503, synced)
 }
 
+async function recentActivity() {
+  const since = encodeURIComponent(new Date(Date.now() - 86400000).toISOString())
+  const rows = await database('?select=created_at&created_at=gte.' + since + '&order=created_at.desc&limit=20')
+  const minutes = rows.map(row => Math.floor(Date.parse(row.created_at) / 60000)).filter(Number.isFinite)
+  return Response.json({ minutes: [...new Set(minutes)] }, {
+    headers: { 'Cache-Control': 'public, max-age=60' },
+  })
+}
+
 async function submit(request) {
   if (request.headers.get('origin') && request.headers.get('origin') !== new URL(request.url).origin) return response(403, false)
   const requestId = request.headers.get('idempotency-key')
@@ -105,6 +114,7 @@ export default {
     try {
       if (request.method === 'POST') return await submit(request)
       if (request.method === 'GET') {
+        if (new URL(request.url).searchParams.get('view') === 'recent-activity') return await recentActivity()
         const secret = process.env.CRON_SECRET
         if (!secret || request.headers.get('authorization') !== 'Bearer ' + secret) return response(401, false)
         return await retryPending()

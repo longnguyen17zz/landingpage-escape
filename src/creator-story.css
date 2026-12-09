@@ -36,31 +36,18 @@
 .creator-story-copy li > span[aria-hidden="true"] { display: grid; place-items: center; flex: 0 0 21px; height: 21px; border-radius: 50%; background: #ffd970; color: #151418; font-size: .8rem; }
 .creator-story-copy a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; text-underline-offset: 4px; }
 .creator-story-visual { display: grid; justify-items: center; margin: 0; }
-.creator-story-portrait {
-  position: relative;
-  isolation: isolate;
-  width: min(100%, 405px);
+.creator-story .hero-portrait.hero-portrait-solo {
+  width: min(100%, 560px);
+  top: 0;
 }
-.creator-story-portrait::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 10% 7% 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 25%, #ffe477, #ffc638 70%);
-  box-shadow: 0 9px 28px #d4931b26;
-}
-.creator-story-portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-  mask-image: linear-gradient(#000 89%, transparent 100%);
+.creator-story .hero-portrait::before {
+  background: radial-gradient(ellipse, #ffdc784a, transparent 70%);
 }
 .creator-story-visual blockquote {
   position: relative;
   width: min(100%, 338px);
   padding: 16px 18px;
-  margin: -22px 0 0;
+  margin: 2px 0 0;
   border-radius: 17px;
   background: #fff;
   box-shadow: 0 13px 27px #142d5220;
@@ -72,9 +59,7 @@
 .creator-story-visual blockquote::after { content: "”"; }
 @media (max-width: 760px) {
   .creator-story-layout { grid-template-columns: minmax(0, 1fr); }
-  .creator-story-portrait { width: min(85%, 330px); }
 }
-.hero-portrait.hero-portrait-mobile { display: none; }
 @media (max-width: 600px) {
   .creator-story { position: relative; padding-top: 16px; }
   .creator-story::before {
@@ -86,9 +71,6 @@
     background: #fff;
     pointer-events: none;
   }
-  .hero-portrait.hero-portrait-desktop, .creator-story .creator-story-visual { display: none; }
-  .creator-story .hero-portrait.hero-portrait-mobile { display: grid; margin: 12px auto 14px; }
-  .creator-story .hero-portrait-mobile::before {
-    background: radial-gradient(ellipse, #ffdc784a, transparent 70%);
-  }
+  .creator-story-visual blockquote { display: none; }
+  .creator-story .hero-portrait.hero-portrait-solo { width: min(100%, 390px); }
 }

@@ -29,7 +29,15 @@ export interface StudentJourney {
   solutionImage?: string
   solutionImageLabel?: string
   steps: [string, string, string]
-  method: { href: string; name: string; invitation: string }
+  method: {
+    href: string
+    name: string
+    subtitle: string
+    question: string
+    explanation: string
+    invitation: string
+    experience?: { name: string; href: string }
+  }
 }
 
 function JourneyImage({ journey, step }: { journey: StudentJourney; step: number }) {
@@ -80,13 +88,24 @@ function StoryTimeline({ journey }: { journey: StudentJourney }) {
 }
 
 export default function QuyStory({ id, journey }: { id: string; journey: StudentJourney }) {
+  const { experience } = journey.method
   return (
     <article id={id} className="quy-story" aria-label={`Hành trình của ${journey.name}`}>
+      <div className="quy-method-intro">
+        <h3>{journey.method.name} <span>· {journey.method.subtitle}</span></h3>
+        <p className={journey.method.name === 'Connect' ? 'quy-connect-question' : undefined}><strong>{journey.method.question}</strong></p>
+        <p>{journey.method.explanation}</p>
+      </div>
       <header className="quy-profile">
         {journey.photo && <img src={journey.photo} alt="" width={52} height={52} loading="lazy" />}
         <div><strong>{journey.name}</strong><small>{journey.school}</small></div>
       </header>
-      <h3 className="quy-title">{journey.titleAccent && <><span className="quy-title-score">{journey.titleAccent}</span>{' '}</>}{journey.title}</h3>
+      <div className="quy-title-row">
+        <h3 className="quy-title">{journey.titleAccent && <><span className="quy-title-score">{journey.titleAccent}</span>{' '}</>}{journey.title}</h3>
+        {experience && <a className="quy-experience-cta" href={experience.href}>
+          Thử ngay phương pháp {experience.name} <span aria-hidden="true">→</span>
+        </a>}
+      </div>
       {journey.intro && <p className="quy-intro">{journey.intro}</p>}
       <StoryTimeline journey={journey} />
       <a className="quy-compact-method quy-timeline-link" href={journey.method.href}>

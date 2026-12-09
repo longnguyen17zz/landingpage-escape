@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <path id="ridge" d="M-18 112C36 70 100 78 128 40c34-47 67-62 104-40 38 23 0 62 38 78 32 13 59-26 103-14 53 15 29 60-8 77-44 21-77 6-93 39-16 33 9 69-27 90-45 26-78-42-111-18-29 21 2 65-42 76-34 9-57-26-99 3"/>
+    <path id="island" d="M38 69C17 38 51 22 86 31c38 10 52-24 88-18 39 7 14 44 40 63 21 16 60 13 62 41 3 40-70 24-86 53-15 29 1 52-35 60-37 8-47-39-75-32-35 8-53-21-33-45 17-20 6-61-9-84Z"/>
+    <path id="loop" d="M0 26c12-29 40-33 57-14 17 19 41 5 50 27 9 24-26 31-41 24C45 53 24 86 8 67-1 56-6 43 0 26Z"/>
+  </defs>
+  <g stroke="#ff907c" stroke-width="1.6" opacity=".62">
+    <use href="#ridge" transform="translate(-36 3)"/>
+    <use href="#ridge" transform="translate(15 -41) scale(.9)" stroke-dasharray="2 4" opacity=".7"/>
+    <use href="#ridge" transform="translate(974 527) rotate(180) scale(.98)"/>
+    <use href="#ridge" transform="translate(927 574) rotate(180) scale(.9)" stroke-dasharray="2 4"/>
+    <use href="#island" transform="translate(459 -63) rotate(12 140 120)"/>
+    <use href="#island" transform="translate(491 -43) scale(.79)" stroke-dasharray="2 4"/>
+    <use href="#island" transform="translate(172 351) rotate(-17 140 120)"/>
+    <use href="#island" transform="translate(201 362) rotate(-17 140 120) scale(.84)" stroke-dasharray="2 4"/>
+    <use href="#island" transform="translate(760 -92) scale(.85)"/>
+    <use href="#loop" transform="translate(383 254) rotate(-21) scale(.78)"/>
+    <use href="#loop" transform="translate(560 468) rotate(26) scale(.68)"/>
+    <use href="#loop" transform="translate(63 374) rotate(64) scale(.55)"/>
+    <use href="#loop" transform="translate(752 150) rotate(38) scale(.56)"/>
+  </g>
+</svg>

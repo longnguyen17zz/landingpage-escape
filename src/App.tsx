@@ -9,7 +9,6 @@ import StudentResults from './StudentResults'
 import CourseRoadmap from './CourseRoadmap'
 import EscapeChapterSlider from './EscapeChapterSlider'
 import { privacyUrl } from './lead'
-import HeroPortrait from './HeroPortrait'
 import CreatorStory from './CreatorStory'
 import './styles.css'
 import './campaign.css'
@@ -21,8 +20,8 @@ const navigation = [
 
 const principles = [
   ['E', 'Essence', 'Ngữ pháp hiểu bản chất', 'essence'],
-  ['S', 'System', 'Nghe hệ ngôn ngữ', 'system'],
-  ['C', 'Connect', 'Kết nối ngôn ngữ', 'connect-vocabulary'],
+  ['S', 'System', 'Nghe kết nối', 'system'],
+  ['C', 'Connect', 'Từ kết nối', 'connect-vocabulary'],
   ['A', 'Articulate', 'Nói giải thích', 'articulate'],
   ['P', 'Push', 'Nghe ép, đọc ép', 'push'],
   ['E', 'Expand', 'Phát triển ý', 'expand'],
@@ -64,18 +63,33 @@ function Hero() {
     if (!root) return
     const letters = [...root.querySelectorAll('.hero-word-letter')]
     const labels = [...root.querySelectorAll('.hero-neuron-labels > span')]
+    const pill = root.querySelector('.hero-word')
+    const sideLayout = window.matchMedia('(min-width: 901px)')
 
     function connectLetters() {
-      if (!root) return
+      if (!root || !pill) return
       const bounds = root.getBoundingClientRect()
+      const pillBounds = pill.getBoundingClientRect()
       setNeuronLines(letters.map((letter, index) => {
         const glyph = letter.getBoundingClientRect()
         const label = labels[index].getBoundingClientRect()
         const above = index < 3
-        const startX = label.left + label.width / 2 - bounds.left
-        const startY = (above ? label.bottom : label.top) - bounds.top
         const x = glyph.left + glyph.width / 2 - bounds.left
         const y = glyph.top + glyph.height * (above ? .18 : .81) - bounds.top
+        if (sideLayout.matches) {
+          const left = index < 2 || index === 3
+          const startX = (left ? label.right : label.left) - bounds.left
+          const startY = label.top + label.height / 2 - bounds.top
+          const direction = left ? 1 : -1
+          const clearance = [15, 1, 8, 8, 16, 2][index]
+          const approachY = (above ? pillBounds.top - clearance : pillBounds.bottom + clearance) - bounds.top
+          const approachX = (left ? pillBounds.left : pillBounds.right) - bounds.left - direction * 16
+          const bendX = (startX + approachX) / 2
+          const path = `M${startX} ${startY} C${bendX} ${startY} ${bendX} ${approachY} ${approachX} ${approachY} S${x} ${approachY} ${x} ${y}`
+          return { path, x, y }
+        }
+        const startX = label.left + label.width / 2 - bounds.left
+        const startY = (above ? label.bottom : label.top) - bounds.top
         const bend = startY + (y - startY) * .55
         return { path: `M${startX} ${startY} C${startX} ${bend} ${x} ${bend} ${x} ${y}`, x, y }
       }))
@@ -83,41 +97,90 @@ function Hero() {
 
     const observer = new ResizeObserver(connectLetters)
     for (const element of [root, ...letters, ...labels]) observer.observe(element)
-    return () => observer.disconnect()
+    sideLayout.addEventListener('change', connectLetters)
+    return () => {
+      observer.disconnect()
+      sideLayout.removeEventListener('change', connectLetters)
+    }
   }, [])
 
   return <section className="hero campaign-hero" id="hero">
-    <div className="wrap hero-grid">
-      <div className="hero-copy">
-        <p className="campaign-hook">Nguyên tắc ESCAPE: Phương thuốc <mark>"đặc trị"</mark> những căn bệnh IELTS</p>
-        <h1 aria-label="ESCAPE — Deep Processing Method"><span className="hero-brand-lockup" ref={lockup}><span className="hero-word"><span className="hero-word-letters">{Array.from('ESCAPE', (letter, index) => <span className="hero-word-letter" key={index}>{letter}</span>)}</span></span>
-          <span className="hero-neuron-network" aria-hidden="true">
-            <svg focusable="false">
-              {neuronLines.map(({ path, x, y }, index) => <g key={index}><path d={path} /><circle cx={x} cy={y} r="2.5" /></g>)}
-            </svg>
-            <span className="hero-neuron-labels">
-              <span><span><mark>20 giờ</mark> làm chủ ngữ pháp IELTS</span></span>
-              <span><span>Gỡ tư duy<mark>học cũ</mark> ngay từ đầu</span></span>
-              <span><span><mark>Nhớ 50 từ</mark> mới 1 ngày</span></span>
-              <span><span> Đánh bay<mark>nói ngắt ngứ</mark></span></span>
-              <span><span><mark>Tăng band</mark> qua từng lần áp dụng</span></span>
-              <span><span>Khắc phục <mark>bí ý, bí từ</mark></span></span>
+    <div className="wrap campaign-intro">
+      <svg className="campaign-title-effects" aria-hidden="true" width="0" height="0">
+        <defs>
+          <filter id="campaign-title-outline" x="-25%" y="-35%" width="150%" height="180%" colorInterpolationFilters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="13 18" />
+            <feGaussianBlur stdDeviation="5" />
+            <feComponentTransfer result="outer">
+              <feFuncA type="linear" slope="14" intercept="-6.3" />
+            </feComponentTransfer>
+            <feFlood floodColor="#ffda78" />
+            <feComposite in2="outer" operator="in" result="gold" />
+            <feMorphology in="SourceAlpha" operator="dilate" radius="10 15" />
+            <feGaussianBlur stdDeviation="5" />
+            <feComponentTransfer result="inner">
+              <feFuncA type="linear" slope="14" intercept="-6.3" />
+            </feComponentTransfer>
+            <feFlood floodColor="#142e51" />
+            <feComposite in2="inner" operator="in" result="navy" />
+            <feMerge><feMergeNode in="gold" /><feMergeNode in="navy" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+      </svg>
+      <p className="campaign-hook">Phương pháp <span className="campaign-hook-brand">ESCAPE</span> đặc trị triệt để những căn <mark>"bệnh"</mark> IELTS và học mãi không giỏi Tiếng Anh</p>
+    </div>
+    <div className="campaign-method-panel">
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <h1 aria-label="ESCAPE — Deep Processing Method">
+            <span className="hero-subtitle">Deep Processing Method</span>
+            <span className="hero-method-tagline">Hệ thống học tiếng Anh đột phá – ESCAPE</span>
+            <span className="hero-brand-lockup" ref={lockup}><span className="hero-word"><span className="hero-word-letters">{Array.from('ESCAPE', (letter, index) => <span className="hero-word-letter" key={index}>{letter}</span>)}</span></span>
+            <span className="hero-neuron-network" aria-hidden="true">
+              <svg focusable="false">
+                {neuronLines.map(({ path, x, y }, index) => <g key={index}><path d={path} /><circle cx={x} cy={y} r="2.5" /></g>)}
+              </svg>
+              <span className="hero-neuron-labels">
+                <span><span><mark>20 giờ</mark> làm chủ hệ thống ngữ pháp IELTS</span></span>
+                <span><span><mark>1 phút</mark> giải thích tại sao bạn không thể học được Tiếng Anh</span></span>
+                <span><span><mark>Nhớ 50 từ</mark> mới 1 ngày</span></span>
+                <span><span>Đặc trị <mark>"bệnh"</mark> nói ngắt ngứ, không trôi chảy</span></span>
+                <span><span>Tăng <mark>1 band</mark> nghe/đọc trong 1 tuần</span></span>
+                <span><span>Phát triển <mark>80 ý</mark> trong vòng 10 phút</span></span>
+              </span>
             </span>
-          </span>
-        </span><span className="hero-subtitle">Deep Processing Method</span></h1>
-        {/* <p className="campaign-pitch">Tìm hiểu sáu nguyên tắc ESCAPE và đăng ký tư vấn lộ trình học phù hợp với bạn.</p> */}
+            </span>
+          </h1>
+        </div>
       </div>
-      <HeroPortrait />
+      <div className="wrap campaign-actions">
+        <div className="campaign-cta-ripple">
+          <a className="button campaign-primary" href="#consultation">Nhận thông tin tài liệu, phương pháp học và tư vấn</a>
+        </div>
+      </div>
     </div>
-    <nav className="wrap campaign-index" aria-label="Sáu nguyên tắc ESCAPE">
-      {principles.map(([letter, name, subtitle, id]) => <a key={id} href={'#' + id}>
-        <strong><span aria-hidden="true">{letter}</span>{name}</strong>
-        <small className="campaign-index-note">{subtitle}</small>
-      </a>)}
-    </nav>
-    <div className="wrap campaign-actions">
-      <a className="button campaign-primary" href="#consultation">Đăng ký tư vấn</a>
+  </section>
+}
+
+function WhyEscape() {
+  return <section className="why wrap section-pad" id="why-escape" aria-labelledby="why-escape-title">
+    <div className="overview-copy">
+      <h2 id="why-escape-title"><em>ESCAPE</em> là gì?</h2>
+      <p className="intro">ESCAPE là bộ sáu nguyên tắc dùng cho người Việt giúp bạn nhận ra điểm yếu của mình đang ở đâu và chọn cách luyện phù hợp, từ hiểu cấu trúc đến nghe lấy ý chính và phát triển ý.</p>
     </div>
+    <div className="philosophy">
+      <h3 className="brush-label">Triết lý</h3>
+      <p>Học sâu – Kết nối<br />Vận dụng – Bứt phá</p>
+    </div>
+    <div className="overview-principles">
+      <h3 className="brush-label"><span>6</span> nguyên tắc thành phần</h3>
+      <div className="principle-grid">
+        {principles.map(([letter, name, subtitle, id]) => <a className="principle" href={'#' + id} key={id}>
+          <span aria-hidden="true">{letter}</span><strong>{name}</strong><small>{subtitle}</small>
+        </a>)}
+      </div>
+    </div>
+
   </section>
 }
 
@@ -152,7 +215,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', sync)
   }, [])
   return <><a href="#main" className="skip">Đến nội dung chính</a><Header /><main id="main">
-    <Hero /><CreatorStory /><StudentStories /><EscapeChapterSlider onConsult={consultForMethod} /><StudentResults />
+    <Hero /><WhyEscape /><CreatorStory /><StudentStories /><EscapeChapterSlider onConsult={consultForMethod} /><StudentResults />
     <CourseRoadmap /><FAQ /><Consultation source={source} />
     <ContactLinks />
     {import.meta.env.DEV && <ConsultationToastPreview />}

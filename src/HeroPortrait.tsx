@@ -166,14 +166,13 @@ function OrbitLayer({ layer }: { layer: Layer }) {
   )
 }
 
-export default function HeroPortrait({ mobile = false }: { mobile?: boolean }) {
+export default function HeroPortrait() {
   const portrait = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const container = portrait.current
     if (!container) return
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const phone = window.matchMedia('(max-width: 600px)')
     const layers = ['front', 'back'] as const
     const nodes = layers.map(layer => Array.from(container.querySelectorAll<SVGTextElement>('.hero-gyroscope-' + layer + ' [data-orbit-word]')))
     const phases = orbits.map(orbit => orbit.start)
@@ -211,7 +210,7 @@ export default function HeroPortrait({ mobile = false }: { mobile?: boolean }) {
     function syncMotion() {
       cancelAnimationFrame(frame)
       lastTime = undefined
-      if (!motion.matches && phone.matches === mobile) frame = requestAnimationFrame(draw)
+      if (!motion.matches) frame = requestAnimationFrame(draw)
     }
 
     const enter = (event: PointerEvent) => { if (event.pointerType === 'mouse') hovered = true }
@@ -219,21 +218,19 @@ export default function HeroPortrait({ mobile = false }: { mobile?: boolean }) {
     container.addEventListener('pointerenter', enter)
     container.addEventListener('pointerleave', leave)
     motion.addEventListener('change', syncMotion)
-    phone.addEventListener('change', syncMotion)
     syncMotion()
     return () => {
       cancelAnimationFrame(frame)
       container.removeEventListener('pointerenter', enter)
       container.removeEventListener('pointerleave', leave)
       motion.removeEventListener('change', syncMotion)
-      phone.removeEventListener('change', syncMotion)
     }
-  }, [mobile])
+  }, [])
 
   return (
-    <figure className={'hero-portrait hero-portrait-solo ' + (mobile ? 'hero-portrait-mobile' : 'hero-portrait-desktop')} ref={portrait}>
+    <figure className="hero-portrait hero-portrait-solo" ref={portrait}>
       <OrbitLayer layer="back" />
-      <img src={phuc} alt="Thầy Phúc trong áo vest xanh navy" width={1087} height={1447} fetchPriority="high" />
+      <img src={phuc} alt="Thầy Phúc trong áo vest xanh navy" width={1087} height={1447} loading="lazy" decoding="async" />
       <OrbitLayer layer="front" />
       <figcaption className="hero-portrait-labels">
         <span>Thầy Phúc</span>
