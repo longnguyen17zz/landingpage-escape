@@ -286,6 +286,18 @@
 .quy-method-intro p { margin: 0; }
 .quy-method-intro .quy-connect-question { font-size: clamp(1.125rem, 1.7vw, 1.4rem); }
 .quy-method-intro p + p { margin-top: .35em; }
+.quy-method-intro:has(+ .quy-story-jump) { margin-bottom: 0; }
+.quy-story-jump {
+  display: inline-block;
+  margin-block: 10px 14px;
+  color: #ffe184;
+  font-size: .95rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.quy-story-jump:is(:hover, :focus-visible) { color: #fff8f0; }
+.quy-story .quy-profile[id] { scroll-margin-top: 100px; }
 .quy-title-row {
   display: flex;
   flex-wrap: wrap;

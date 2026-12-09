@@ -96,7 +96,10 @@ export default function QuyStory({ id, journey }: { id: string; journey: Student
         <p className={journey.method.name === 'Connect' ? 'quy-connect-question' : undefined}><strong>{journey.method.question}</strong></p>
         <p>{journey.method.explanation}</p>
       </div>
-      <header className="quy-profile">
+      <a className="quy-story-jump" href={`#${id}-profile`}>
+        Xem {journey.name} áp dụng {journey.method.name} <span aria-hidden="true">↓</span>
+      </a>
+      <header id={`${id}-profile`} className="quy-profile">
         {journey.photo && <img src={journey.photo} alt="" width={52} height={52} loading="lazy" />}
         <div><strong>{journey.name}</strong><small>{journey.school}</small></div>
       </header>
