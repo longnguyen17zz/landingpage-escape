@@ -39,6 +39,7 @@ export interface StudentJourney {
     explanation: string
     invitation: string
     experience?: { name: string; href: string }
+    clip?: { youtubeId: string; caption: string }
   }
 }
 
@@ -89,6 +90,11 @@ function StoryTimeline({ journey }: { journey: StudentJourney }) {
   </ol>
 }
 
+function highlightQuoted(text: string) {
+  return text.split(/("[^"]+"|“[^”]+”)/).map((part, index) =>
+    index % 2 ? <mark className="quy-quoted" key={index}>{part}</mark> : part)
+}
+
 export default function QuyStory({ id, journey }: { id: string; journey: StudentJourney }) {
   const { experience } = journey.method
   return (
@@ -99,9 +105,13 @@ export default function QuyStory({ id, journey }: { id: string; journey: Student
           <span className="quy-method-name">{journey.method.name}</span>{' '}
           <span className="quy-method-subtitle">{journey.method.subtitle}</span>
         </h3>
-        <p><strong>{journey.method.question}</strong></p>
-        {journey.method.note && <p>{journey.method.note}</p>}
-        <p>{journey.method.explanation}</p>
+        <p><strong>{highlightQuoted(journey.method.question)}</strong></p>
+        {journey.method.note && <p>{highlightQuoted(journey.method.note)}</p>}
+        {journey.method.clip && <figure className="quy-clip">
+          <iframe src={`https://www.youtube-nocookie.com/embed/${journey.method.clip.youtubeId}?playsinline=1&rel=0`} title={journey.method.clip.caption} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+          <figcaption>{journey.method.clip.caption}</figcaption>
+        </figure>}
+        <p>{highlightQuoted(journey.method.explanation)}</p>
         {journey.method.caveat && <p className="quy-method-caveat"><em>{journey.method.caveat}</em></p>}
         {experience && <a className="quy-experience-cta" href={experience.href}>
           Thử ngay phương pháp {experience.name} một trong các vận dụng của {journey.method.name.toUpperCase()} <span aria-hidden="true">→</span>

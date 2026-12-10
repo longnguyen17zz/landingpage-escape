@@ -310,6 +310,10 @@
 .quy-method-name { text-transform: uppercase; }
 .quy-method-subtitle { color: #b52a1c; font-size: .82em; font-weight: 500; }
 .quy-method-intro p { margin: 0; }
+.quy-clip { max-width: 640px; margin: 14px auto; }
+.quy-clip iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+.quy-clip figcaption { margin-top: 6px; color: #5b6b85; font-size: .85rem; text-align: center; }
+.quy-method-intro .quy-quoted { padding-inline: .12em; border-radius: 4px; background: #ffe184; color: #8f1f14; font-weight: 800; }
 .quy-method-intro h3 + p { font-size: 1.3rem; line-height: 1.45; }
 .quy-method-intro p + p { margin-top: .35em; }
 .quy-method-intro:has(+ .quy-story-jump) { margin-bottom: 0; }
