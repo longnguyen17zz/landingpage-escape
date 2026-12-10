@@ -279,10 +279,25 @@
   color: #10264b;
 }
 .quy-method-intro h3 {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: .6em;
   margin: 0 0 .6em;
   font-size: clamp(1.05rem, 2vw, 1.5rem);
+  line-height: 1.3;
 }
-.quy-method-intro h3 span { color: #8d291e; }
+.quy-method-letter {
+  grid-row: span 2;
+  min-width: .85em;
+  color: #b52a1c;
+  font-size: 2.3em;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+}
+.quy-method-name { text-transform: uppercase; }
+.quy-method-subtitle { color: #b52a1c; font-weight: 500; }
 .quy-method-intro p { margin: 0; }
 .quy-method-intro .quy-connect-question { font-size: clamp(1.125rem, 1.7vw, 1.4rem); }
 .quy-method-intro p + p { margin-top: .35em; }

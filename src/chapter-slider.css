@@ -97,7 +97,7 @@
 .chapter-kicker { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
 .chapter-kicker > span { font: 400 clamp(2.7rem, 6vw, 5rem)/1 var(--display-font); transform: rotate(-8deg); }
 .chapter-kicker h3 { font-size: clamp(1.55rem, 3vw, 2.7rem); line-height: 1; margin: 0; }
-.chapter-kicker p { margin: 5px 0 0; font-weight: 650; }
+.chapter-kicker p { margin: 0 0 8px; font-size: clamp(1.2rem, 1.6vw, 1.5rem); font-weight: 650; line-height: 1.35; }
 .chapter-lab {
   align-self: safe center;
   min-width: 0;
@@ -120,7 +120,7 @@
   color: #285e50;
   animation: chapter-rise .32s ease-out both;
 }
-.chapter-solution { color: #314866; margin-bottom: 6px; }
+.chapter-solution { color: #314866; margin-bottom: 6px; font-size: clamp(1.2rem, 1.5vw, 1.4rem); }
 .chapter-invitation-end { white-space: nowrap; }
 .chapter-pointing-hand {
   display: inline-block;
@@ -278,10 +278,10 @@
   .chapter-slide { grid-template-columns: minmax(0, 1fr); }
   .chapter-kicker { margin-bottom: 12px; }
   .chapter-kicker h3 { font-size: clamp(1.18rem, 5.25vw, 1.35rem); line-height: 1.16; }
-  .chapter-kicker p { margin-top: 4px; font-size: .83rem; line-height: 1.4; }
+  .chapter-kicker p { margin-bottom: 6px; font-size: 1rem; line-height: 1.4; }
   .chapter-copy .chapter-solution {
     margin: 0 0 10px;
-    font-size: .9rem;
+    font-size: 1.05rem;
     line-height: 1.5;
   }
   .chapter-lab .chapter-system { font-size: .9rem; gap: 8px; }
@@ -297,4 +297,13 @@
   .chapter-stress-wave i { max-height: 17px; }
   .chapter-portrait { width: min(55%, 150px); margin-block: -8px -12px; }
   .chapter-lab { padding-inline: 0; }
+}
+@media (min-width: 521px) {
+  .chapter-slide .chapter-lab { font-size: clamp(1.15rem, 1.4vw, 1.3rem); }
+  .chapter-lab button, .chapter-lab .chapter-links .button { font-size: 1.1rem; }
+  .chapter-lab .expand-map-child button { font-size: 1rem; }
+  .chapter-lab .chapter-essence-meaning, .chapter-lab .chapter-experience-link { font-size: 1em; }
+  .chapter-lab .escape-demo h3 { font-size: 1.25em; }
+  .chapter-lab .escape-demo small { font-size: .9em; }
+  .chapter-lab .chapter-sentence { font-size: clamp(1.35rem, 2.1vw, 1.9rem); }
 }

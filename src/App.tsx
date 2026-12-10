@@ -6,6 +6,7 @@ import ContactLinks from './ContactLinks'
 import ConsultationToastPreview from './ConsultationToastPreview'
 import StudentStories from './StudentStories'
 import StudentResults from './StudentResults'
+import AcademicPerspectives from './AcademicPerspectives'
 import CourseRoadmap from './CourseRoadmap'
 import EscapeChapterSlider from './EscapeChapterSlider'
 import { privacyUrl } from './lead'
@@ -215,7 +216,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', sync)
   }, [])
   return <><a href="#main" className="skip">Đến nội dung chính</a><Header /><main id="main">
-    <Hero /><WhyEscape /><CreatorStory /><StudentStories /><EscapeChapterSlider onConsult={consultForMethod} /><StudentResults />
+    <Hero /><WhyEscape /><CreatorStory /><StudentStories /><EscapeChapterSlider onConsult={consultForMethod} /><StudentResults /><AcademicPerspectives />
     <CourseRoadmap /><FAQ /><Consultation source={source} />
     <ContactLinks />
     {import.meta.env.DEV && <ConsultationToastPreview />}

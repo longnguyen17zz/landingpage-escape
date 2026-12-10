@@ -92,7 +92,11 @@ export default function QuyStory({ id, journey }: { id: string; journey: Student
   return (
     <article id={id} className="quy-story" aria-label={`Hành trình của ${journey.name}`}>
       <div className="quy-method-intro">
-        <h3>{journey.method.name} <span>· {journey.method.subtitle}</span></h3>
+        <h3>
+          <span className="quy-method-letter" aria-hidden="true">{journey.method.name[0]}</span>
+          <span className="quy-method-name">{journey.method.name}</span>{' '}
+          <span className="quy-method-subtitle">{journey.method.subtitle}</span>
+        </h3>
         <p className={journey.method.name === 'Connect' ? 'quy-connect-question' : undefined}><strong>{journey.method.question}</strong></p>
         <p>{journey.method.explanation}</p>
       </div>

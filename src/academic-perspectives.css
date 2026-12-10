@@ -1,0 +1,31 @@
+.academic-perspectives { padding-block: clamp(40px, 6vw, 80px); background: #fbf7ee; color: #132a46; }
+.academic-heading { max-width: 860px; margin: 0 auto clamp(22px, 3vw, 36px); text-align: center; }
+.academic-eyebrow { color: #8a6a24; font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.academic-heading h2 { margin-bottom: 14px; font: 400 clamp(1.9rem, 4.6vw, 3.3rem)/1.25 var(--display-font); }
+.academic-heading h2 em { display: block; color: #a51d24; font-style: normal; }
+.academic-heading > p:last-child { margin: 0; color: #465773; font-size: 1.05rem; }
+.academic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.academic-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e5d3a8; border-radius: 14px; background: #fff; }
+.academic-photo { position: relative; display: grid; place-content: center; justify-items: center; gap: 8px; aspect-ratio: 1; background: #142a47; color: #e8c980; }
+.academic-photo svg { width: 38px; height: 38px; }
+.academic-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.academic-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(12px, 1.6vw, 22px); }
+.academic-angle { margin-bottom: 8px; color: #8a6a24; font-size: .8rem; font-weight: 700; text-transform: uppercase; }
+.academic-body h3 { align-self: stretch; margin: 0; padding-bottom: 16px; border-bottom: 1px solid #d8d5cd; font-size: 1.3rem; }
+.academic-body blockquote { margin: 0; }
+.academic-body blockquote::before { content: "“"; display: block; height: 28px; margin-top: 10px; color: #b8923f; font: 400 2.2rem/1.2 Georgia, serif; }
+.academic-headline { margin-bottom: 6px; font-size: 1.15rem; font-weight: 800; line-height: 1.45; }
+.academic-draft { display: inline-block; margin: 4px 0 8px; padding: 2px 8px; border-radius: 6px; background: #fff0b3; color: #6b4a00; font-size: .8rem; font-weight: 700; }
+.academic-shares { display: grid; gap: 8px; margin: 8px 0 0; padding-inline-start: 1.1em; color: #465773; font-size: 1rem; line-height: 1.55; }
+.academic-shares li::marker { color: #b8923f; }
+@media (max-width: 720px) {
+  .academic-grid { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-inline: auto; gap: 16px; }
+  .academic-photo { aspect-ratio: 4 / 3; }
+}

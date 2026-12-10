@@ -10,12 +10,12 @@ const portraits = import.meta.glob<string>('./assets/methods/*.webp', {
   eager: true, query: '?url', import: 'default',
 })
 const chapterPrompts: Record<string, { question: string; invitation: string }> = {
-  essence: { question: 'Tiếng Anh có đơn giản chỉ là công thức?', invitation: 'Cùng xem ESCAPE đã làm gì để thay đổi tư duy của bạn.' },
-  system: { question: 'Nghe được vài từ mà vẫn chưa nắm ý chính?', invitation: 'Thử nhìn chủ đề để đoán ý cả đoạn trước. Khi nghe, bạn dùng dự đoán đó để kiểm tra rồi mới chú ý đến chi tiết.' },
-  'connect-vocabulary': { question: 'Vừa học từ mới, quay đi đã quên?', invitation: 'Hãy học từ theo cách kể chuyện, các mảnh ghép từ sẽ ghép vào trí não.' },
-  articulate: { question: 'Quên một từ giữa câu, nói tiếp thế nào?', invitation: 'Cùng xem ESCAPE đưa ra cho bạn hướng giải quyết như thế nào!' },
-  push: { question: 'Làm lại bài nghe vẫn sai chỗ cũ?', invitation: 'Thử xem khi nào nên nghe lại, khi nào nên xin gợi ý đúng đoạn bạn đang vướng.' },
-  expand: { question: 'Nói được một câu rồi hết ý?', invitation: 'Bài viết của bạn ngắn tũn không phải do bạn bí ý mà do bạn chưa biết cách triển khai mở rộng.' },
+  essence: { question: 'Cùng một ý tưởng, tại sao có người viết được band cao hơn?', invitation: 'Cùng xem ESCAPE đã làm gì để thay đổi tư duy của bạn.' },
+  system: { question: 'Không cần nghe hiểu từng từ, vẫn có thể nắm bắt cả bài nghe?', invitation: 'Thử nhìn chủ đề để đoán ý cả đoạn trước. Khi nghe, bạn dùng dự đoán đó để kiểm tra rồi mới chú ý đến chi tiết.' },
+  'connect-vocabulary': { question: 'Tại sao phải học từng từ khi bạn có thể ghi nhớ nhiều từ cùng một lúc?', invitation: 'Hãy học từ theo cách kể chuyện, các mảnh ghép từ sẽ ghép vào trí não.' },
+  articulate: { question: 'Quên từ không có nghĩa là phải ngừng nói!', invitation: 'Cùng xem ESCAPE đưa ra cho bạn hướng giải quyết như thế nào!' },
+  push: { question: 'Làm hàng trăm đề, tại sao band vẫn giậm chân?', invitation: 'Thử xem khi nào nên nghe lại, khi nào nên xin gợi ý đúng đoạn bạn đang vướng.' },
+  expand: { question: 'Chỉ từ một ý, bạn có thể nói được bao xa?', invitation: 'Bài viết của bạn ngắn tũn không phải do bạn bí ý mà do bạn chưa biết cách triển khai mở rộng.' },
 }
 
 type ConsultHandler = (event: MouseEvent<HTMLAnchorElement>, method: string) => void

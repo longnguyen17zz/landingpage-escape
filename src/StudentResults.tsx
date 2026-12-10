@@ -72,7 +72,7 @@ export default function StudentResults() {
 
   return <section id="student-results" className="student-results" aria-labelledby="student-results-title">
     <div className="wrap student-results-heading">
-      <h2 id="student-results-title">Kết quả thi thật của học viên khi học qua ESCAPE</h2>
+      <h2 id="student-results-title">Kết quả và học viên đã nói gì khi học qua ESCAPE</h2>
     </div>
     <ul ref={rail} className="student-results-rail" id="student-results-rail" aria-label="Kết quả và chia sẻ của học viên" tabIndex={0}
       onPointerMove={event => { if (event.pointerType === 'touch') hold() }} onWheel={hold}>
