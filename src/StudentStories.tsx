@@ -3,7 +3,7 @@ import QuyStory, { type StudentJourney } from './QuyStory'
 const stories = [
   {
     name: 'Bùi Gia Tiến',
-    school: 'Đại học Thương mại',
+    school: 'Đại học Ngoại thương',
     focus: 'Hổng nền tảng',
     score: '7.5',
     photo: '/student-stories/bui-gia-tien.webp',
@@ -74,7 +74,7 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
   'Dễ nản khi luyện': {
     title: 'Từ học trước quên sau đến 50 từ mới mỗi ngày - Minh Quân đã làm gì?',
     steps: [
-      'Học mãi vẫn quên, thiếu phương pháp ghi nhớ hệ thống.',
+      'Từng học mãi vẫn quên, thiếu phương pháp ghi nhớ hệ thống.',
       'Áp dụng Connect xâu chuỗi thành câu chuyện thuộc 50 từ mới 1 ngày.',
       'Vốn từ vựng tăng vọt Quân tự tin đạt IELTS 7.5.',
     ],
@@ -89,9 +89,9 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
     solutionImageLabel: 'CONNECT',
   },
   'Hổng nền tảng': {
-    title: '20 giờ với Essence, đã biến đổi khả năng sử dụng Tiếng Anh của mình như thế nào?',
+    title: '20 giờ với Essence, Gia Tiến đã biến đổi khả năng sử dụng Tiếng Anh của mình như thế nào?',
     steps: [
-      'Không thể dùng ngữ pháp vì không hiểu bản chất.',
+      'Từng không thể dùng ngữ pháp vì không hiểu bản chất.',
       'Chỉ 20 giờ với Essence, hiểu bản chất, luyện biến đổi câu với các yếu tố ngữ pháp.',
       'Chinh phục IELTS 7.5 trong lần thi đầu tiên.',
     ],
