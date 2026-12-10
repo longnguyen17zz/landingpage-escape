@@ -2,9 +2,9 @@ import HeroPortrait from './HeroPortrait'
 import './creator-story.css'
 
 const highlights = [
-  'Thạc sĩ nghiên cứu giảng dạy phương pháp học Tiếng Anh Anh Quốc và Thụy Sĩ',
+  'Thạc sĩ nghiên cứu giảng dạy phương pháp học Tiếng Anh Anh Quốc - Thụy Sĩ',
   'Thạc sĩ giáo dục của Anh Quốc - Thụy Sĩ',
-  'Diễn giả hàng đầu tại top trường Đại học và học viện tại Việt Nam',
+  'Diễn giả hàng đầu tại top trường Đại học và Học viện tại Việt Nam',
   'Giám đốc học thuật chương trình giáo dục Oxford tại nhiều trường quốc tế'
 ]
 

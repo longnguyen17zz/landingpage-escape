@@ -305,17 +305,26 @@
   gap: 6px clamp(12px, 2vw, 24px);
 }
 .quy-experience-cta {
-  color: #fff8f0;
-  font-size: clamp(1.05rem, 1.6vw, 1.45rem);
-  font-weight: 800;
+  color: #fff0a3;
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+  font-weight: 900;
   text-decoration: underline;
-  text-underline-offset: .16em;
+  text-decoration-color: #fff0a3;
+  text-decoration-thickness: .11em;
+  text-underline-offset: .2em;
+  padding-inline-end: .35em;
 }
-.quy-experience-cta:is(:hover, :focus-visible) { color: #ffe184; }
+.quy-experience-cta span { display: inline-block; margin-inline-start: .15em; }
+.quy-experience-cta:is(:hover, :focus-visible) { color: #fff; }
 @media (prefers-reduced-motion: no-preference) {
-  .quy-experience-cta:not(:hover, :focus-visible) { animation: quy-experience-pulse 2s ease-in-out infinite; }
+  .quy-experience-cta:not(:hover, :focus-visible) { animation: quy-experience-underline 1.35s ease-in-out infinite; }
+  .quy-experience-cta:not(:hover, :focus-visible) span { animation: quy-experience-arrow 2.4s ease-in-out infinite; }
 }
-@keyframes quy-experience-pulse {
-  0%, 100% { color: #fff8f0; text-shadow: none; }
-  45%, 60% { color: #ffe184; text-shadow: 0 0 10px #ffe18499; }
+@keyframes quy-experience-underline {
+  0%, 100% { text-decoration-color: #fff0a3; }
+  45%, 55% { text-decoration-color: #fff0a330; }
+}
+@keyframes quy-experience-arrow {
+  0%, 20%, 65%, 100% { transform: translateX(0); }
+  40%, 55% { transform: translateX(.28em); }
 }
