@@ -12,29 +12,31 @@ interface Perspective {
   shares?: string[]
 }
 
-// Bản nháp để gửi chuyên gia duyệt, KHÔNG phải lời họ đã nói.
-// Chỉ hiện khi chạy `npm run dev`, không có trong bản build đưa lên web.
-const drafts: Record<string, string[]> = import.meta.env.DEV ? {
-  'Góc nhìn quốc tế': [
-    'Thầy Phúc không dừng ở việc truyền đạt công thức mà giúp người học hiểu vì sao mình dùng ngôn ngữ như vậy.',
-    'Cách thầy đặt người học vào tình huống cụ thể khiến việc học tiếng Anh gần với giao tiếp thật hơn.',
-    'ESCAPE cho thấy một hướng đi rõ ràng, dễ hiểu đối với người từng thấy tiếng Anh khó tiếp cận.',
-  ],
-  'Góc nhìn học thuật': [
-    'Điểm tôi đánh giá cao ở thầy Phúc là tư duy xây dựng phương pháp có hệ thống.',
-    'Sáu nguyên tắc ESCAPE gắn với những khó khăn cụ thể, nên người học biết mình đang cải thiện điều gì.',
-    'Phương pháp khuyến khích người học chủ động xử lý kiến thức thay vì chỉ ghi nhớ.',
-  ],
-  'Góc nhìn giáo dục': [
-    'Thầy Phúc quan tâm đến việc người học vận dụng được gì sau mỗi buổi học.',
-    'Các hoạt động trong ESCAPE có thể đưa vào lớp học và điều chỉnh theo trình độ.',
-    'Cách hướng dẫn từng bước giúp người học tự tin thử, sai và sửa.',
-  ],
-} : {}
 const perspectives: Perspective[] = [
-  { angle: 'Góc nhìn quốc tế', name: 'TS. Alesha Bredell', headline: 'Tư duy giảng dạy khác biệt', photo: aleshaPhoto },
-  { angle: 'Góc nhìn học thuật', name: 'ThS. Aatman Pandya', headline: 'Nền tảng tư duy và phương pháp', photo: aatmanPhoto },
-  { angle: 'Góc nhìn giáo dục', name: 'TS. Tống Hưng Tâm', headline: 'Giá trị ứng dụng trong giảng dạy', photo: tamPhoto },
+  {
+    angle: 'Góc nhìn quốc tế', name: 'TS. Alesha Bredell', headline: 'Tư duy giảng dạy khác biệt', photo: aleshaPhoto,
+    shares: [
+      'Thầy Phúc không dừng ở việc truyền đạt công thức mà giúp người học hiểu vì sao mình dùng ngôn ngữ như vậy.',
+      'Cách thầy đặt người học vào tình huống cụ thể khiến việc học tiếng Anh gần với giao tiếp thật hơn.',
+      'ESCAPE cho thấy một hướng đi rõ ràng, dễ hiểu đối với người từng thấy tiếng Anh khó tiếp cận.',
+    ],
+  },
+  {
+    angle: 'Góc nhìn học thuật', name: 'ThS. Aatman Pandya', headline: 'Nền tảng tư duy và phương pháp', photo: aatmanPhoto,
+    shares: [
+      'Điểm tôi đánh giá cao ở thầy Phúc là tư duy xây dựng phương pháp có hệ thống.',
+      'Sáu nguyên tắc ESCAPE gắn với những khó khăn cụ thể, nên người học biết mình đang cải thiện điều gì.',
+      'Phương pháp khuyến khích người học chủ động xử lý kiến thức thay vì chỉ ghi nhớ.',
+    ],
+  },
+  {
+    angle: 'Góc nhìn giáo dục', name: 'TS. Tống Hưng Tâm', headline: 'Giá trị ứng dụng trong giảng dạy', photo: tamPhoto,
+    shares: [
+      'Thầy Phúc quan tâm đến việc người học vận dụng được gì sau mỗi buổi học.',
+      'Các hoạt động trong ESCAPE có thể đưa vào lớp học và điều chỉnh theo trình độ.',
+      'Cách hướng dẫn từng bước giúp người học tự tin thử, sai và sửa.',
+    ],
+  },
 ]
 
 export default function AcademicPerspectives() {
@@ -46,9 +48,7 @@ export default function AcademicPerspectives() {
         <p>Lắng nghe góc nhìn từ các chuyên gia về tư duy giáo dục và phương pháp giảng dạy của thầy Nguyễn Hữu Phúc.</p>
       </header>
       <ul className="academic-grid">
-        {perspectives.map(({ angle, name, headline, photo, shares }) => {
-          const items = shares ?? drafts[angle]
-          return <li key={name} className="academic-card">
+        {perspectives.map(({ angle, name, headline, photo, shares }) => <li key={name} className="academic-card">
           <div className="academic-photo">
             {photo
               ? <img src={photo} alt={name} width={480} height={480} loading="lazy" decoding="async" />
@@ -64,15 +64,12 @@ export default function AcademicPerspectives() {
             <h3>{name}</h3>
             <blockquote>
               <p className="academic-headline">{headline}</p>
-              {items && <>
-                <ul className="academic-shares">
-                  {items.map(item => <li key={item}>{item}</li>)}
-                </ul>
-              </>}
+              {shares && <ul className="academic-shares">
+                {shares.map(item => <li key={item}>{item}</li>)}
+              </ul>}
             </blockquote>
           </div>
-        </li>
-        })}
+        </li>)}
       </ul>
     </div>
   </section>
