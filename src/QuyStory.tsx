@@ -1,5 +1,4 @@
 ﻿import { useEffect, useRef } from 'react'
-import PointingHand from './PointingHand'
 import './qui-story.css'
 
 const frames = ['Mắc bệnh', 'Tìm thuốc', 'Khỏi bệnh']
@@ -28,12 +27,15 @@ export interface StudentJourney {
   imagePrefix?: string
   solutionImage?: string
   solutionImageLabel?: string
+  video?: { src: string; poster: string; caption: string }
   steps: [string, string, string]
   method: {
     href: string
     name: string
     subtitle: string
     question: string
+    note?: string
+    caveat?: string
     explanation: string
     invitation: string
     experience?: { name: string; href: string }
@@ -91,36 +93,38 @@ export default function QuyStory({ id, journey }: { id: string; journey: Student
   const { experience } = journey.method
   return (
     <article id={id} className="quy-story" aria-label={`Hành trình của ${journey.name}`}>
-      <div className="quy-method-intro">
+      <div id={journey.method.href.slice(1)} className="quy-method-intro">
         <h3>
           <span className="quy-method-letter" aria-hidden="true">{journey.method.name[0]}</span>
           <span className="quy-method-name">{journey.method.name}</span>{' '}
           <span className="quy-method-subtitle">{journey.method.subtitle}</span>
         </h3>
-        <p className={journey.method.name === 'Connect' ? 'quy-connect-question' : undefined}><strong>{journey.method.question}</strong></p>
+        <p><strong>{journey.method.question}</strong></p>
+        {journey.method.note && <p>{journey.method.note}</p>}
         <p>{journey.method.explanation}</p>
+        {journey.method.caveat && <p className="quy-method-caveat"><em>{journey.method.caveat}</em></p>}
+        {experience && <a className="quy-experience-cta" href={experience.href}>
+          Thử ngay phương pháp {experience.name} một trong các vận dụng của {journey.method.name.toUpperCase()} <span aria-hidden="true">→</span>
+        </a>}
       </div>
       <a className="quy-story-jump" href={`#${id}-profile`}>
         Xem {journey.name} áp dụng {journey.method.name} <span aria-hidden="true">↓</span>
       </a>
       <header id={`${id}-profile`} className="quy-profile">
         {journey.photo && <img src={journey.photo} alt="" width={52} height={52} loading="lazy" />}
-        <div><strong>{journey.name}</strong><small>{journey.school}</small></div>
+        <div><strong>{journey.name}</strong>{journey.school && <small>{journey.school}</small>}</div>
       </header>
       <div className="quy-title-row">
         <h3 className="quy-title">{journey.titleAccent && <><span className="quy-title-score">{journey.titleAccent}</span>{' '}</>}{journey.title}</h3>
-        {experience && <a className="quy-experience-cta" href={experience.href}>
-          Thử ngay phương pháp {experience.name} <span aria-hidden="true">→</span>
-        </a>}
       </div>
       {journey.intro && <p className="quy-intro">{journey.intro}</p>}
       <StoryTimeline journey={journey} />
-      <a className="quy-compact-method quy-timeline-link" href={journey.method.href}>
-        <span>{journey.method.invitation}</span>
-        <PointingHand />
-      </a>
+      {journey.video && <figure className="quy-video">
+        <figcaption>{journey.video.caption}</figcaption>
+        <video src={journey.video.src} poster={journey.video.poster} width={1280} height={720} controls playsInline preload="none" aria-label={journey.video.caption} />
+      </figure>}
       <div className="student-story-actions">
-        <a className="button campaign-primary" href="#consultation">Nhận phương pháp học</a>
+        <a className="button campaign-primary" href="#consultation">Nhận thông tin tài liệu, phương pháp học và tư vấn</a>
       </div>
     </article>
   )

@@ -5,8 +5,8 @@ const results = [
   { score: '8.0', name: 'Nguyễn Trọng Quý', school: 'Trường THCS Nguyễn Du', speaker: 'Quý', quote: 'Phần em nhớ nhất là Push. Khi làm lại bài Nghe hoặc Đọc mà vẫn vướng cùng một đoạn, em có thể quay lại đúng chỗ đó để xem mình bỏ sót gì. Nếu thử lại vẫn chưa hiểu, em biết mình cần hỏi ở đâu. Cách luyện này giúp em tập trung vào phần mình còn yếu thay vì cứ làm thêm đề. Kết quả thi của em là 9.0 ở cả Listening và Reading.' },
   { score: '7.5', name: 'Nguyễn Anh Nhật Minh', school: 'Trường THCS Nguyễn Du', speaker: 'Anh Nhật Minh', quote: 'Em ấn tượng với System vì thầy cô hướng dẫn em nghe từ được nhấn để hiểu người nói muốn nhấn mạnh điều gì. Hồi trước, có lúc em nghe ra từng từ mà vẫn chưa nắm được ý của cả câu. Khi em hiểu sai, thầy cô góp ý nhẹ nhàng và chỉ chỗ cần nghe lại. Em thấy tự tin hơn khi thử lại vì biết mình đang cần sửa gì.' },
   { score: '7.5', name: 'Đỗ Minh Quân', school: 'Học viện Tài chính', speaker: 'Minh Quân', quote: 'Trước đây em hay gặp cảnh hôm nay học từ mới, hôm sau đã quên. Với Connect, em thử nối các từ thành một câu chuyện. Khi nhớ lại cảnh trong câu chuyện, em dễ nhớ từ nào đi với chi tiết nào hơn. Em cũng thích cách thầy cô sửa lỗi nhẹ nhàng vì em có thể thử tiếp mà không thấy áp lực mỗi khi quên một từ.' },
-  { score: '7.0', name: 'Phạm Ngọc Anh', school: 'Đại học Kinh tế Quốc dân', speaker: 'Ngọc Anh', quote: 'Em thích nhất Essence. Trước đây em nhớ quy tắc ngữ pháp nhưng đến lúc nói vẫn khó chọn cấu trúc hợp với ý mình. Em ấn tượng với cách thầy cô đặt hai cách diễn đạt cạnh nhau trong cùng một tình huống để em thấy nghĩa thay đổi ở đâu. Nhờ hiểu vì sao mình chọn cấu trúc đó, em thấy tự tin hơn khi dùng tiếng Anh trong giao tiếp.' },
-  { score: '7.5', name: 'Nguyễn Quốc Nhật Minh', school: 'Đại học Bách Khoa', speaker: 'Quốc Nhật Minh', quote: 'Articulate là phần em thấy sát với khó khăn của mình nhất. Trước đây em hay ngập ngừng khi quên một từ giữa câu. Khi tập giải thích bằng những từ mình đã biết, em có cách để nói tiếp và vẫn truyền được ý. Em thích vì có thể đem cách luyện đó ra dùng trong những cuộc trò chuyện hằng ngày.' },
+  { score: '7.5', name: 'Bùi Gia Tiến', school: 'Đại học Thương mại', photo: '/student-stories/bui-gia-tien.webp' },
+  { score: '8.0', name: 'Phạm Vũ Hải', school: 'Học viên PPS Việt Nam', photo: '/student-stories/pham-vu-hai.webp' },
 ]
 
 export default function StudentResults() {
@@ -76,17 +76,17 @@ export default function StudentResults() {
     </div>
     <ul ref={rail} className="student-results-rail" id="student-results-rail" aria-label="Kết quả và chia sẻ của học viên" tabIndex={0}
       onPointerMove={event => { if (event.pointerType === 'touch') hold() }} onWheel={hold}>
-      {[0, 1, 2].flatMap(pass => results.map(({ score, name, school, speaker, quote }, index) =>
+      {[0, 1, 2].flatMap(pass => results.map(({ score, name, school, speaker, quote, photo }, index) =>
         <li key={pass + name} className={pass ? 'student-result-repeat' : undefined} aria-hidden={pass ? true : undefined} inert={pass > 0}>
         <figure className="student-result" data-featured={index === 0}>
           <p className="student-result-score"><strong>{score}</strong> IELTS</p>
-          <blockquote className="student-result-feedback">
+          {quote && <blockquote className="student-result-feedback">
               <strong>{speaker} chia sẻ</strong>
             <p>“{quote}”</p>
-          </blockquote>
+          </blockquote>}
           <figcaption>
-            <img src={'/student-stories/testimonial-' + (index + 1) + '.webp'} alt="" width={52} height={52} loading="lazy" decoding="async" />
-            <div><strong>{name}</strong><span>{school}</span></div>
+            <img src={photo ?? '/student-stories/testimonial-' + (index + 1) + '.webp'} alt="" width={52} height={52} loading="lazy" decoding="async" />
+            <div><strong>{name}</strong>{school && <span>{school}</span>}</div>
           </figcaption>
         </figure>
       </li>))}

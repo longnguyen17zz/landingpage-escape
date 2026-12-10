@@ -799,7 +799,7 @@ html{scroll-behavior:auto}
     text-align: left;
     -webkit-text-stroke: 0;
   }
-  .student-stories-heading h2 em { display: block; }
+  .student-stories-heading h2 em::after { content: "\A"; white-space: pre; }
   .student-stories-heading :is(.student-pain-list, .student-stories-intro) { display: none; }
   .student-stories-heading .student-stories-mobile-intro {
     display: block;
@@ -819,4 +819,8 @@ html{scroll-behavior:auto}
     background: var(--escape-red);
     pointer-events: none;
   }
+}
+
+@media (max-width: 600px) {
+  .overview-copy .intro { font-size: 1.02rem; line-height: 1.65; text-align: justify; letter-spacing: .005em; word-spacing: -.08em; text-wrap: pretty; }
 }

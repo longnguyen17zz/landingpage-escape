@@ -63,7 +63,7 @@ export const methods: Method[] = [
     value: 'Hiểu toàn cảnh rồi xác định chi tiết.',
   },
   {
-    id: 'articulate', letter: 'A', name: 'Articulate', subtitle: 'Nói giải thích',
+    id: 'articulate', letter: 'A', name: 'Articulation', subtitle: 'Nói giải thích',
     pain: 'Hiểu nhiều từ khi đọc hoặc nghe, nhưng khó gọi lại chúng khi nói.',
     cause: 'Thiếu thực hành truy xuất từ và giải thích cho người khác.',
     solution: 'Dùng vốn tiếng Anh đã biết, kết hợp tranh hoặc cử chỉ để người khác hiểu ngay bằng tiếng Anh.',

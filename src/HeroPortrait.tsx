@@ -5,7 +5,7 @@ const radians = Math.PI / 180
 const turn = Math.PI * 2
 const radius = 345
 const focalLength = 1350
-const names = 'ESSENCE • SYSTEM • CONNECT • ARTICULATE • PUSH • EXPAND • DEEP PROCESSING METHOD •'
+const names = 'ESSENCE • SYSTEM • CONNECT • ARTICULATION • PUSH • EXPAND • DEEP PROCESSING METHOD •'
 
 function makeOrbit(text: string, tiltX: number, tiltY: number, centerY: number, speed: number, start: number) {
   let distance = 0

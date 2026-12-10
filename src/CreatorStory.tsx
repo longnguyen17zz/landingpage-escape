@@ -12,7 +12,7 @@ export default function CreatorStory() {
   return <section id="thay-phuc" className="creator-story" aria-labelledby="creator-story-title">
     <div className="wrap creator-story-layout">
       <div className="creator-story-copy">
-        <h2 id="creator-story-title">Cha đẻ của ESCAPE<em>– thầy Nguyễn Hữu Phúc</em></h2>
+        <h2 id="creator-story-title">Cha đẻ của ESCAPE<em>– thầy Thạc Sĩ Nguyễn Hữu Phúc</em></h2>
         <ul>
           {highlights.map(item => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}
         </ul>

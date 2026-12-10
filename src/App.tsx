@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { methods } from './methods'
 import Demo from './Demo'
 import Consultation from './Consultation'
@@ -8,28 +8,27 @@ import StudentStories from './StudentStories'
 import StudentResults from './StudentResults'
 import AcademicPerspectives from './AcademicPerspectives'
 import CourseRoadmap from './CourseRoadmap'
-import EscapeChapterSlider from './EscapeChapterSlider'
 import { privacyUrl } from './lead'
 import CreatorStory from './CreatorStory'
 import './styles.css'
 import './campaign.css'
 
 const navigation = [
-  ['escape-chapters', '6 nguyên tắc'],
+  ['why-escape', '6 nguyên tắc'],
   ['stories', 'Chia sẻ học viên'], ['faq', 'FAQ'],
 ]
 
 const principles = [
-  ['E', 'Essence', 'Ngữ pháp hiểu bản chất', 'essence'],
-  ['S', 'System', 'Nghe kết nối', 'system'],
-  ['C', 'Connect', 'Từ kết nối', 'connect-vocabulary'],
-  ['A', 'Articulate', 'Nói giải thích', 'articulate'],
-  ['P', 'Push', 'Nghe ép, đọc ép', 'push'],
-  ['E', 'Expand', 'Phát triển ý', 'expand'],
+  ['E', 'Essence', 'Hiểu bản chất ngữ pháp', 'essence'],
+  ['S', 'System', 'Hệ thống kết nối', 'system'],
+  ['C', 'Connect', 'Liên kết từ', 'connect-vocabulary'],
+  ['A', 'Articulation', 'Kĩ năng giải thích', 'articulate'],
+  ['P', 'Push', 'Định hình tư duy thông qua việc học ép', 'push'],
+  ['E', 'Expand', 'Tư duy phát triển ý', 'expand'],
 ]
 
 const questions = [
-  ['ESCAPE là gì?', 'ESCAPE gồm sáu nguyên tắc học tiếng Anh dành cho người Việt: Essence, System, Connect, Articulate, Push và Expand.'],
+  ['ESCAPE là gì?', 'ESCAPE gồm sáu nguyên tắc học tiếng Anh dành cho người Việt: Essence, System, Connect, Articulation, Push và Expand.'],
   ['ESCAPE dành cho ai?', 'Phương pháp này dành cho học sinh lớp 9–12, phụ huynh, sinh viên và người muốn xây lại nền tảng tiếng Anh.'],
   ['Mất gốc có tìm hiểu ESCAPE được không?', 'Có. Bạn có thể bắt đầu bằng các ví dụ minh họa và tìm hiểu cách luyện phù hợp với khó khăn hiện tại.'],
   ['Có cần điểm IELTS để bắt đầu?', 'Bạn có thể khám phá các minh họa ngay trên trang mà không cần cung cấp điểm IELTS.'],
@@ -167,11 +166,7 @@ function WhyEscape() {
   return <section className="why wrap section-pad" id="why-escape" aria-labelledby="why-escape-title">
     <div className="overview-copy">
       <h2 id="why-escape-title"><em>ESCAPE</em> là gì?</h2>
-      <p className="intro">ESCAPE là bộ sáu nguyên tắc dùng cho người Việt giúp bạn nhận ra điểm yếu của mình đang ở đâu và chọn cách luyện phù hợp, từ hiểu cấu trúc đến nghe lấy ý chính và phát triển ý.</p>
-    </div>
-    <div className="philosophy">
-      <h3 className="brush-label">Triết lý</h3>
-      <p>Học sâu – Kết nối<br />Vận dụng – Bứt phá</p>
+      <p className="intro">ESCAPE là phương pháp khoa học được nghiên cứu bởi chuyên gia đứng đầu - nhà nghiên cứu Nguyễn Hữu Phúc trong suốt 20 năm giảng dạy Tiếng Anh, giúp bạn nhận ra điểm yếu của mình đang ở đâu và chọn cách luyện phù hợp.</p>
     </div>
     <div className="overview-principles">
       <h3 className="brush-label"><span>6</span> nguyên tắc thành phần</h3>
@@ -199,16 +194,6 @@ function readSource() {
 
 export default function App() {
   const [source, setSource] = useState('')
-  function consultForMethod(event: MouseEvent<HTMLAnchorElement>, method: string) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
-    const url = new URL(location.href)
-    url.searchParams.set('source', method)
-    url.hash = 'consultation'
-    history.pushState(null, '', url)
-    setSource(method)
-    document.getElementById('consultation')?.scrollIntoView()
-  }
   useEffect(() => {
     const sync = () => setSource(readSource())
     sync()
@@ -216,7 +201,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', sync)
   }, [])
   return <><a href="#main" className="skip">Đến nội dung chính</a><Header /><main id="main">
-    <Hero /><WhyEscape /><CreatorStory /><StudentStories /><EscapeChapterSlider onConsult={consultForMethod} /><StudentResults /><AcademicPerspectives />
+    <Hero /><WhyEscape /><CreatorStory /><StudentStories /><StudentResults /><AcademicPerspectives />
     <CourseRoadmap /><FAQ /><Consultation source={source} />
     <ContactLinks />
     {import.meta.env.DEV && <ConsultationToastPreview />}

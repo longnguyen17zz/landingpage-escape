@@ -14,7 +14,7 @@ const courses = [
     focus: [
       ['System', 'Nắm ý chính trước khi nghe chi tiết.'],
       ['Connect', 'Nối từ mới với tình huống giao tiếp quen thuộc.'],
-      ['Articulate', 'Dùng vốn từ sẵn có để nói tiếp khi quên từ.'],
+      ['Articulation', 'Dùng vốn từ sẵn có để nói tiếp khi quên từ.'],
       ['Push', 'Luyện lại đoạn nghe hoặc đọc còn vướng.'],
       ['Expand', 'Mở rộng câu trả lời ngắn thành đoạn.'],
     ] },
@@ -25,7 +25,7 @@ const courses = [
       ['Essence', 'Chọn cấu trúc theo ý muốn diễn đạt.'],
       ['System', 'Theo mạch bài nghe để nhận ra ý chính.'],
       ['Connect', 'Ghi nhớ từ theo cụm có liên hệ.'],
-      ['Articulate', 'Giải thích ý bằng vốn tiếng Anh đã biết.'],
+      ['Articulation', 'Giải thích ý bằng vốn tiếng Anh đã biết.'],
       ['Push', 'Luyện lại đoạn đọc hoặc nghe hay mắc lỗi.'],
       ['Expand', 'Phát triển luận điểm thành đoạn có bố cục.'],
     ] },
@@ -36,7 +36,7 @@ const courses = [
       ['Essence', 'Dùng cấu trúc phù hợp với ngữ cảnh học thuật.'],
       ['System', 'Dự đoán nội dung từ chủ đề bài nghe.'],
       ['Connect', 'Xây vốn từ theo chủ đề IELTS.'],
-      ['Articulate', 'Diễn đạt lại khi thiếu từ trong bài Nói.'],
+      ['Articulation', 'Diễn đạt lại khi thiếu từ trong bài Nói.'],
       ['Push', 'Luyện từng dạng bài Nghe và Đọc theo mức đạt.'],
       ['Expand', 'Thêm lý do và ví dụ cho bài Nói, Viết.'],
     ] },
@@ -46,7 +46,7 @@ const courses = [
     focus: [
       ['System', 'Bám ý chính khi bài nghe có nhiều chi tiết.'],
       ['Connect', 'Ghi nhớ cụm từ theo chủ đề thường gặp.'],
-      ['Articulate', 'Diễn đạt lại ý để giữ mạch trả lời.'],
+      ['Articulation', 'Diễn đạt lại ý để giữ mạch trả lời.'],
       ['Push', 'Luyện lại đoạn sai theo mức đạt của mình.'],
       ['Expand', 'Nối luận điểm với dẫn chứng cụ thể.'],
     ] },
@@ -56,7 +56,7 @@ const courses = [
     focus: [
       ['System', 'Theo mạch bài nghe dài trước khi chốt chi tiết.'],
       ['Connect', 'Củng cố cụm từ cho chủ đề khó.'],
-      ['Articulate', 'Linh hoạt giải thích ý khi gặp câu hỏi lạ.'],
+      ['Articulation', 'Linh hoạt giải thích ý khi gặp câu hỏi lạ.'],
       ['Push', 'Tập trung luyện lại các đoạn Nghe, Đọc hay mất điểm.'],
       ['Expand', 'Đào sâu lập luận và chọn ví dụ sát đề.'],
     ] },
@@ -113,10 +113,10 @@ export default function CourseRoadmap() {
                 <span className="course-mobile-total">{classHours + tutoringHours} giờ</span>
               </div>
               <div className="course-mobile-details">
-                <p>{classHours} giờ trên lớp + {tutoringHours} giờ gia sư</p>
+                <p>{classHours} giờ + {tutoringHours} giờ gia sư</p>
                 <p><strong>Đối tượng học</strong><br />{learnerProfile}</p>
                 <p><strong>Học sinh cần</strong><br />{learnerNeeds}</p>
-                <p><strong>Nguyên tắc trong giai đoạn này</strong></p>
+                <p><strong>Thuốc trong giai đoạn này</strong></p>
                 <CoursePrinciples focus={focus} />
               </div>
             </li>

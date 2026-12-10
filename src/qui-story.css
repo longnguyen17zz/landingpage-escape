@@ -7,7 +7,6 @@
   text-decoration: underline #e52430;
   text-decoration-thickness: .13em;
   text-underline-offset: .13em;
-  white-space: nowrap;
 }
 .quy-intro { max-width: 62ch; margin: 6px 0 16px; color: var(--muted); }
 .student-stories .quy-story :is(.quy-profile, .quy-profile small, .quy-title, .quy-intro) { color: var(--escape-paper); }
@@ -45,6 +44,18 @@
   line-height: 1;
   text-align: center;
 }
+
+.quy-video { max-width: 760px; margin: 24px auto 0; }
+.quy-video figcaption {
+  margin-bottom: 10px;
+  color: var(--escape-paper);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+.quy-video video { display: block; width: 100%; height: auto; border-radius: 14px; background: #000; }
 
 .student-story-actions {
   display: grid;
@@ -297,11 +308,17 @@
   text-align: center;
 }
 .quy-method-name { text-transform: uppercase; }
-.quy-method-subtitle { color: #b52a1c; font-weight: 500; }
+.quy-method-subtitle { color: #b52a1c; font-size: .82em; font-weight: 500; }
 .quy-method-intro p { margin: 0; }
-.quy-method-intro .quy-connect-question { font-size: clamp(1.125rem, 1.7vw, 1.4rem); }
+.quy-method-intro h3 + p { font-size: 1.3rem; line-height: 1.45; }
 .quy-method-intro p + p { margin-top: .35em; }
 .quy-method-intro:has(+ .quy-story-jump) { margin-bottom: 0; }
+.quy-method-intro .quy-method-caveat { margin-top: .8em; }
+@media (max-width: 760px) {
+  .quy-method-intro p { text-align: justify; font-size: .98rem; line-height: 1.65; word-spacing: -.08em; text-wrap: pretty; }
+  .quy-method-intro h3 + p { text-align: justify; font-size: 1.15rem; line-height: 1.5; letter-spacing: -.01em; }
+  .quy-method-name { font-size: 1.45em; }
+}
 .quy-story-jump {
   display: inline-block;
   margin-block: 10px 14px;
@@ -320,24 +337,26 @@
   gap: 6px clamp(12px, 2vw, 24px);
 }
 .quy-experience-cta {
-  color: #fff0a3;
-  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+  display: inline-block;
+  margin-top: .7em;
+  color: #b52a1c;
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
   font-weight: 900;
   text-decoration: underline;
-  text-decoration-color: #fff0a3;
+  text-decoration-color: #b52a1c;
   text-decoration-thickness: .11em;
   text-underline-offset: .2em;
   padding-inline-end: .35em;
 }
 .quy-experience-cta span { display: inline-block; margin-inline-start: .15em; }
-.quy-experience-cta:is(:hover, :focus-visible) { color: #fff; }
+.quy-experience-cta:is(:hover, :focus-visible) { color: #10264b; }
 @media (prefers-reduced-motion: no-preference) {
   .quy-experience-cta:not(:hover, :focus-visible) { animation: quy-experience-underline 1.35s ease-in-out infinite; }
   .quy-experience-cta:not(:hover, :focus-visible) span { animation: quy-experience-arrow 2.4s ease-in-out infinite; }
 }
 @keyframes quy-experience-underline {
-  0%, 100% { text-decoration-color: #fff0a3; }
-  45%, 55% { text-decoration-color: #fff0a330; }
+  0%, 100% { text-decoration-color: #b52a1c; }
+  45%, 55% { text-decoration-color: #b52a1c30; }
 }
 @keyframes quy-experience-arrow {
   0%, 20%, 65%, 100% { transform: translateX(0); }

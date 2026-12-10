@@ -12,19 +12,20 @@ interface Perspective {
   shares?: string[]
 }
 
+// TODO: câu chữ mới (nói về ESCAPE) cần chuyên gia duyệt lại trước khi đăng.
 const perspectives: Perspective[] = [
   {
-    angle: 'Góc nhìn quốc tế', name: 'TS. Alesha Bredell', headline: 'Tư duy giảng dạy khác biệt', photo: aleshaPhoto,
+    angle: 'Góc nhìn quốc tế', name: 'TS. Alesha Bredell', headline: 'Cách tiếp cận khác biệt', photo: aleshaPhoto,
     shares: [
-      'Thầy Phúc không dừng ở việc truyền đạt công thức mà giúp người học hiểu vì sao mình dùng ngôn ngữ như vậy.',
-      'Cách thầy đặt người học vào tình huống cụ thể khiến việc học tiếng Anh gần với giao tiếp thật hơn.',
+      'ESCAPE không dừng ở công thức mà giúp người học hiểu vì sao mình dùng ngôn ngữ như vậy.',
+      'Việc đặt người học vào tình huống cụ thể khiến cách học của ESCAPE gần với giao tiếp thật hơn.',
       'ESCAPE cho thấy một hướng đi rõ ràng, dễ hiểu đối với người từng thấy tiếng Anh khó tiếp cận.',
     ],
   },
   {
     angle: 'Góc nhìn học thuật', name: 'ThS. Aatman Pandya', headline: 'Nền tảng tư duy và phương pháp', photo: aatmanPhoto,
     shares: [
-      'Điểm tôi đánh giá cao ở thầy Phúc là tư duy xây dựng phương pháp có hệ thống.',
+      'Điểm tôi đánh giá cao ở ESCAPE là cách phương pháp được xây dựng có hệ thống.',
       'Sáu nguyên tắc ESCAPE gắn với những khó khăn cụ thể, nên người học biết mình đang cải thiện điều gì.',
       'Phương pháp khuyến khích người học chủ động xử lý kiến thức thay vì chỉ ghi nhớ.',
     ],
@@ -32,9 +33,9 @@ const perspectives: Perspective[] = [
   {
     angle: 'Góc nhìn giáo dục', name: 'TS. Tống Hưng Tâm', headline: 'Giá trị ứng dụng trong giảng dạy', photo: tamPhoto,
     shares: [
-      'Thầy Phúc quan tâm đến việc người học vận dụng được gì sau mỗi buổi học.',
+      'ESCAPE chú trọng việc người học vận dụng được gì sau mỗi buổi học.',
       'Các hoạt động trong ESCAPE có thể đưa vào lớp học và điều chỉnh theo trình độ.',
-      'Cách hướng dẫn từng bước giúp người học tự tin thử, sai và sửa.',
+      'Lộ trình từng bước của ESCAPE giúp người học tự tin thử, sai và sửa.',
     ],
   },
 ]
@@ -44,8 +45,8 @@ export default function AcademicPerspectives() {
     <div className="wrap">
       <header className="academic-heading">
         <p className="academic-eyebrow" lang="en">Academic perspectives</p>
-        <h2 id="academic-perspectives-title">Giới học thuật nói gì về <em>cha đẻ của ESCAPE?</em></h2>
-        <p>Lắng nghe góc nhìn từ các chuyên gia về tư duy giáo dục và phương pháp giảng dạy của thầy Nguyễn Hữu Phúc.</p>
+        <h2 id="academic-perspectives-title">Giới học thuật nói gì về <em>phương pháp ESCAPE?</em></h2>
+        <p>Lắng nghe góc nhìn từ các chuyên gia về nền tảng, cách tiếp cận và khả năng ứng dụng của phương pháp ESCAPE.</p>
       </header>
       <ul className="academic-grid">
         {perspectives.map(({ angle, name, headline, photo, shares }) => <li key={name} className="academic-card">

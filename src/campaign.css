@@ -101,12 +101,10 @@
 @media (max-width: 600px) {
   .campaign-intro .campaign-hook {
     max-width: min(96%, 29ch);
-    font-size: clamp(1.7rem, 7.7vw, 2.7rem);
+    font-size: clamp(2.1rem, 11vw, 3.4rem);
+    line-height: 1.24;
   }
-  .campaign-intro::before {
-    width: min(calc(100% + 20px), 600px);
-    height: min(94%, clamp(350px, 104vw, 490px));
-  }
+  .campaign-intro::before { content: none; }
 }
 @media (min-width: 801px) {
   .campaign-intro .campaign-hook {
