@@ -11,6 +11,7 @@
 }
 .course-roadmap-table :is(th, td) { padding: 12px 14px; vertical-align: top; }
 .course-roadmap-table thead { background: var(--escape-wine); color: #fff; }
+.course-roadmap-table thead th { text-align: center; vertical-align: middle; }
 .course-roadmap-table tbody tr + tr { border-top: 1px solid #ffffff24; }
 .course-roadmap-table tbody th { color: inherit; }
 .course-roadmap-table .course-roadmap-band strong { color: #10264b; }
@@ -20,6 +21,21 @@
 .course-roadmap-hours { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; color: var(--muted); font-size: .82rem; }
 
 .course-roadmap-mobile { display: none; }
+.course-more {
+  display: block;
+  width: fit-content;
+  margin-top: 10px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #ffd45c;
+  color: #10264b;
+  font-size: .85rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+.course-more:is(:hover, :focus-visible) { background: #ffe184; }
 .course-principles { margin: 0; padding-inline-start: 1.15em; }
 .course-principles li + li { margin-top: .3em; }
 .course-roadmap-mobile .course-principles li { border: 0; }

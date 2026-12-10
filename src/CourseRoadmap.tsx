@@ -68,6 +68,10 @@ function CoursePrinciples({ focus }: { focus: string[][] }) {
   </ul>
 }
 
+function CourseMore({ name }: { name: string }) {
+  return <a className="course-more" href="#consultation" aria-label={`Tìm hiểu thêm về khóa ${name}`}>Tìm hiểu thêm</a>
+}
+
 export default function CourseRoadmap() {
   return (
     <section id="course-roadmap" className="course-roadmap" aria-labelledby="course-roadmap-title">
@@ -81,13 +85,13 @@ export default function CourseRoadmap() {
               <th scope="col" role="columnheader">Thời lượng</th>
               <th scope="col" role="columnheader">Đối tượng học</th>
               <th scope="col" role="columnheader">Học sinh cần</th>
-              <th scope="col" role="columnheader">Nguyên tắc trong giai đoạn này</th>
+              <th scope="col" role="columnheader">Thuốc trong giai đoạn này</th>
             </tr>
           </thead>
           <tbody role="rowgroup">
             {courses.map(({ name, band, classHours, tutoringHours, learnerProfile, learnerNeeds, focus }) => (
               <tr key={name} role="row">
-                <th scope="row" role="rowheader">{name}</th>
+                <th scope="row" role="rowheader">{name}<CourseMore name={name} /></th>
                 <td className="course-roadmap-band" role="cell"><span aria-hidden="true">Đầu vào – Mục tiêu</span><strong>{band}</strong></td>
                 <td className="course-roadmap-duration" role="cell">
                   <strong>{classHours + tutoringHours} giờ</strong>
@@ -118,6 +122,7 @@ export default function CourseRoadmap() {
                 <p><strong>Học sinh cần</strong><br />{learnerNeeds}</p>
                 <p><strong>Thuốc trong giai đoạn này</strong></p>
                 <CoursePrinciples focus={focus} />
+                <CourseMore name={name} />
               </div>
             </li>
           ))}

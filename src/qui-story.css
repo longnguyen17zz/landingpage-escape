@@ -329,6 +329,13 @@
   text-underline-offset: .2em;
 }
 .quy-story-jump:is(:hover, :focus-visible) { color: #fff8f0; }
+@media (prefers-reduced-motion: no-preference) {
+  .quy-story-jump:not(:hover, :focus-visible) { animation: quy-jump-blink 1.1s ease-in-out infinite; }
+}
+@keyframes quy-jump-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .25; }
+}
 .quy-story .quy-profile[id] { scroll-margin-top: 100px; }
 .quy-title-row {
   display: flex;

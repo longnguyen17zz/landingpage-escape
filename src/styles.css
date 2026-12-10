@@ -263,6 +263,8 @@ html{scroll-behavior:auto}
   margin-block: 0;
 }
 .overview-copy .eyebrow { display: none; }
+.overview-copy { grid-column: 1 / -1; }
+.overview-copy .intro { max-width: none; }
 .philosophy {
   justify-self: center;
   width: min(95%, 370px);
