@@ -1,4 +1,5 @@
-const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
+// pps_link comes from the server's /r?... campaign links.
+const utmKeys = ['pps_link', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
 const sourceKeys = new Set(['hero', 'essence', 'system', 'connect-vocabulary', 'connect-listening', 'articulate', 'push', 'expand', 'consultation'])
 
 export const levels = ['Mất gốc hoặc mới bắt đầu', 'Khoảng 3.0 đến 4.0', 'Khoảng 4.5 đến 5.5', 'Khoảng 6.0 trở lên', 'Chưa biết, cần kiểm tra']
@@ -56,7 +57,8 @@ export function validateLeadField(lead: Lead, field: LeadField) {
       break
     case 'phone':
       if (!lead.phone) return 'Vui lòng nhập số điện thoại.'
-      if (!/^(?:0|\+84)\d{9}$/.test(lead.phone)) return 'Nhập số Việt Nam gồm 10 chữ số hoặc dùng mã +84.'
+      // Same rule as the lead server (lead-backend); a looser one ends in a bare HTTP 400.
+      if (!/^(?:0|\+84)[35789]\d{8}$/.test(lead.phone)) return 'Nhập số di động Việt Nam 10 chữ số (đầu 03, 05, 07, 08, 09) hoặc dùng mã +84.'
       break
     case 'level':
       if (lead.level && !levels.includes(lead.level)) return 'Chọn một trình độ trong danh sách.'

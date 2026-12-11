@@ -20,6 +20,14 @@ Frontend chỉ cần `VITE_LEAD_ENDPOINT` và `VITE_PRIVACY_URL` lúc build. Đ�
 
 API trả HTTP `2xx` và `{"accepted":true}` sau khi database xác nhận đã lưu. Kiểm tra một lượt gửi mẫu đầu cuối trên môi trường bàn giao để xác nhận database, Google Sheet và UTM. Thông tin kết nối database và Google chỉ nằm trên server.
 
+## Máy chủ đang chạy chính thức
+
+`escape.ppsvietnam.edu.vn` không dùng `api/leads.js`. Đăng ký được nhận bởi worker `lead-backend` trong repo riêng của đội máy chủ: lưu SQLite trước, sau đó đồng bộ tab `Lead` của file Sheet quản lý lead. Máy chủ tự build trang này từ nhánh `main` bằng `deploy.sh escape`.
+
+- Số điện thoại phải là số di động đầu 03, 05, 07, 08, 09. Frontend kiểm tra cùng quy tắc.
+- `utm.pps_link` được gửi kèm để ghi đúng mã link chiến dịch.
+- Phần Vercel và Supabase bên dưới chỉ dành cho bản thử.
+
 ## Bản triển khai riêng trên Vercel và Supabase
 
 Các bước dưới đây áp dụng cho adapter mẫu trong `api/leads.js`, lịch chạy trong `vercel.json` và bảng trong `supabase/escape-leads.sql`. Đội server dùng hạ tầng riêng có thể chỉ lấy hợp đồng frontend ở trên và triển khai route tương ứng trên server của họ.
