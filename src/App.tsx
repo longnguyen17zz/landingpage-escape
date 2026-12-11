@@ -28,9 +28,9 @@ const principles = [
 const questions = [
   ['ESCAPE là gì?', 'ESCAPE gồm sáu nguyên tắc học tiếng Anh dành cho người Việt: Essence, System, Connect, Articulation, Push và Expand.'],
   ['ESCAPE dành cho ai?', 'Phương pháp này dành cho học sinh lớp 9–12, phụ huynh, sinh viên và người muốn xây lại nền tảng tiếng Anh.'],
-  ['Mất gốc có tìm hiểu ESCAPE được không?', 'Có. Bạn có thể bắt đầu bằng các ví dụ minh họa và tìm hiểu cách luyện phù hợp với khó khăn hiện tại.'],
-  ['Có cần điểm IELTS để bắt đầu?', 'Bạn có thể khám phá các minh họa ngay trên trang mà không cần cung cấp điểm IELTS.'],
-  ['Tôi có thể trải nghiệm phương pháp ở đâu?', 'Các minh họa tương tác nằm trong từng khối nguyên tắc trên trang.'],
+  ['Mất gốc có tìm hiểu ESCAPE được không?', 'Có. Lộ trình bắt đầu từ trình độ 0, bạn có thể đăng ký tư vấn để chọn khóa phù hợp.'],
+  ['Có cần điểm IELTS để bắt đầu?', 'Không cần. Bạn chỉ cần để lại họ tên và số điện thoại để được tư vấn.'],
+  ['Tôi có thể trải nghiệm phương pháp ở đâu?', 'Bạn bấm "Thử ngay" ở phần Essence và Connect để trải nghiệm.'],
   ['Cần học trong bao lâu?', 'Thời gian phụ thuộc vào trình độ và khóa, mục tiêu và cách luyện tập của mỗi người.'],
   ['Ai nghiên cứu phương pháp ESCAPE?', 'Thầy Nguyễn Hữu Phúc nghiên cứu, xây dựng và giảng dạy ESCAPE. Thầy Riley tham gia giảng dạy.'],
 ]
