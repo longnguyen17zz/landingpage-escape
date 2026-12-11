@@ -8,7 +8,6 @@
   text-decoration-thickness: .13em;
   text-underline-offset: .13em;
 }
-.quy-intro { max-width: 62ch; margin: 6px 0 16px; color: var(--muted); }
 .student-stories .quy-story :is(.quy-profile, .quy-profile small, .quy-title, .quy-intro) { color: var(--escape-paper); }
 .student-stories .quy-story .quy-title-score { color: #ffe184; text-decoration-color: #ffe184; }
 .quy-illustration {
@@ -120,24 +119,12 @@
   color: #14563b;
 }
 .quy-timeline-content p { margin: 4px 0 0; color: var(--muted); font-size: .86rem; font-weight: 650; }
-.quy-timeline-link { font-size: .85rem; font-weight: 700;}
 .quy-timeline.quy-timeline-compact .quy-timeline-content {
   padding: 0;
   background: transparent;
   color: var(--escape-paper);
 }
 .quy-timeline-compact .quy-timeline-content p { color: inherit; }
-.quy-compact-method {
-  display: flex;
-  align-items: center;
-  gap: .65em;
-  width: fit-content;
-  max-width: 100%;
-  margin: 12px auto 0;
-  color: var(--escape-paper);
-  text-decoration: underline;
-  text-underline-offset: .15em;
-}
 
 @media (max-width: 760px) {
   .quy-story { padding: 0; border-radius: 0; background: transparent; }
@@ -201,7 +188,6 @@
 }
 
 @media (min-width: 761px) {
-  .quy-compact-method { margin-top: 24px; font-size: .96rem; }
   .quy-story {
     max-width: 1160px;
     margin-inline: auto;
@@ -212,7 +198,6 @@
   .quy-profile small { font-size: .9rem; }
   .quy-profile img { width: 44px; height: 44px; }
   .quy-title { font-size: clamp(1.7rem, 3vw, 2.15rem); }
-  .quy-intro { max-width: none; margin: 12px 0 10px; font-size: 1rem; }
   .quy-timeline {
     --quy-column-gap: clamp(10px, 1.4vw, 16px);
     display: grid;
@@ -256,24 +241,7 @@
 
 
 }
-
-.quy-compact-method .chapter-pointing-hand {
-  flex: 0 0 clamp(34px, 3vw, 52px);
-  margin-inline: 0 .35em;
-  color: #711c14;
-  animation: quy-point-at-link 1.6s ease-in-out infinite;
-}
-.quy-compact-method .chapter-pointing-hand svg { transform: scaleX(-1); }
-@keyframes quy-point-at-link {
-  0%, 45%, 100% { transform: translateX(0); }
-  10%, 28% { transform: translateX(-8px) rotate(-10deg) scale(1.22); }
-  19%, 37% { transform: translateX(4px) rotate(7deg); }
-}
-.quy-compact-method:is(:hover, :focus-visible) .chapter-pointing-hand {
-  animation-duration: .85s;
-}
 @media (prefers-reduced-motion: reduce) {
-  .quy-compact-method .chapter-pointing-hand { animation: none; }
   [data-reached] > .quy-timeline-content { animation: none; }
   .quy-timeline-curve .quy-timeline-curve-fill, .quy-timeline-node { transition: none; }
 }

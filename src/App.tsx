@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { methods } from './methods'
-import Demo from './Demo'
 import Consultation from './Consultation'
 import ContactLinks from './ContactLinks'
 import ConsultationToastPreview from './ConsultationToastPreview'
@@ -176,7 +174,6 @@ function WhyEscape() {
         </a>)}
       </div>
     </div>
-
   </section>
 }
 
@@ -186,10 +183,12 @@ function FAQ() {
   </section>
 }
 
+const sources = ['essence', 'system', 'connect-vocabulary', 'connect-listening', 'articulate', 'push', 'expand']
+
 function readSource() {
   if (typeof window === 'undefined') return ''
   const source = new URLSearchParams(location.search).get('source')
-  return methods.some(method => method.id === source) ? source ?? '' : ''
+  return source && sources.includes(source) ? source : ''
 }
 
 export default function App() {

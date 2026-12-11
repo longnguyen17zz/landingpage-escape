@@ -39,7 +39,6 @@
 .student-result[data-featured="true"] .student-result-score strong { color: inherit; }
 .student-result-feedback, .student-result-feedback p { margin: 0; }
 .student-result-feedback p { margin-top: .25em; }
-.student-result-edited { font-size: .8em; font-weight: 400; }
 .student-result figcaption { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 5px; }
 .student-result figcaption img { flex: none; border-radius: 50%; object-fit: cover; }
 .student-result figcaption span { display: block; font-size: .875rem; opacity: .9; }

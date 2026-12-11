@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { isLeadEnabled, isLeadMock, privacyUrl, readLead, submitLead, validateLead, validateLeadField, type Lead, type LeadField } from './lead'
+import { consultationZalo, consultationZaloLabel } from './ContactLinks'
 import './consultation.css'
 
 const policyLink = privacyUrl || 'https://thongtinhaithay.ppsvietnam.edu.vn/chinh-sach-bao-mat.html'
@@ -83,9 +84,8 @@ export default function Consultation({ source }: { source: string }) {
       <div className="consultation-copy">
         <h2 id="consultation-title">Tìm hiểu lộ trình <span className="consultation-title-pair">ESCAPE <em>dành</em></span> <em>riêng cho bạn.</em></h2>
       </div>
-      <form className="consultation-form" onSubmit={handleSubmit} aria-busy={pending} aria-describedby={enabled ? undefined : 'consultation-availability'} noValidate>
+      <form className="consultation-form" onSubmit={handleSubmit} aria-busy={pending} noValidate>
         <h3>Đăng ký tư vấn</h3>
-        {/* {!enabled && <p id="consultation-availability" className="consultation-status">Biểu mẫu đăng ký tư vấn hiện chưa mở.</p>} */}
         {isLeadMock && <p className="consultation-status">Chế độ kiểm thử. Vui lòng nhập dữ liệu mẫu.</p>}
         <fieldset className="consultation-fields" disabled={pending}>
           <label>Họ tên<input name="name" autoComplete="name" maxLength={80} required {...fieldState('name')} />{fieldError('name')}</label>
@@ -121,4 +121,3 @@ export default function Consultation({ source }: { source: string }) {
     </section>
   )
 }
-import { consultationZalo, consultationZaloLabel } from './ContactLinks'

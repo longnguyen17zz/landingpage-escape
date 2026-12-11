@@ -1,6 +1,6 @@
 ﻿# ESCAPE — Deep Processing Method
 
-Landing page tiếng Việt của **PPS Vietnam**, giúp người học khám phá và thực hành sáu nguyên tắc theo thứ tự **Essence → System → Connect → Articulate → Push → Expand**. Connect gồm hai nhánh Từ kết nối và Nghe kết nối, tạo thành bảy khối học có demo tương tác.
+Landing page tiếng Việt của **PPS Vietnam**, giới thiệu sáu nguyên tắc **Essence, Connect, System, Articulation, Push, Expand** qua câu chuyện và video của học viên.
 
 Dự án dùng React, TypeScript, Vite và CSS. Bản build tiền kết xuất nội dung chính và FAQ thành HTML để đọc được khi tắt JavaScript.
 
@@ -27,8 +27,6 @@ Mở địa chỉ Vite in ra, thường là `http://localhost:5173`. Nếu Power
 | `npm test` | Kiểm tra HTML đã build. Chạy sau `npm run build`. |
 | `npm run preview` | Xem bản build tại `http://localhost:4173` theo mặc định. |
 
-Để chạy kiểm thử trình duyệt, khởi động `npm run preview`, cung cấp Playwright rồi chạy `node scripts/browser-check.mjs`. Script mặc định dùng Chromium và cổng 4173. Có thể đặt `ESCAPE_PLAYWRIGHT` để chỉ định module Playwright, `ESCAPE_BROWSER` để chỉ định trình duyệt hệ thống, `ESCAPE_PREVIEW` để đổi URL, `ESCAPE_AXE` để bật axe và `ESCAPE_MOCK_PREVIEW` để kiểm tra form mock.
-
 ## Cấu hình biểu mẫu và SEO
 
 Có thể chạy bản mặc định ngay. Để đổi cấu hình phát triển, sao chép [`.env.example`](.env.example) thành `.env.local`, sửa giá trị cần dùng rồi khởi động lại Vite.
@@ -50,8 +48,9 @@ Form mặc định khóa khi thiếu endpoint hoặc URL chính sách. Khi có t
 | [CONTENT_SPEC.md](docs/reference/CONTENT_SPEC.md) | Nguồn nội dung chuyên môn. |
 | [UI_REFERENCE.png](docs/reference/UI_REFERENCE.png) | Ảnh tham chiếu bố cục và phong cách. |
 | [Tài liệu quá trình](docs/archive/) | Kế hoạch, chỉ thị điều phối, báo cáo marketing và đề xuất UX. |
-| [src/methods.ts](src/methods.ts) | Nội dung bảy khối học. |
-| [src/Demo.tsx](src/Demo.tsx) | Các demo tương tác. |
+| [src/App.tsx](src/App.tsx) | Hero, giới thiệu ESCAPE và FAQ. |
+| [src/StudentStories.tsx](src/StudentStories.tsx) | Nội dung sáu phương pháp, câu chuyện và video học viên. |
+| [src/CourseRoadmap.tsx](src/CourseRoadmap.tsx) | Bảng lộ trình khóa học. |
 | [src/HeroPortrait.tsx](src/HeroPortrait.tsx) | Khung SVG và chân dung hai thầy ở hero. |
 | [src/Consultation.tsx](src/Consultation.tsx) và [src/lead.ts](src/lead.ts) | Giao diện tư vấn, xác thực đầu vào và adapter API. |
 | [Danh mục tài sản](docs/ASSET_REGISTER.md) | Nguồn ảnh, tài sản cần bổ sung và mô tả ảnh minh họa. |

@@ -107,7 +107,10 @@
   .campaign-intro::before { content: none; }
 }
 @media (min-width: 801px) {
+  .campaign-intro::before { content: none; }
   .campaign-intro .campaign-hook {
+    max-width: min(92%, 29ch);
+    font-size: clamp(2.8rem, 5.1vw, 5.75rem);
     filter: url("#campaign-title-outline") drop-shadow(0 5px 0 #b8681e) drop-shadow(0 12px 12px #631b1380);
   }
 }
@@ -120,23 +123,16 @@
   from { opacity: 0; transform: translateY(18px) scale(.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
-@keyframes campaign-brand-shake {
-  0%, 27%, 100% { transform: translateX(0) rotate(0) scale(1); }
-  6%, 18% { transform: translateX(-4px) rotate(-3deg) scale(1.045); }
-  12%, 23% { transform: translateX(4px) rotate(3deg) scale(1.045); }
-}
-.campaign-pitch { color: #ffe1df; max-width: 42ch; margin-bottom: 20px; }
-.campaign-hero .campaign-hook, .campaign-hero .campaign-pitch, .campaign-hero .campaign-actions {
+.campaign-hero .campaign-hook, .campaign-hero .campaign-actions {
   animation: campaign-line .38s ease-out both;
 }
-.campaign-hero .campaign-pitch { animation-delay: .1s; }
 .campaign-hero .campaign-actions { animation-delay: .19s; }
 @keyframes campaign-line {
   from { opacity: .35; transform: translateY(9px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .campaign-hero .campaign-hook, .campaign-hero .campaign-pitch, .campaign-hero .campaign-actions { animation: none; }
+  .campaign-hero .campaign-hook, .campaign-hero .campaign-actions { animation: none; }
 }
 .campaign-actions { display: flex; justify-content: center; margin-top: 18px; }
 .campaign-cta-ripple {
@@ -314,6 +310,12 @@
   text-transform: uppercase;
   text-shadow: 0 0 18px #ffc55b82;
 }
+.campaign-method-panel :is(.hero-subtitle, .hero-method-tagline) {
+  paint-order: stroke fill;
+  text-shadow: 0 .11em 0 #142e51, 0 .18em .3em #63230e80;
+}
+.campaign-method-panel .hero-subtitle { -webkit-text-stroke: .14em #142e51; }
+.campaign-method-panel .hero-method-tagline { -webkit-text-stroke: .22em #142e51; font-weight: 800; letter-spacing: .015em; }
 
 @media (min-width: 901px) {
   .hero-copy .hero-brand-lockup {
@@ -385,11 +387,5 @@
   .campaign-hero h1 { margin-bottom: 18px; }
   .campaign-hero .hero-copy { text-align: center; }
   .campaign-hero .hero-word,
-  .campaign-hero .campaign-hook,
-  .campaign-hero .campaign-pitch { margin-inline: auto; }
-}
-@media (max-width: 600px) {
-  .campaign-hero .campaign-pitch { margin-bottom: 8px; font-size: .9rem; }
-}
-@media (max-width: 520px) {
+  .campaign-hero .campaign-hook { margin-inline: auto; }
 }

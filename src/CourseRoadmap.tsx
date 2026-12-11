@@ -95,11 +95,6 @@ export default function CourseRoadmap() {
                 <td className="course-roadmap-band" role="cell"><span aria-hidden="true">Đầu vào – Mục tiêu</span><strong>{band}</strong></td>
                 <td className="course-roadmap-duration" role="cell">
                   <strong>{classHours + tutoringHours} giờ</strong>
-                  {/* <small className="course-roadmap-hours">
-                    <span>{classHours} giờ trên lớp</span>
-                    <span className="course-roadmap-hours-plus" aria-hidden="true">+</span>
-                    <span>{tutoringHours} giờ gia sư</span>
-                  </small> */}
                 </td>
                 <td role="cell">{learnerProfile}</td>
                 <td role="cell">{learnerNeeds}</td>

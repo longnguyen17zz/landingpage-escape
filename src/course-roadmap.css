@@ -15,10 +15,8 @@
 .course-roadmap-table tbody tr + tr { border-top: 1px solid #ffffff24; }
 .course-roadmap-table tbody th { color: inherit; }
 .course-roadmap-table .course-roadmap-band strong { color: #10264b; }
-.course-roadmap-table .course-roadmap-hours { color: #c9d5e6; }
 .course-roadmap-table td > span { display: none; }
 .course-roadmap-band strong { display: inline-block; padding: 2px 7px; border-radius: 5px; background: #fff0b8; white-space: nowrap; }
-.course-roadmap-hours { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; color: var(--muted); font-size: .82rem; }
 
 .course-roadmap-mobile { display: none; }
 .course-more {

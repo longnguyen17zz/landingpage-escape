@@ -46,8 +46,6 @@
   text-underline-offset: .1em;
 }
 .consultation-campaign .consultation-copy > p { max-width: 56ch; margin-bottom: 12px; }
-.consultation-campaign .consultation-benefits li::before { color: #102035; }
-.consultation-campaign .consultation-experience { background: transparent; border-color: #102035; }
 .consultation-campaign .consultation-form {
   border: 0;
   box-shadow: 0 16px 36px #59430524;

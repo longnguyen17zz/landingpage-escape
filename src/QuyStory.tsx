@@ -23,7 +23,6 @@ export interface StudentJourney {
   score?: string
   title: string
   titleAccent?: string
-  intro?: string
   imagePrefix?: string
   solutionImage?: string
   solutionImageLabel?: string
@@ -37,7 +36,6 @@ export interface StudentJourney {
     note?: string
     caveat?: string
     explanation: string
-    invitation: string
     experience?: { name: string; href: string }
     clip?: { youtubeId: string; caption: string }
   }
@@ -127,11 +125,10 @@ export default function QuyStory({ id, journey }: { id: string; journey: Student
       <div className="quy-title-row">
         <h3 className="quy-title">{journey.titleAccent && <><span className="quy-title-score">{journey.titleAccent}</span>{' '}</>}{journey.title}</h3>
       </div>
-      {journey.intro && <p className="quy-intro">{journey.intro}</p>}
       <StoryTimeline journey={journey} />
       {journey.video && <figure className="quy-video">
         <figcaption>{journey.video.caption}</figcaption>
-        <video src={journey.video.src} poster={journey.video.poster} width={1280} height={720} controls playsInline preload="none" aria-label={journey.video.caption} />
+        <video src={journey.video.src} poster={journey.video.poster} width={1280} height={720} controls controlsList="nodownload" onContextMenu={event => event.preventDefault()} playsInline preload="none" aria-label={journey.video.caption} />
       </figure>}
       <div className="student-story-actions">
         <a className="button campaign-primary" href="#consultation">Nhận thông tin tài liệu, phương pháp học và tư vấn</a>
