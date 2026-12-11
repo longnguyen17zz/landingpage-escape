@@ -15,7 +15,7 @@ interface Perspective {
 // TODO: câu chữ mới (nói về ESCAPE) cần chuyên gia duyệt lại trước khi đăng.
 const perspectives: Perspective[] = [
   {
-    angle: 'Góc nhìn quốc tế', name: 'Tiến Sĩ. Alesha Bredell', headline: 'Cách tiếp cận khác biệt', photo: aleshaPhoto,
+    angle: 'Góc nhìn quốc tế', name: 'Tiến sĩ Alesha Bredell', headline: 'Cách tiếp cận khác biệt', photo: aleshaPhoto,
     shares: [
       'ESCAPE không dừng ở công thức mà giúp người học hiểu vì sao mình dùng ngôn ngữ như vậy.',
       'Việc đặt người học vào tình huống cụ thể khiến cách học của ESCAPE gần với giao tiếp thật hơn.',
@@ -23,7 +23,7 @@ const perspectives: Perspective[] = [
     ],
   },
   {
-    angle: 'Góc nhìn học thuật', name: 'Thạc Sĩ. Aatman Pandya', headline: 'Nền tảng tư duy và phương pháp', photo: aatmanPhoto,
+    angle: 'Góc nhìn học thuật', name: 'Thạc sĩ Aatman Pandya', headline: 'Nền tảng tư duy và phương pháp', photo: aatmanPhoto,
     shares: [
       'Điểm tôi đánh giá cao ở ESCAPE là cách phương pháp được xây dựng có hệ thống.',
       'Sáu nguyên tắc ESCAPE gắn với những khó khăn cụ thể, nên người học biết mình đang cải thiện điều gì.',
@@ -31,7 +31,7 @@ const perspectives: Perspective[] = [
     ],
   },
   {
-    angle: 'Góc nhìn giáo dục', name: 'Tiến Sĩ. Tống Hưng Tâm', headline: 'Giá trị ứng dụng trong giảng dạy', photo: tamPhoto,
+    angle: 'Góc nhìn giáo dục', name: 'Tiến sĩ Tống Hưng Tâm', headline: 'Giá trị ứng dụng trong giảng dạy', photo: tamPhoto,
     shares: [
       'ESCAPE chú trọng việc người học vận dụng được gì sau mỗi buổi học.',
       'Các hoạt động trong ESCAPE có thể đưa vào lớp học và điều chỉnh theo trình độ.',

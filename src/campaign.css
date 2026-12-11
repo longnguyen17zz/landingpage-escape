@@ -80,7 +80,6 @@
   color: #ffe184;
   text-shadow: 0 .06em .2em #6a1c284d;
 }
-.campaign-title-effects { position: absolute; pointer-events: none; }
 .campaign-intro .campaign-hook {
   max-width: min(83%, 29ch);
   font-size: clamp(1.35rem, 4.15vw, 4.6rem);
@@ -111,7 +110,6 @@
   .campaign-intro .campaign-hook {
     max-width: min(92%, 29ch);
     font-size: clamp(2.8rem, 5.1vw, 5.75rem);
-    filter: url("#campaign-title-outline") drop-shadow(0 5px 0 #b8681e) drop-shadow(0 12px 12px #631b1380);
   }
 }
 @media (prefers-reduced-motion: no-preference) {

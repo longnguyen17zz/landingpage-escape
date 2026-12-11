@@ -119,7 +119,7 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
     ],
     method: {
       href: '#articulate', name: 'Articulation', subtitle: 'Nói giải thích',
-      question: 'Ý có ở trong đầu nhưng không biết diễn đạt ra sao phải nghĩ một lúc thì mới ngắt ngứ nói ra được vài câu → nếu bạn còn đang như vậy không thể vượt qua band 4.0 Speaking IELTS. Vậy làm thế nào để dạt band 6.5 Speaking ILETS trở lên',
+      question: 'Ý có ở trong đầu nhưng không biết diễn đạt ra sao phải nghĩ một lúc thì mới ngắt ngứ nói ra được vài câu → nếu bạn còn đang như vậy không thể vượt qua band 4.0 Speaking IELTS. Vậy làm thế nào để đạt band 6.5 Speaking IELTS trở lên',
       explanation: 'Articulation là phương pháp đối trị cho học sinh từ band 0-6.5 để có thể nói Tiếng Anh một cách trôi chảy. Người học không thể nói được trôi chảy, tại sao? → Do thiếu lối diễn đạt. Vậy khi nói bạn ngay lập tức có thể nhớ lại ngay các lỗi diễn đạt mà thầy cô chỉ dạy lại trên lớp "chuyện đó là không thể" khi bạn chưa biến được lối diễn đạt thầy cô thành của mình. Articulation sẽ đi sâu, "đào bới" lại những kiến thức "bị động" mà bạn đã được học đó để bạn có thể biến thành ngôn ngữ của chính bạn. Đây chính là yếu tố trọng tâm giúp người học nói trôi chảy và tăng band điểm speaking IELTS',
     },
     imagePrefix: 'quoc-nhat-minh-articulate',
@@ -142,7 +142,7 @@ const expandJourney: StudentJourney = {
     href: '#expand', name: 'EXPAND', subtitle: 'Phát triển ý',
     clip: { youtubeId: 'x0bPKi-8yxw', caption: 'Một lớp học tiếng Anh tại PPS Vietnam' },
     question: 'Phần lớn học sinh, chỉ trả lời được 1-2 câu khi được hỏi 1 câu hỏi, vậy ở phần 2 Speaking IELTS bạn nói gì để hết được 2 phút hay trong tương lai khi đi thuyết trình hay phỏng vấn xin việc liệu bạn có biết cách phát triển các ý của mình và truyền đạt cho họ',
-    note: 'Nếu như bạn còn đang mắc "bệnh" như phần lớn người học ở Việt Nam thì bạn cần phải học ngay EXPAND. Với những hoc sinh cấp 2 lớp 8 các trường như: Cát Linh, Nguyễn Trường Tộ, Nguyễn Du ở tuổi 13-14 chỉ sau tầm 10-15 phút học sinh đã có thể phát triển kín 1 trang giấy ý toàn bộ là ý nhờ và EXPAND. Nguyên tắc rất cơ bản nhưng có tác dụng mạnh mẽ giúp người học có thể nói liên tục xuyên suốt trong thời gian 5-7 phút. Nếu bạn đang muốn mình có những bài nói dài, có thể học thì bạn cần xin ngay tài liệu này. Hãy nhìn clip xem những em học sinh ở tuổi 13-14 đã làm gì trong 15 phút.',
+    note: 'Nếu như bạn còn đang mắc "bệnh" như phần lớn người học ở Việt Nam thì bạn cần phải học ngay EXPAND. Với những học sinh cấp 2 lớp 8 các trường như: Cát Linh, Nguyễn Trường Tộ, Nguyễn Du ở tuổi 13-14 chỉ sau tầm 10-15 phút học sinh đã có thể phát triển kín 1 trang giấy ý toàn bộ là ý nhờ và EXPAND. Nguyên tắc rất cơ bản nhưng có tác dụng mạnh mẽ giúp người học có thể nói liên tục xuyên suốt trong thời gian 5-7 phút. Nếu bạn đang muốn mình có những bài nói dài, có thể học thì bạn cần xin ngay tài liệu này. Hãy nhìn clip xem những em học sinh ở tuổi 13-14 đã làm gì trong 15 phút.',
     explanation: 'EXPAND giúp bạn khai mở tư duy, phát triển từ một ý đơn giản thành mạch nội dung phong phú, không phụ thuộc vào bài mẫu.',
   },
   imagePrefix: 'pham-vu-hai-expand',

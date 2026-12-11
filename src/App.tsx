@@ -104,27 +104,6 @@ function Hero() {
 
   return <section className="hero campaign-hero" id="hero">
     <div className="wrap campaign-intro">
-      <svg className="campaign-title-effects" aria-hidden="true" width="0" height="0">
-        <defs>
-          <filter id="campaign-title-outline" x="-25%" y="-35%" width="150%" height="180%" colorInterpolationFilters="sRGB">
-            <feMorphology in="SourceAlpha" operator="dilate" radius="13 18" />
-            <feGaussianBlur stdDeviation="5" />
-            <feComponentTransfer result="outer">
-              <feFuncA type="linear" slope="14" intercept="-6.3" />
-            </feComponentTransfer>
-            <feFlood floodColor="#ffda78" />
-            <feComposite in2="outer" operator="in" result="gold" />
-            <feMorphology in="SourceAlpha" operator="dilate" radius="10 15" />
-            <feGaussianBlur stdDeviation="5" />
-            <feComponentTransfer result="inner">
-              <feFuncA type="linear" slope="14" intercept="-6.3" />
-            </feComponentTransfer>
-            <feFlood floodColor="#142e51" />
-            <feComposite in2="inner" operator="in" result="navy" />
-            <feMerge><feMergeNode in="gold" /><feMergeNode in="navy" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-        </defs>
-      </svg>
       <p className="campaign-hook">Phương pháp <span className="campaign-hook-brand">ESCAPE</span> đặc trị triệt để những căn <mark>"bệnh"</mark> IELTS và học mãi không giỏi Tiếng Anh</p>
     </div>
     <div className="campaign-method-panel">
