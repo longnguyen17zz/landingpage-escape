@@ -121,7 +121,7 @@ function Hero() {
                 <span><span><mark>20 giờ</mark> làm chủ hệ thống ngữ pháp IELTS</span></span>
                 <span><span><mark>1 phút</mark> giải thích tại sao bạn không thể học được Tiếng Anh</span></span>
                 <span><span><mark>Nhớ 50 từ</mark> mới 1 ngày</span></span>
-                <span><span>Đặc trị <mark>"bệnh"</mark> nói ngắt ngứ, không trôi chảy</span></span>
+                <span><span>Đặc trị <mark>"bệnh"</mark> nói ngắc ngứ, không trôi chảy</span></span>
                 <span><span>Tăng <mark>1 band</mark> nghe/đọc trong 1 tuần</span></span>
                 <span><span>Phát triển <mark>80 ý</mark> trong vòng 10 phút</span></span>
               </span>

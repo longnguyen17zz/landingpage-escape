@@ -119,7 +119,7 @@ const journeys: Record<string, Omit<StudentJourney, 'name' | 'school' | 'photo' 
     ],
     method: {
       href: '#articulate', name: 'Articulation', subtitle: 'Nói giải thích',
-      question: 'Ý có ở trong đầu nhưng không biết diễn đạt ra sao phải nghĩ một lúc thì mới ngắt ngứ nói ra được vài câu → nếu bạn còn đang như vậy không thể vượt qua band 4.0 Speaking IELTS. Vậy làm thế nào để đạt band 6.5 Speaking IELTS trở lên',
+      question: 'Ý có ở trong đầu nhưng không biết diễn đạt ra sao phải nghĩ một lúc thì mới ngắc ngứ nói ra được vài câu → nếu bạn còn đang như vậy không thể vượt qua band 4.0 Speaking IELTS. Vậy làm thế nào để đạt band 6.5 Speaking IELTS trở lên',
       explanation: 'Articulation là phương pháp đối trị cho học sinh từ band 0-6.5 để có thể nói Tiếng Anh một cách trôi chảy. Người học không thể nói được trôi chảy, tại sao? → Do thiếu lối diễn đạt. Vậy khi nói bạn ngay lập tức có thể nhớ lại ngay các lỗi diễn đạt mà thầy cô chỉ dạy lại trên lớp "chuyện đó là không thể" khi bạn chưa biến được lối diễn đạt thầy cô thành của mình. Articulation sẽ đi sâu, "đào bới" lại những kiến thức "bị động" mà bạn đã được học đó để bạn có thể biến thành ngôn ngữ của chính bạn. Đây chính là yếu tố trọng tâm giúp người học nói trôi chảy và tăng band điểm speaking IELTS',
     },
     imagePrefix: 'quoc-nhat-minh-articulate',
